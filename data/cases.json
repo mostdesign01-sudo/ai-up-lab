@@ -1,6 +1,158 @@
 {
   "cases": [
     {
+      "id": "sessiongraph",
+      "slug": "sessiongraph",
+      "title": "SessionGraph：把各家编程助手的本地会话收进一张可搜索的图",
+      "titleEn": "SessionGraph: local coding-assistant sessions in one searchable graph",
+      "kind": "tool",
+      "hook": "各家编程助手的会话，收进本机一张可搜索的图。",
+      "hookEn": "Local coding-assistant sessions, gathered into one searchable graph.",
+      "summary": "SessionGraph（https://sessiongraph.ai/ ，作者 Alex Vilchis，仓库 https://github.com/arvindell/sessiongraph ，MIT）是一个本地优先的小工具，用来查看和搜索你已经在用的编程助手留下的会话。它不是又一个编程助手，也不代替那些助手去写代码。它读取本机各家助手的历史，做成一张可以转动的会话图：会话随时间铺开，连线标出分叉和拉起的 subagent，再按项目目录聚成一簇，不同助手的会话也可以放在同一簇里。不需要账号。官方说法是导入、搜索和渲染都在本机完成，只读历史、不改写原来的记录。安装按 README：`npx sessiongraph`，需要 Node.js 24+；`npx sessiongraph --browser` 在浏览器里打开；也可以下载安装包，不必装 Node。macOS 有 Apple Silicon 和 Intel 的 DMG，Windows x64 有 EXE 和 MSI，Linux x64 与 ARM64 有 AppImage、DEB 和 RPM，发布页是 https://github.com/arvindell/sessiongraph/releases/latest 。npm 包同时提供 `sessiongraph` 和 `ssg` 两个命令。README 表格点名 OpenCode、Claude Code、Codex、T3 Code、Cursor、Gemini CLI、Qwen Code、Pi、GitHub Copilot CLI、GitHub Copilot Chat（VS Code）、Cline、Roo Code、Kilo Code / CLI、Continue，并写还支持 OpenClaw、Hermes、Kiro、Mux 等。官网首页还有更长的名单。覆盖程度并不一样，完整对照在仓库的 docs/import-coverage.md；这里没有把那张长表写成已经逐项试过。同一份本地索引可以给编程助手或脚本查询。文档里的 MCP 是本机进程 `ssg mcp`，从 `search_sessions` 或 `list_sessions` 开始；官网举例 `search_sessions({ \"query\": \"invoice retries\" })`。REST 要另开 `ssg serve`，文档写默认听在 http://127.0.0.1:4783 ，示例是 `GET /v1/search?query=...`，而且所有接口都要你自己设的 Basic 密码。官网首页的示例没有写出这道密码。公开发布是可选的，不是默认同步。隐私页写：本机先出预览，你确认之后才替换上一条公开快照；登录或再导入会话不会自动发布。公开快照默认含图上的数字编号、分组，以及所选会话的父子和分叉关系；token 数、时间戳、消息数、模型名、工具名要手动打开才会上传。永远不会上传的有：消息正文、代码、工具的输入输出、项目或会话名称、文件路径、原生会话 ID、凭据和费用。公开页在 `/@github-username`，也可以在 Explore graphs 里被别人看到。GitHub 登录只为了这个可选发布和账号，隐私页写不申请仓库权限，登录后丢弃 OAuth token。网站的公开页面用 PostHog 统计访问；本地应用、桌面应用、账号页和登录流程不跑分析。桌面更新检查会访问 GitHub，用 npm 安装会访问 npm registry，两者都不发送会话历史。本机的库文件不加密，靠你的设备和备份来保护。自定义历史目录：当前文档写每个来源在 Settings → Sources 里有自己的历史位置，可以粘贴路径或浏览文件夹，也有命令行 `--path` 和对应的环境变量。文档还写，Claude Code 在没有自定义目录、也没有设置 CLAUDE_CONFIG_DIR 时，会在这台电脑上可访问的文件夹里查找历史，包括其他用户可读的主目录和已挂载的磁盘；指定路径之后就只读那一处。官网首页写了和朋友比较、以及 Explore graphs。那是你确认发布之后的公开快照，不是把会话同步成一张社交网络。本库没有运行 `npx sessiongraph`，没有下载或打开安装包，没有导入会话，没有登录 GitHub，没有调用 MCP 或 REST，也没有发布公开图。",
+      "summaryEn": "SessionGraph (https://sessiongraph.ai/ , by Alex Vilchis, repository https://github.com/arvindell/sessiongraph , MIT) is a local-first tool for viewing and searching the sessions your coding assistants have already left behind. It is not another coding assistant, and it does not write code in their place. It reads each assistant's history on your machine and lays it out as a graph you can orbit: sessions spread over time, lines mark forks and spawned subagents, and sessions cluster by project directory even when they come from different assistants. No account is required. The project says import, search, and rendering all happen on the machine, and that it reads history without rewriting it. Install, as the README states it: `npx sessiongraph`, which needs Node.js 24+; `npx sessiongraph --browser` opens it in a browser; or download an installer and skip Node. macOS has Apple Silicon and Intel DMGs, Windows x64 has an EXE and an MSI, and Linux x64 and ARM64 have AppImage, DEB, and RPM builds, from https://github.com/arvindell/sessiongraph/releases/latest . The npm package exposes both the `sessiongraph` and `ssg` commands. The README table names OpenCode, Claude Code, Codex, T3 Code, Cursor, Gemini CLI, Qwen Code, Pi, GitHub Copilot CLI, GitHub Copilot Chat (VS Code), Cline, Roo Code, Kilo Code / CLI, and Continue, and says it also supports OpenClaw, Hermes, Kiro, Mux, and more. The homepage has a longer list. Coverage is not the same for every source; the full matrix is in the repository's docs/import-coverage.md, and this entry does not treat that long list as something tried one by one. The same local index can be queried by a coding assistant or a script. The documented MCP server is a local process, `ssg mcp`, starting from `search_sessions` or `list_sessions`; the homepage's example is `search_sessions({ \"query\": \"invoice retries\" })`. REST is a separate `ssg serve`. The docs say it listens on http://127.0.0.1:4783 by default, the example is `GET /v1/search?query=...`, and every endpoint requires a Basic password you set yourself. The homepage example does not show that password. Publishing a public graph is optional, not a default sync. The privacy page says the app prepares a preview on your device and replaces the previous public snapshot only after you confirm; signing in or importing more sessions does not publish. A public snapshot always includes numeric IDs and groups for the graph, plus parent and fork links among the sessions you selected; token counts, timestamps, message counts, model names, and tool names are uploaded only if you turn them on. Never uploaded: message text, code, tool inputs or outputs, project or session names, file paths, native session IDs, credentials, or costs. The public page is at `/@github-username`, and it can also be found under Explore graphs. GitHub sign-in is only for that optional publishing and the account. The privacy page says the app does not request repository access and discards the OAuth token after sign-in. Public website pages use PostHog to count visits; the local app, the desktop app, account pages, and sign-in flows do not run analytics. Desktop update checks contact GitHub, and an npm install contacts the npm registry; neither sends session history. The local library file is not encrypted; your device and backups protect it. Custom history folders: the current docs say each source has its own history location under Settings → Sources, where you can paste a path or browse for a folder, and there is also a `--path` flag and matching environment variables. The docs also say that, with no custom folder and no CLAUDE_CONFIG_DIR, Claude Code discovery searches accessible folders across the computer, including other users' readable home directories and mounted drives; a saved path limits it to that one place. The homepage mentions comparing with friends and Explore graphs. That is a public snapshot you publish after confirming, not a sync that turns your sessions into a social network. This library did not run `npx sessiongraph`, did not download or open an installer, did not import sessions, did not sign in to GitHub, did not call MCP or REST, and did not publish a graph.",
+      "categories": [
+        "coding",
+        "engineering"
+      ],
+      "role": "编程助手会话图",
+      "sourceUrl": "https://sessiongraph.ai/",
+      "secondaryUrls": [
+        "https://github.com/arvindell/sessiongraph",
+        "https://github.com/arvindell/sessiongraph/blob/main/LICENSE",
+        "https://sessiongraph.ai/privacy",
+        "https://news.ycombinator.com/item?id=50671651",
+        "https://github.com/arvindell/sessiongraph/releases/latest",
+        "https://github.com/arvindell/sessiongraph/blob/main/docs/guide.md",
+        "https://github.com/arvindell/sessiongraph/blob/main/docs/cli.md",
+        "https://github.com/arvindell/sessiongraph/blob/main/docs/import-coverage.md",
+        "https://registry.npmjs.org/sessiongraph",
+        "https://github.com/arvindell/sessiongraph/blob/main/PRIVACY.md"
+      ],
+      "previewImage": "/previews/sessiongraph.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "运行 `npx sessiongraph` 或安装包会读取本机各编程助手的会话历史。文档写 Claude Code 在未指定自定义目录时，会在这台电脑可访问的文件夹里查找历史。可选登录 GitHub 才会涉及发布公开图。本库没有代为安装、导入或登录。",
+      "approvalBoundaryEn": "Running `npx sessiongraph` or an installer reads the session history of the coding assistants on this machine. The docs say Claude Code searches accessible folders across the computer when no custom folder is set. Optional GitHub sign-in is what publishing a public graph requires. This library did not install it, import history, or sign in.",
+      "connectors": [
+        "MCP",
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "T3 Code",
+        "Cursor",
+        "Gemini CLI",
+        "Qwen Code",
+        "Pi",
+        "GitHub Copilot CLI",
+        "GitHub Copilot Chat",
+        "Cline",
+        "Roo Code",
+        "Kilo Code",
+        "Continue"
+      ],
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-28T12:25:00Z",
+      "qualityNote": "收录理由：多家编程助手的本地会话散落在各自的目录里，这个工具把它们收成一张可以搜索的图，并可以用本机 MCP 让助手查自己的旧会话，不用在各个产品之间来回翻。开源，MIT 许可证，作者是 Alex Vilchis。不注册账号就能在本机导入、搜索和看图；官方说只读取历史、不改写原来的记录。把图公开发布是另一步，要你确认之后才上传，而且默认不包含消息正文和代码。README 点名的助手、官网更长的名单，以及演示里的界面，都是对方的说法。本库没有安装，没有运行，没有导入任何会话，也没有登录或发布。",
+      "qualityNoteEn": "Why listed: local sessions from many coding assistants sit in separate folders; this tool gathers them into one searchable graph, and a local MCP server can let an assistant look up its own old sessions without hopping between products. It is open source under the MIT license, by Alex Vilchis. You can import, search, and view the graph on your own machine without an account; the project says it reads history and does not rewrite the original records. Publishing a graph is a separate step that uploads only after you confirm, and it does not include message text or code by default. The assistants named in the README, the longer list on the website, and the interface in the demo are the project's own statements. This library did not install it, run it, import any sessions, sign in, or publish.",
+      "verifyLog": "2026-11-28 晚间（Asia/Shanghai，约 20:01–20:25）：去重先做完。origin/main 为 c088c54（Merge #172，2026-11-20T15:06:50Z），data/cases.json 的 count 221、version 1.4.82，changelog 第一条仍是 2026-11-20 DreamCoder / Pika Enact。main 的 data 与 src 里没有 sessiongraph。git grep 查过 origin 上每一个 heads 引用的 data 目录，也没有。当时打开的 78 个 PR 标题和正文都没有 SessionGraph，head 也都在 mostdesign01-sudo/ai-up-lab，没有另开重复条目。https://sessiongraph.ai/ HTTP 200，title 为 SessionGraph — Visualize your coding agent history，last-modified Sat, 28 Nov 2026 00:55:53 GMT。页头写 Visualize your coding agent history，正文写 Bring all your coding agent sessions together. Visualize them in a graph and compare with your friends. Fully local and private. 以及 SessionGraph reads your harness' session store, indexes it and opens a desktop app for you to play around. Everything happens locally. 安装命令是 npx sessiongraph。首页名单除 README 表格里的名字外，还列出 Amp、Factory Droid、Goose、Zed Agent、Kiro、Antigravity、Mistral Vibe、Junie、Aside、Augment Code、Cherry Studio、CodeBuddy、Codebuff、Command Code、Crush、DeepSeek Harness、Devin CLI、Devin Desktop、Freebuff、Fx、Gajae-Code、Grok Build、Jcode、Kilo CLI、Kimchi、Kimi CLI / Code、MiMo Code、MiniMax Code、Muse Code、Mux、Octofriend、Oh My Pi、OpenCodeReview、Prime Agent、Proma、Senpi / OmO Native、Unsloth Studio、WorkBuddy、Xiaomi MiMo AI、ZCode 等。页脚 Docs 链到 https://github.com/arvindell/sessiongraph/blob/main/docs/guide.md ，Privacy 链到 /privacy。MCP 示例是 search_sessions({ \"query\": \"invoice retries\" })，REST 示例是 GET /v1/search?query=invoice%20retries ，示例 JSON 里的会话标题是页面上的样例，不是本库查出来的。https://sessiongraph.ai/privacy HTTP 200，title Privacy Policy — SessionGraph，last-modified Sat, 28 Nov 2026 01:07:37 GMT。原文包括 Your session history stays on your device、Publishing is optional、Only after you confirm do we replace your previous public graph、Signing in or importing more sessions does not publish or update a graph、Always included: numeric IDs and groups … plus recorded parent and fork links、Only if enabled: token counts, session timestamps, message counts and timestamps, recognized model names, and coding-tool names、Never included: messages, code, tool inputs or outputs, project or session names, file paths, native session IDs, credentials, or costs、/@your-github-username、We don’t request repository access, and we discard the GitHub OAuth token after sign-in、PostHog on public website pages、Analytics do not run in the local or desktop app, account pages, or sign-in flows、Desktop update checks contact GitHub, and npm installs contact the npm registry; neither sends session history、SessionGraph doesn’t encrypt local library or handoff files。https://sessiongraph.ai/docs 与 /docs/ 为 HTTP 404（/docs/ 先 308 到 /docs），title Page not found — SessionGraph。另核了 /guide、/docs/guide、/documentation、/llms.txt，都是 404。不把这些路径当用户文档。https://sessiongraph.ai/explore HTTP 200，title Explore graphs — SessionGraph。页面列出已发布的公开图，可见 @arvindell（4,781 sessions、36.6B tokens，Updated 2026-11-27）和 @rob-vilchis（502 sessions、37.1M tokens，Updated 2026-11-27），并有 Show more graphs。这些数字是页面上的字，本库没有点开任何公开图，也没有核对计数。https://sessiongraph.ai/account HTTP 200，title Account — SessionGraph。静态文案写 Sign in to manage your public profile and organizations、Connecting does not publish anything、Each publication replaces your previous snapshot。页面主体是 Loading account…，本库没有登录。https://sessiongraph.ai/assets/social.jpg HTTP 200，image/jpeg，1200×630，是标志加标语 Visualize your coding agent history 的社交图，看不清产品界面，没有用作预览。README https://raw.githubusercontent.com/arvindell/sessiongraph/main/README.md HTTP 200。副题 Explore & visualize all your LLM sessions。演示图 alt 写 orbit a branching graph, explore messages, play the timeline, and search synthetic sessions，图链到 docs/sessiongraph-demo.gif，点击链到 docs/sessiongraph-demo.mp4。三条看点原文是 Session orbs show your conversations over time、Fork connections show where sessions branched or spawned subagents、Clusters group sessions by project directory, even across harnesses。No account needed. SessionGraph reads your local history without changing it. Node.js 24+，npx sessiongraph 与 npx sessiongraph --browser，以及 macOS DMG、Windows EXE/MSI、Linux AppImage/DEB/RPM 的 /releases/latest/download/ 链接。Harness 表格与 Also supports OpenClaw, Hermes, Kiro, Mux, and more 如上。许可证行 MIT © 2026 Alex Vilchis。LICENSE https://raw.githubusercontent.com/arvindell/sessiongraph/main/LICENSE HTTP 200，MIT License，Copyright (c) 2026 Alex Vilchis。PRIVACY.md HTTP 200，与官网隐私页一致，并写 GitHub sign-in alone does not publish anything、You can inspect the exact JSON before sharing。docs/guide.md HTTP 200，开篇 A local-first galaxy of your LLM sessions。写明每个来源在 Sources 和首次选择里有 History location，粘贴绝对路径后 Save path，桌面版还有 Browse…；Automatic 会去掉覆盖、回到环境变量或默认发现。Auto-import 在 Settings → Sources，默认关闭，打开后在启动、回到应用、以及应用可见时每分钟检查。Claude Code 默认会在可访问的文件夹里查找，包括其他用户可读的主目录和挂载盘；保存的自定义路径或 CLAUDE_CONFIG_DIR 会关掉全机搜索。本地库路径：macOS ~/Library/Application Support/SessionGraph/sessiongraph.sqlite，Linux $XDG_DATA_HOME/sessiongraph/sessiongraph.sqlite，Windows %LOCALAPPDATA%/SessionGraph/sessiongraph.sqlite，可用 SESSIONGRAPH_DATA_DIR 覆盖；不加密。搜索是按 / 或 ⌘/Ctrl+K，MiniSearch。docs/cli.md HTTP 200。ssg mcp 通过 stdio 提供已保存的会话；示例 opencode mcp add sessiongraph --global -- ssg mcp，以及 mcpServers 里 command ssg、args [\"mcp\"]。从 search_sessions 或 list_sessions 开始。REST：设置 SESSIONGRAPH_SERVER_PASSWORD（默认用户名 sessiongraph），ssg serve 注释为 http://127.0.0.1:4783 ，示例 ssg api '/v1/search?query=invoice'。All HTTP endpoints require Basic authentication。--path 为一个文件系统来源保存绝对路径，--default-path 恢复自动发现。docs/import-coverage.md HTTP 200，是一张按 harness 列消息、工具调用、改动文件、提交索引、工作目录、会话链接的覆盖表，很多格是部分覆盖或没有；本库没有逐行复测。docs/releases.md HTTP 200：推 main 会发版并公开到 npm；macOS 是 ad-hoc 签名，还没有 Developer ID 公证，Windows 签名也还没配。server/agent-queries.ts HTTP 200，工具清单为 list_sessions（/v1/sessions）、search_sessions（/v1/search）、get_session、list_messages、list_events、list_commits、list_files、list_relationships、get_timeline、get_stats。这是读源码，不是调用。GitHub API https://api.github.com/repos/arvindell/sessiongraph HTTP 200：public，TypeScript，license MIT，homepage https://sessiongraph.ai ，stargazers_count 53，forks_count 2，created_at 2026-10-30T19:20:07Z，pushed_at 2026-11-28T01:40:11Z，updated_at 2026-11-28T11:58:55Z。任务说明里的 52 star 和 updated 11:35:41Z 在这次拉取时已经变成 53 和 11:58:55Z；created、pushed、forks 与说明一致。releases/latest HTTP 200：tag v1.0.21，name SessionGraph v1.0.21，published_at 2026-11-28T01:40:11Z，不是 draft 或 prerelease。资产含各平台安装包和 sessiongraph-demo.mp4（4,545,370 字节）。没有下载任何安装包。npm https://registry.npmjs.org/sessiongraph HTTP 200，dist-tags.latest 1.0.21，time 2026-11-28T02:08:22.490Z，bin 为 sessiongraph 与 ssg，都指向 bin/sessiongraph.mjs，engines.node >=24，license MIT。https://www.npmjs.com/package/sessiongraph 这次返回 HTTP 403，所以包页正文没有读成，版本以 registry 为准。Hacker News：Firebase item 50671651 HTTP 200，by arvindell，time 2026-11-27T21:07:34Z，score 67，descendants 27，title SessionGraph: Visualize all your coding agent sessions in one interactive graph，url https://sessiongraph.ai/ 。Algolia item API HTTP 200，points 67。页面 https://news.ycombinator.com/item?id=50671651 第一次 HTTP 503，换浏览器标识重试 HTTP 200，title 同上，score_50671651 为 67 points。作者第一条评论写 interactive 3D graph，以及 exposes local MCP and REST API。评论 50672807 要求能指定非默认目录；作者 50672828 回复 Custom locations are supported via CLI flags and environment variables, but aren’t exposed in the UI yet；作者 50674025 随后回复 added. you can now set a custom history folder for each harness in Settings → Sources。正文按当前 guide.md / cli.md 写，不把「界面还没有」写成现在的状态。预览：下载了 README 指向的 docs/sessiongraph-demo.gif（HTTP 200，38,690,391 字节，800×500，937 帧，37.48 秒）和 docs/sessiongraph-demo.mp4（HTTP 200，content-length 4,545,370，h264，1280×800，37.47 秒，1124 帧）。采用 mp4 第 12.0 秒的一帧，因为这一帧能看清会话图界面；gif 同一时刻是同一画面，分辨率更低。原帧 1280×800，等比缩到 1200×750（1200/1280），上补 25px、下补 25px，补边色取画面底边采样 RGB(10,19,26) 即 #0A131A，输出 1200×800 WebP，没有裁切，没有加字。帧的右下角写着 DEMO · SYNTHETIC SESSIONS，画面上还有 273 Sessions 和 81.1M Burnt tokens，这是官方演示里的合成数据，不是本库的会话，也没有写进标题、hook 或摘要。社交图没有用。未做：没有运行 npx sessiongraph，没有执行 ssg，没有下载或打开 DMG/EXE/MSI/AppImage/DEB/RPM，没有导入任何助手的历史，没有登录 GitHub，没有连接桌面端，没有调用 MCP 或 REST，没有发布或取消发布，没有打开 Explore 里的公开图。",
+      "verifyLogEn": "2026-11-28 evening (Asia/Shanghai, about 20:01–20:25): dedupe first. origin/main is c088c54 (Merge #172, 2026-11-20T15:06:50Z). data/cases.json count is 221 and version is 1.4.82, and the first changelog note is still the 2026-11-20 DreamCoder / Pika Enact note. sessiongraph is absent from data and src on main. git grep of the data directory of every origin heads ref also found nothing. None of the 78 open PRs mentioned SessionGraph in the title or body, every head was in mostdesign01-sudo/ai-up-lab, and no duplicate entry was opened. https://sessiongraph.ai/ HTTP 200, title SessionGraph — Visualize your coding agent history, last-modified Sat, 28 Nov 2026 00:55:53 GMT. The header reads Visualize your coding agent history. The body reads Bring all your coding agent sessions together. Visualize them in a graph and compare with your friends. Fully local and private. and SessionGraph reads your harness' session store, indexes it and opens a desktop app for you to play around. Everything happens locally. The install command is npx sessiongraph. Beyond the README table, the homepage also lists Amp, Factory Droid, Goose, Zed Agent, Kiro, Antigravity, Mistral Vibe, Junie, Aside, Augment Code, Cherry Studio, CodeBuddy, Codebuff, Command Code, Crush, DeepSeek Harness, Devin CLI, Devin Desktop, Freebuff, Fx, Gajae-Code, Grok Build, Jcode, Kilo CLI, Kimchi, Kimi CLI / Code, MiMo Code, MiniMax Code, Muse Code, Mux, Octofriend, Oh My Pi, OpenCodeReview, Prime Agent, Proma, Senpi / OmO Native, Unsloth Studio, WorkBuddy, Xiaomi MiMo AI, ZCode, and others. The footer Docs link goes to https://github.com/arvindell/sessiongraph/blob/main/docs/guide.md and Privacy goes to /privacy. The MCP example is search_sessions({ \"query\": \"invoice retries\" }) and the REST example is GET /v1/search?query=invoice%20retries . The session titles in the sample JSON are the page's example, not a query run here. https://sessiongraph.ai/privacy HTTP 200, title Privacy Policy — SessionGraph, last-modified Sat, 28 Nov 2026 01:07:37 GMT. The page includes Your session history stays on your device; Publishing is optional; Only after you confirm do we replace your previous public graph; Signing in or importing more sessions does not publish or update a graph; Always included: numeric IDs and groups … plus recorded parent and fork links; Only if enabled: token counts, session timestamps, message counts and timestamps, recognized model names, and coding-tool names; Never included: messages, code, tool inputs or outputs, project or session names, file paths, native session IDs, credentials, or costs; /@your-github-username; We don’t request repository access, and we discard the GitHub OAuth token after sign-in; PostHog on public website pages; Analytics do not run in the local or desktop app, account pages, or sign-in flows; Desktop update checks contact GitHub, and npm installs contact the npm registry; neither sends session history; SessionGraph doesn’t encrypt local library or handoff files. https://sessiongraph.ai/docs and /docs/ are HTTP 404 (/docs/ is a 308 to /docs), title Page not found — SessionGraph. /guide, /docs/guide, /documentation, and /llms.txt were also checked and are 404. Those paths are not used as user documentation. https://sessiongraph.ai/explore HTTP 200, title Explore graphs — SessionGraph. The page lists published graphs, including @arvindell (4,781 sessions, 36.6B tokens, Updated 2026-11-27) and @rob-vilchis (502 sessions, 37.1M tokens, Updated 2026-11-27), plus Show more graphs. Those figures are text on the page; no public graph was opened and the counts were not checked. https://sessiongraph.ai/account HTTP 200, title Account — SessionGraph. Static copy reads Sign in to manage your public profile and organizations, Connecting does not publish anything, and Each publication replaces your previous snapshot. The body shows Loading account…; nobody signed in. https://sessiongraph.ai/assets/social.jpg HTTP 200, image/jpeg, 1200×630, a logo-and-tagline card reading Visualize your coding agent history. It does not show the product UI and was not used as the preview. README https://raw.githubusercontent.com/arvindell/sessiongraph/main/README.md HTTP 200. The subtitle is Explore & visualize all your LLM sessions. The demo image alt reads orbit a branching graph, explore messages, play the timeline, and search synthetic sessions; the image is docs/sessiongraph-demo.gif and the click target is docs/sessiongraph-demo.mp4. The three points in the README's words: Session orbs show your conversations over time; Fork connections show where sessions branched or spawned subagents; Clusters group sessions by project directory, even across harnesses. No account needed. SessionGraph reads your local history without changing it. Node.js 24+, npx sessiongraph and npx sessiongraph --browser, plus macOS DMG, Windows EXE/MSI, and Linux AppImage/DEB/RPM links under /releases/latest/download/. The harness table and Also supports OpenClaw, Hermes, Kiro, Mux, and more are as above. The license line is MIT © 2026 Alex Vilchis. LICENSE https://raw.githubusercontent.com/arvindell/sessiongraph/main/LICENSE HTTP 200, MIT License, Copyright (c) 2026 Alex Vilchis. PRIVACY.md HTTP 200, consistent with the site privacy page, and it says GitHub sign-in alone does not publish anything and You can inspect the exact JSON before sharing. docs/guide.md HTTP 200, opening line A local-first galaxy of your LLM sessions. Each source has a History location section in Sources and the first-launch chooser; paste an absolute path and Save path; the desktop app also offers Browse…. Automatic clears the override and restores environment or default discovery. Auto-import is under Settings → Sources, off unless enabled, and when on it checks at startup, when returning to the app, and every minute while the app is visible. Claude Code searches accessible folders by default, including other users' readable homes and mounted drives; a saved custom path or CLAUDE_CONFIG_DIR disables that computer-wide search. Local library paths: macOS ~/Library/Application Support/SessionGraph/sessiongraph.sqlite, Linux $XDG_DATA_HOME/sessiongraph/sessiongraph.sqlite, Windows %LOCALAPPDATA%/SessionGraph/sessiongraph.sqlite, override with SESSIONGRAPH_DATA_DIR; not encrypted. Search is / or ⌘/Ctrl+K, MiniSearch. docs/cli.md HTTP 200. ssg mcp serves saved sessions over stdio; the example is opencode mcp add sessiongraph --global -- ssg mcp, and an mcpServers block with command ssg and args [\"mcp\"]. Start with search_sessions or list_sessions. REST: set SESSIONGRAPH_SERVER_PASSWORD (default username sessiongraph); the ssg serve comment is http://127.0.0.1:4783 ; the example is ssg api '/v1/search?query=invoice'. All HTTP endpoints require Basic authentication. --path saves an absolute path for one filesystem source; --default-path restores automatic discovery. docs/import-coverage.md HTTP 200 is a matrix of messages, tool calls, changed files, commit index, workspace directory, and session links per harness, with many cells partial or absent; it was not retested row by row. docs/releases.md HTTP 200: pushes to main cut a release and publish to npm; macOS bundles are ad-hoc signed, Developer ID notarization is not configured, and Windows signing is not configured either. server/agent-queries.ts HTTP 200. The tool list is list_sessions (/v1/sessions), search_sessions (/v1/search), get_session, list_messages, list_events, list_commits, list_files, list_relationships, get_timeline, and get_stats. That is a source read, not a call. GitHub API https://api.github.com/repos/arvindell/sessiongraph HTTP 200: public, TypeScript, license MIT, homepage https://sessiongraph.ai , stargazers_count 53, forks_count 2, created_at 2026-10-30T19:20:07Z, pushed_at 2026-11-28T01:40:11Z, updated_at 2026-11-28T11:58:55Z. The brief's 52 stars and updated time 11:35:41Z had become 53 and 11:58:55Z at this fetch; created, pushed, and forks match the brief. releases/latest HTTP 200: tag v1.0.21, name SessionGraph v1.0.21, published_at 2026-11-28T01:40:11Z, not a draft or prerelease. Assets include the platform installers and sessiongraph-demo.mp4 (4,545,370 bytes). No installer was downloaded. npm https://registry.npmjs.org/sessiongraph HTTP 200, dist-tags.latest 1.0.21, time 2026-11-28T02:08:22.490Z, bin sessiongraph and ssg both pointing at bin/sessiongraph.mjs, engines.node >=24, license MIT. https://www.npmjs.com/package/sessiongraph returned HTTP 403 this time, so the package page body was not read; the version is from the registry. Hacker News: Firebase item 50671651 HTTP 200, by arvindell, time 2026-11-27T21:07:34Z, score 67, descendants 27, title SessionGraph: Visualize all your coding agent sessions in one interactive graph, url https://sessiongraph.ai/ . The Algolia item API returned HTTP 200 with 67 points. https://news.ycombinator.com/item?id=50671651 was HTTP 503 on the first request and HTTP 200 on a retry with a browser user agent; the title matches and score_50671651 reads 67 points. The author's first comment says interactive 3D graph and exposes local MCP and REST API. Comment 50672807 asks for a way to specify non-default folders; the author replied in 50672828, Custom locations are supported via CLI flags and environment variables, but aren’t exposed in the UI yet; the author then replied in 50674025, added. you can now set a custom history folder for each harness in Settings → Sources. The entry text follows the current guide.md and cli.md and does not describe the UI as still missing that setting. Preview: downloaded the README's docs/sessiongraph-demo.gif (HTTP 200, 38,690,391 bytes, 800×500, 937 frames, 37.48 seconds) and docs/sessiongraph-demo.mp4 (HTTP 200, content-length 4,545,370, h264, 1280×800, 37.47 seconds, 1124 frames). The frame at 12.0 seconds of the mp4 is the one used, because the session-graph UI is readable there; the gif at the same moment is the same shot at a lower resolution. The source frame is 1280×800, scaled uniformly to 1200×750 (1200/1280), padded 25px above and 25px below with the bottom-edge sample RGB(10,19,26), #0A131A, written as a 1200×800 WebP. Nothing was cropped and no text was added. The frame's corner reads DEMO · SYNTHETIC SESSIONS, and the frame also shows 273 Sessions and 81.1M Burnt tokens. Those are the official demo's synthetic figures, not this library's sessions, and they are not in the title, hook, or summary. The social card was not used. Not done: npx sessiongraph was not run, ssg was not run, no DMG/EXE/MSI/AppImage/DEB/RPM was downloaded or opened, no assistant history was imported, GitHub was not signed in to, the desktop app was not connected, MCP and REST were not called, nothing was published or unpublished, and no public graph on Explore was opened.",
+      "landing": {
+        "what": "一个装在你自己电脑上的会话图。它读的是 OpenCode、Claude Code、Codex、Cursor 这些编程助手已经写在本机的历史，不是再去调用一个新模型。作者 Alex Vilchis 在 Show HN 里把它叫做一张可以转的 3D 图，并说同一份本地索引也能通过 MCP 和 REST 查。仓库是 MIT，著作权人就是他。不登录也能在本机看和搜；GitHub 登录只在你要把一张图公开发布时才用到。",
+        "whatEn": "A session graph that runs on your own computer. It reads history that assistants such as OpenCode, Claude Code, Codex, and Cursor have already written on the machine; it does not call a new model for you. On Show HN, Alex Vilchis calls it an interactive 3D graph and says the same local index can also be queried through MCP and REST. The repository is MIT, and the copyright is his. You can view and search locally without signing in; GitHub sign-in is only for when you choose to publish a graph.",
+        "steps": [
+          {
+            "title": "先看它会读什么、发布时会传什么",
+            "titleEn": "Read what it reads, and what a publish would send",
+            "body": "本地使用不需要账号，官方说只读历史、不改写。Claude Code 在没填自定义目录时，文档写会在这台电脑可访问的文件夹里查找。公开发布要另一次确认，默认不包含消息和代码。安装包页写 macOS 目前是 ad-hoc 签名，还没有公证。",
+            "bodyEn": "Local use needs no account, and the project says it only reads history. The docs say Claude Code searches accessible folders on the computer when you have not set a custom folder. Publishing needs a separate confirmation and does not include messages or code by default. The release notes say macOS builds are ad-hoc signed and not notarized.",
+            "links": [
+              {
+                "href": "https://sessiongraph.ai/privacy",
+                "label": "SessionGraph 隐私页",
+                "labelEn": "SessionGraph privacy"
+              },
+              {
+                "href": "https://github.com/arvindell/sessiongraph/blob/main/docs/guide.md",
+                "label": "使用说明 guide.md",
+                "labelEn": "guide.md"
+              },
+              {
+                "href": "https://github.com/arvindell/sessiongraph/blob/main/LICENSE",
+                "label": "MIT 许可证",
+                "labelEn": "MIT license"
+              }
+            ]
+          },
+          {
+            "title": "在本机打开，或先看官方演示",
+            "titleEn": "Open it on your machine, or watch the official demo first",
+            "body": "Node.js 24+ 时运行 `npx sessiongraph`，或加 `--browser` 在浏览器里开。不想装 Node，就从发布页下对应系统的安装包。官方 README 里有一段演示视频，标的是合成会话。本库没有执行安装，也没有打开安装包。",
+            "bodyEn": "With Node.js 24+, run `npx sessiongraph`, or add `--browser` to open it in a browser. To skip Node, download the installer for your system from the releases page. The README includes a demo video labeled as synthetic sessions. This library did not run the install and did not open an installer.",
+            "links": [
+              {
+                "href": "https://sessiongraph.ai/",
+                "label": "SessionGraph 官网",
+                "labelEn": "SessionGraph home"
+              },
+              {
+                "href": "https://github.com/arvindell/sessiongraph/releases/latest",
+                "label": "GitHub 最新发布页",
+                "labelEn": "Latest GitHub release"
+              }
+            ]
+          },
+          {
+            "title": "要给助手查旧会话时，再开本机 MCP 或 REST",
+            "titleEn": "Turn on local MCP or REST only if an assistant should query old sessions",
+            "body": "文档写 `ssg mcp` 在本机提供已导入的会话，从 `search_sessions` 查起。REST 是 `ssg serve`，默认在本机 4783 端口，要先设密码。这两条都还是在查你自己的库。发布公开图是另一件事，账号页写连接桌面端本身不会发布。",
+            "bodyEn": "The docs say `ssg mcp` serves imported sessions on the local machine, starting with `search_sessions`. REST is `ssg serve`, on local port 4783 by default, and it needs a password you set. Both still query your own library. Publishing a public graph is separate; the account page says connecting the desktop app does not itself publish.",
+            "links": [
+              {
+                "href": "https://github.com/arvindell/sessiongraph/blob/main/docs/cli.md",
+                "label": "命令行说明 cli.md",
+                "labelEn": "cli.md"
+              },
+              {
+                "href": "https://sessiongraph.ai/account",
+                "label": "账号页（未登录）",
+                "labelEn": "Account page (not signed in)"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "它查看和搜索已经存在的编程助手会话，自己不是编程助手。不要把它和 DreamCoder、Pi 或其他 harness 当成同一个东西。",
+            "textEn": "It views and searches coding-assistant sessions that already exist. It is not itself a coding assistant. Do not treat it as the same thing as DreamCoder, Pi, or any other harness."
+          },
+          {
+            "text": "运行之后会读取本机历史。文档写 Claude Code 在未指定目录时会扫描这台电脑上可访问的文件夹。本地库文件不加密。",
+            "textEn": "Running it reads local history. The docs say Claude Code scans accessible folders on the computer when no folder is set. The local library file is not encrypted."
+          },
+          {
+            "text": "MCP 和 REST 都在本机，查的是同一份库。REST 需要你设置的密码；官网首页的示例没有写出这道密码。本库没有调用它们。",
+            "textEn": "MCP and REST both stay on the machine and query the same library. REST needs a password you set; the homepage example does not show that password. This library did not call either."
+          },
+          {
+            "text": "和朋友比较、Explore graphs 是可选的公开快照。登录和再次导入都不会自动发布。公开内容默认不含消息正文、代码、路径和会话名称。",
+            "textEn": "Comparing with friends and Explore graphs are optional public snapshots. Signing in and importing again do not publish automatically. A public snapshot does not include message text, code, paths, or session names by default."
+          },
+          {
+            "text": "助手名单和演示界面是官方说法。演示画面标着合成会话。本库没有安装、没有运行、没有导入，也没有登录或发布。",
+            "textEn": "The assistant list and the demo interface are the project's statements. The demo frame is labeled as synthetic sessions. This library did not install it, run it, import history, sign in, or publish."
+          }
+        ],
+        "previewCredit": "预览：官方仓库演示视频 sessiongraph-demo.mp4 第 12 秒的会话图界面，等比缩小后上下用画面边缘色补成 3:2，未裁切、未加字。角落标着演示用的合成会话。",
+        "previewCreditEn": "Preview: the session-graph frame at 12 seconds of the official demo video sessiongraph-demo.mp4, scaled down and padded top and bottom with the frame's edge color to 3:2, not cropped and with no text added. The corner marks it as a demo of synthetic sessions."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12286,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-11-28T12:25:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 222,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12619,36 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://sessiongraph.ai/",
+      "https://sessiongraph.ai/privacy",
+      "https://sessiongraph.ai/docs",
+      "https://sessiongraph.ai/guide",
+      "https://sessiongraph.ai/docs/guide",
+      "https://sessiongraph.ai/documentation",
+      "https://sessiongraph.ai/llms.txt",
+      "https://sessiongraph.ai/account",
+      "https://sessiongraph.ai/explore",
+      "https://sessiongraph.ai/assets/social.jpg",
+      "https://github.com/arvindell/sessiongraph",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/README.md",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/LICENSE",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/PRIVACY.md",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/docs/guide.md",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/docs/import-coverage.md",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/docs/releases.md",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/docs/cli.md",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/docs/sessiongraph-demo.gif",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/docs/sessiongraph-demo.mp4",
+      "https://raw.githubusercontent.com/arvindell/sessiongraph/main/server/agent-queries.ts",
+      "https://registry.npmjs.org/sessiongraph",
+      "https://www.npmjs.com/package/sessiongraph",
+      "https://news.ycombinator.com/item?id=50671651",
+      "https://hacker-news.firebaseio.com/v0/item/50671651.json",
+      "https://hn.algolia.com/api/v1/items/50671651",
+      "https://api.github.com/repos/arvindell/sessiongraph",
+      "https://api.github.com/repos/arvindell/sessiongraph/releases/latest",
+      "https://github.com/arvindell/sessiongraph/releases/latest"
     ]
   }
 }
