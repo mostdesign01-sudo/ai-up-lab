@@ -1,6 +1,415 @@
 {
   "cases": [
     {
+      "id": "webbrain",
+      "slug": "webbrain",
+      "title": "WebBrain：装在浏览器侧栏里的开源页面代理，读页面，动手前会问你",
+      "titleEn": "WebBrain: an open-source page agent in your browser sidebar that asks before it acts",
+      "kind": "tool",
+      "hook": "浏览器侧栏里的开源页面代理，读当前页，动手前会问你。",
+      "hookEn": "Open-source page agent in your browser sidebar. It reads the page and asks first.",
+      "summary": "WebBrain（https://webbrain.one/ ）是装在自己浏览器侧栏里的开源页面代理：能读你正在看的页面（含 PDF），按你的话点击、输入、滚动、跳转、上传下载和填表，也可以把一次跑通的流程存成可再用的 workflow。它不是又一个只聊天的机器人，也不是同组织那个做本地图像和视频的 Openfal。三个模式：Ask 只读，读页面、回答、取 URL；Act 能点击、输入、跳转、上传下载和填表；Dev 再加页面源码、样式、控制台、网络，以及可撤销的页面编辑。官网写它会按这句话的意图自己选模式，默认停在 Ask，除非你让它在浏览器里做事；也可以用 /ask、/act、/dev 指定。重要操作默认先问你；若关掉这道许可，侧栏会显示警告条。隐私政策另写，打开 Act 模式本身也要你明确启用，并会显示警告条。默认模型是 WebBrain Compass 1.0，不用 API key。也可以接 llama.cpp、Ollama、vLLM、LM Studio 或别的本地 OpenAI 兼容端点，以及多家云 API。另有可选的桌面端 WebBrain Companion，用来接本地模型，不是必装。定时用 /schedule，监视页面条件用 /watch；文档写这些闹钟属于之后的一次浏览器会话，不是一台替你一直开着的云端电脑。Act 和 Dev 可以先给出计划，你同意后再动手。它会处理常见的 cookie 同意条；遇到付费墙会说明自己实际看到了什么，不编造正文，也不绕过付费墙。接本地模型时，页面内容可以留在本机；用云 API 或默认的 Compass 时，这次请求需要的上下文会交给所选服务。隐私政策写，Compass 的「Help Improve WebBrain」默认开着，可在设置里关掉。许可证以仓库 LICENSE 文件为准，是 GPL-3.0-or-later。Chrome、Firefox、Edge 商店都能装，也可以从源码加载未打包的扩展；官网安装段写免费、不必先注册账号。Edge 商店版官网写只适用于 Windows 上的 Edge。仓库 2026 年 4 月就建了，这次收录是因为 2026-11-29 的 Show HN，不是它今天才第一次出现。本库没有安装扩展或 Companion，没有登录任何网站，没有连接本地或云模型，没有让它点击或填表，也没有跑定时任务。",
+      "summaryEn": "WebBrain (https://webbrain.one/ ) is an open-source page agent that lives in your own browser's sidebar. It can read the page you are on, including PDFs, and, when you ask, click, type, scroll, navigate, upload, download, and fill forms. A run that worked can be saved as a workflow you can use again. It is not another chat box, and it is not Openfal, the same organization's separate local image and video tool. Three modes: Ask is read-only (read the page, answer, fetch URLs); Act clicks, types, navigates, uploads, downloads, and fills forms; Dev adds page source, styles, the console, the network, and reversible page edits. The site says it picks the mode from what you asked, stays in Ask unless you asked it to do something in the browser, and you can force a mode with /ask, /act, or /dev. Consequential actions ask you first; turning that permission off shows a warning in the sidebar. The privacy policy separately says turning on Act mode itself takes an explicit choice and also shows a warning. The default model is WebBrain Compass 1.0 and needs no API key. You can also point it at llama.cpp, Ollama, vLLM, LM Studio, or another local OpenAI-compatible endpoint, or at a cloud API. WebBrain Companion is an optional desktop app for local models, not a required install. /schedule defers a task and /watch polls a page condition; the docs put those alarms in a later browser session, not on a cloud computer that stays on for you. Act and Dev can show a plan and wait for you before any tool runs. It handles common cookie-consent bars. On a paywall it says what it could actually see, does not invent the article, and does not bypass the wall. With a local model, page content can stay on your machine; with a cloud API or the default Compass model, the context that request needs goes to the service you chose. The privacy policy says Compass's Help Improve WebBrain setting is on by default and can be turned off. The license, from the LICENSE file in the repo, is GPL-3.0-or-later. Install from the Chrome, Firefox, or Edge stores, or load the unpacked extension from source. The install section says it is free and does not ask you to register first. The site says the Edge store build needs Microsoft Edge on Windows. The repository was created in April 2026; this listing follows the Show HN on 2026-11-29, not a first appearance today. This library did not install the extension or Companion, did not sign in anywhere, did not connect a local or cloud model, did not have it click or fill a form, and did not run a scheduled task.",
+      "categories": [
+        "automation",
+        "research"
+      ],
+      "role": "浏览器页面代理",
+      "sourceUrl": "https://webbrain.one/",
+      "secondaryUrls": [
+        "https://github.com/webbrain-one/webbrain",
+        "https://github.com/webbrain-one/webbrain/blob/main/README.md",
+        "https://github.com/webbrain-one/webbrain/blob/main/LICENSE",
+        "https://www.webbrain.one/privacy",
+        "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
+        "https://addons.mozilla.org/firefox/addon/webbrain/",
+        "https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo",
+        "https://news.ycombinator.com/item?id=50684551",
+        "https://github.com/webbrain-one/webbrain/blob/main/docs/architecture.md",
+        "https://github.com/webbrain-one/webbrain/blob/main/docs/providers-and-models.md",
+        "https://github.com/webbrain-one/webbrain/blob/main/docs/vision-mode.md",
+        "https://github.com/webbrain-one/webbrain/blob/main/docs/slash-commands.md",
+        "https://www.webbrain.one/docs/",
+        "https://www.webbrain.one/docs/architecture/",
+        "https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.2.1"
+      ],
+      "previewImage": "/previews/webbrain.webp",
+      "sourceType": "official-docs",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": true,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "Ask 只读。Act 和 Dev 会点击、输入、跳转或改页面；重要操作默认先问你，关掉许可会看到警告条。定时和监视只在你自己的浏览器会话里跑。本库没有代为安装或操作。",
+      "approvalBoundaryEn": "Ask is read-only. Act and Dev click, type, navigate, or edit the page; consequential actions ask you first, and turning that gate off shows a warning. Schedules and watches run in your own browser session. This library did not install it or drive it.",
+      "connectors": [
+        "Chrome",
+        "Firefox",
+        "Edge",
+        "WebBrain Compass",
+        "Ollama",
+        "llama.cpp"
+      ],
+      "publishedAt": "2026-11-29",
+      "updatedAt": "2026-11-30T03:20:00Z",
+      "qualityNote": "收录理由：它装在你已经打开的浏览器侧栏里，能读当前页，也能在你许可后点击和填表，并且可以改接本地模型。适合不想为了看懂一个网页再换一个聊天窗口的人。边界：这不是今天才发布的新产品，仓库 4 月就在了，这次是随公开的 Show HN 收录。默认模型 Compass 会把这次请求需要的页面上下文交给 WebBrain，再转到上游模型；「Help Improve WebBrain」默认开着，可以关。只有改接本地模型时，页面内容才留在本机。关掉「动手前先问」会有警告条，不是没有风险。它会处理 cookie 同意条，遇到付费墙会说明看到了什么，不编造正文，也不绕过付费墙。Companion 是可选桌面端，不是必装。Edge 商店版官网写只在 Windows 上的 Edge 可用。源码公开不等于已经做过安全审计。不要和同组织的 Openfal 搞混，那是另一件本地图像和视频工具。本库没有安装扩展或 Companion，没有登录任何网站，没有连接本地或云模型，没有让它点击或填表，也没有跑定时或监视。",
+      "qualityNoteEn": "Why listed: it sits in the sidebar of the browser you already have open, can read the current page, and can click and fill forms after you allow it, including with a local model. Useful when you do not want a separate chat window just to understand a page. Limits: this is not a product that first appeared today; the repository was already there in April, and this listing follows the public Show HN. The default Compass model sends the page context that request needs to WebBrain, which forwards it to an upstream model; Help Improve WebBrain is on by default and can be turned off. Page content stays on your machine only when you switch to a local model. Turning off the ask-before-acting gate shows a warning; it does not remove the risk. It handles cookie-consent bars, and on a paywall it says what it could see, does not invent the article, and does not bypass the wall. Companion is an optional desktop app, not a required install. The site says the Edge store build needs Microsoft Edge on Windows. Open source is not the same as a completed security audit. Do not confuse it with Openfal from the same organization; that is a separate local image and video tool. This library did not install the extension or Companion, did not sign in anywhere, did not connect a local or cloud model, did not have it click or fill a form, and did not run a schedule or a watch.",
+      "verifyLog": "2026-11-30 早间（Asia/Shanghai）核对。https://webbrain.one/ 返回 HTTP 200，最终地址 https://www.webbrain.one/ ，title 为 WebBrain — Free Open-Source AI Browser Agent for Chrome, Firefox & Edge。og:image 为 https://webbrain.one/og-image.png（HTTP 200，image/png，1200×630），是标志和标语，没有用作预览。首页安装段写 Available for Chrome, Edge, and Firefox. Free, open-source, no account required. Chrome 行写 Manifest V3 · Chrome 116+；Firefox 行写 Manifest V2 · Firefox 140+；Edge 行写 Microsoft Edge does not work with Mac/Linux，以及 Manifest V3 · Windows 10/11 · Requires Microsoft Edge on Windows。功能段写 A full-featured AI agent that lives in your browser sidebar，以及 Asks before consequential actions; read-only Ask Mode is the default. 常见问题写 Ask mode (default) is read-only；Act mode enables browser actions such as clicking, typing, and navigating；Dev mode adds page-debugging tools；Consequential actions require approval by default; if that permission gate is turned off, WebBrain displays a visible warning banner. 同一页写 cookie 条会先处理，付费墙会如实说明、不编造正文、不绕过（原文点名不使用 archive.today、12ft.io 等方式）。模型常见问题写默认从 hosted Compass 开始，离线要自己配 llama.cpp 或 Ollama。README（https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md ，HTTP 200）写三个模式和 /ask /act /dev；WebBrain Compass 1.0 is the default and needs no API key；本地列出 llama.cpp、Ollama、vLLM、LM Studio 以及其它 OpenAI 兼容端点；WebBrain Companion 是 separate desktop app，链接 https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.2.1 。该 release 的 API：name 为 WebBrain Companion 0.2.1，published_at 2026-11-26T13:59:26Z，prerelease false。README 写 Saved workflows、/schedule、/watch，以及 Plan before Act。Settings → Models → LLM ships 151 built-in provider cards on Chromium (150 on Firefox) 这句话只记在这里；docs/providers-and-models.md 写 Settings → Models → LLM lists 151 built-in providers on Chromium and 150 on Firefox。docs/slash-commands.md 写 /watch 默认 60 秒、--secs 接受 30–120，轮询在 dedicated inactive tabs。docs/architecture.md 的 Scheduled Tasks 写 The scheduler lets the agent defer work to a future browser session using the browser's alarms API；/watch 是 source 为 watch 的 task，在 dedicated inactive tab 里按 30–120 秒轮询。LICENSE 文件开头写 WebBrain 33.0.0 and later 采用 GPL-3.0-or-later；这是许可证适用范围，不是本库读到的当前商店版本号。gh api repos/webbrain-one/webbrain：license.spdx_id 为 NOASSERTION，created_at 2026-04-06T15:17:01Z，pushed_at 2026-11-29T01:18:37Z，stargazers_count 1786，forks_count 242，homepage https://webbrain.one 。隐私政策 https://www.webbrain.one/privacy HTTP 200：本地模型请求留在本机；Compass 把请求发到 WebBrain 再转到 OpenRouter 和上游模型；Help Improve WebBrain 默认开，Settings → Advanced 可关；Act mode requires explicit activation and displays a visible warning banner。商店页只核对了 HTTP：Chrome、Firefox、Edge 三条链接均为 200，没有登录商店账号，也没有读完商店正文。Show HN https://news.ycombinator.com/item?id=50684551 ，Firebase API score 28、descendants 13、by webbrain-one、url 指向仓库、time 2026-11-29T02:52:45Z。首页还链到一篇 URL 里带 2026/11/20 的 Mozilla 插件介绍，本库没有打开那篇文章。https://www.webbrain.one/docs/ 与 /docs/architecture/ 均为 HTTP 200。预览：无头 Chrome 打开官网，取 .hero-visual 整块官方演示（侧栏在读一篇示例文章），设备像素比 2，得到 1486×1113 PNG，等比缩到 1068×800，左右各补 66px 页面边缘色，成 1200×800 WebP。没有裁切这块演示，没有加字。示例文章里的数字是官网演示文案，不是本库的测量，也没有写进正文。去重：main c088c54 的 cases 里没有 webbrain 或 webbrain.one；开放 PR 标题和正文检索没有这条（#183 Openfal 只提到 webbrain-one 组织，是另一件产品）。未做：没有安装扩展或 Companion，没有 Load unpacked，没有登录网站，没有连接模型，没有点击、填表、定时或监视。",
+      "verifyLogEn": "Checked on the morning of 2026-11-30 (Asia/Shanghai). https://webbrain.one/ returned HTTP 200 and landed on https://www.webbrain.one/ , title WebBrain — Free Open-Source AI Browser Agent for Chrome, Firefox & Edge. og:image is https://webbrain.one/og-image.png (HTTP 200, image/png, 1200×630), a logo and tagline, and was not used as the preview. The install section says Available for Chrome, Edge, and Firefox. Free, open-source, no account required. Chrome is Manifest V3 · Chrome 116+; Firefox is Manifest V2 · Firefox 140+; Edge says Microsoft Edge does not work with Mac/Linux and Manifest V3 · Windows 10/11 · Requires Microsoft Edge on Windows. The features section says A full-featured AI agent that lives in your browser sidebar and Asks before consequential actions; read-only Ask Mode is the default. The FAQ says Ask mode (default) is read-only; Act mode enables clicking, typing, and navigating; Dev mode adds page-debugging tools; Consequential actions require approval by default; if that permission gate is turned off, WebBrain displays a visible warning banner. The same page says cookie bars are handled first, and a paywall is reported honestly, with no invented article and no bypass (it names archive.today and 12ft.io as things it does not use). The model FAQ says it starts on hosted Compass, and offline use means configuring llama.cpp or Ollama. The README (https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md , HTTP 200) describes the three modes and /ask /act /dev; WebBrain Compass 1.0 is the default and needs no API key; local options include llama.cpp, Ollama, vLLM, LM Studio, and other OpenAI-compatible endpoints; WebBrain Companion is a separate desktop app, linked at https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.2.1 . That release's API: name WebBrain Companion 0.2.1, published_at 2026-11-26T13:59:26Z, prerelease false. The README also lists saved workflows, /schedule, /watch, and Plan before Act. The sentence Settings → Models → LLM ships 151 built-in provider cards on Chromium (150 on Firefox) is recorded only here; docs/providers-and-models.md says Settings → Models → LLM lists 151 built-in providers on Chromium and 150 on Firefox. docs/slash-commands.md says /watch defaults to 60 seconds, --secs accepts 30–120, and polls run in dedicated inactive tabs. Scheduled Tasks in docs/architecture.md says The scheduler lets the agent defer work to a future browser session using the browser's alarms API; /watch is a task whose source is watch and polls a dedicated inactive tab every 30–120 seconds. The LICENSE file opens by saying WebBrain 33.0.0 and later is GPL-3.0-or-later; that is the license scope, not a store version number read here. gh api repos/webbrain-one/webbrain: license.spdx_id NOASSERTION, created_at 2026-04-06T15:17:01Z, pushed_at 2026-11-29T01:18:37Z, stargazers_count 1786, forks_count 242, homepage https://webbrain.one . Privacy policy https://www.webbrain.one/privacy HTTP 200: local-model requests stay on the device; Compass sends the request to WebBrain and on to OpenRouter and the upstream model; Help Improve WebBrain is on by default and can be turned off under Settings → Advanced; Act mode requires explicit activation and displays a visible warning banner. Store pages were checked for HTTP only: the Chrome, Firefox, and Edge links all returned 200. No store account was signed in, and the store body copy was not read through. Show HN https://news.ycombinator.com/item?id=50684551 , Firebase API score 28, descendants 13, by webbrain-one, url pointing at the repo, time 2026-11-29T02:52:45Z. The homepage also links a Mozilla add-ons spotlight whose URL contains 2026/11/20; that article was not opened. https://www.webbrain.one/docs/ and /docs/architecture/ both returned HTTP 200. Preview: headless Chrome opened the site and captured the whole .hero-visual official demo (the sidebar reading a sample article) at device scale 2, a 1486×1113 PNG, scaled to 1068×800 and padded 66px on the left and right with the page edge color to a 1200×800 WebP. That demo block was not cropped and no text was added. Figures inside the sample article are the site's demo copy, were not measured here, and are not in the entry body. Dedupe: webbrain and webbrain.one are absent from cases on main c088c54; open PR titles and bodies do not contain this entry (#183 Openfal only mentions the webbrain-one organization, a different product). Not done: the extension and Companion were not installed, the unpacked build was not loaded, no site was signed in to, no model was connected, and no click, form, schedule, or watch was run.",
+      "landing": {
+        "what": "一个装在 Chrome、Firefox 或 Windows 上的 Edge 侧栏里的页面代理。你对着当前页说话：只问它，它就读页面回答；让它动手，它才点击、输入和跳转，而且重要操作默认先停下来等你。模型可以是免密钥的默认 Compass，也可以换成你自己机器上的模型。仓库从 2026 年 4 月就公开了，这次是随 11 月 29 日的 Show HN 写进目录。",
+        "whatEn": "A page agent in the sidebar of Chrome, Firefox, or Edge on Windows. You talk to it about the page you are on: ask a question and it reads and answers; ask it to act and it clicks, types, and navigates, stopping for you before consequential steps. The model can be the no-key default, Compass, or one running on your own machine. The repository has been public since April 2026; this catalog entry follows the 29 November Show HN.",
+        "steps": [
+          {
+            "title": "装进浏览器，不必先注册",
+            "titleEn": "Install it in the browser, with no account first",
+            "body": "官网安装段写免费，不必先注册账号。Chrome、Firefox 从各自的商店安装；Edge 商店版官网写只适用于 Windows。也可以按 README 从源码加载未打包的扩展。桌面端 Companion 是可选的，不装也能用默认模型。",
+            "bodyEn": "The install section says it is free and does not ask you to register first. Chrome and Firefox install from their stores; the site says the Edge store build needs Windows. You can also load the unpacked extension from source, as the README describes. The desktop Companion is optional; the default model works without it.",
+            "links": [
+              {
+                "href": "https://webbrain.one/",
+                "label": "WebBrain 官网",
+                "labelEn": "WebBrain home"
+              },
+              {
+                "href": "https://github.com/webbrain-one/webbrain/blob/main/README.md",
+                "label": "README（含从源码加载）",
+                "labelEn": "README, including load-from-source"
+              }
+            ]
+          },
+          {
+            "title": "先用 Ask，要动手再切 Act",
+            "titleEn": "Start in Ask, and switch to Act only when it should touch the page",
+            "body": "默认是只读的 Ask。让它点击、填表或跳转时用 Act；要看源码、样式、控制台或改页面时用 Dev。消息开头可以写 /ask、/act 或 /dev。重要操作默认会先问你。",
+            "bodyEn": "The default is read-only Ask. Use Act when it should click, fill a form, or navigate, and Dev when you want source, styles, the console, or a reversible page edit. Start a message with /ask, /act, or /dev. Consequential actions ask you first.",
+            "links": [
+              {
+                "href": "https://github.com/webbrain-one/webbrain/blob/main/docs/slash-commands.md",
+                "label": "斜杠命令文档",
+                "labelEn": "Slash commands"
+              }
+            ]
+          },
+          {
+            "title": "决定页面内容要不要离开这台电脑",
+            "titleEn": "Decide whether page content leaves this computer",
+            "body": "继续用默认 Compass，请求需要的上下文会交给 WebBrain 再转到上游模型，改进开关默认开着。想让页面留在本机，就改接 llama.cpp、Ollama 或别的本地端点。定时和监视用 /schedule 和 /watch，它们跑在浏览器自己的会话里。",
+            "bodyEn": "Stay on the default Compass and the context that request needs goes to WebBrain and then to an upstream model, with the improvement setting on by default. To keep the page on your machine, point it at llama.cpp, Ollama, or another local endpoint. /schedule and /watch run inside the browser's own session.",
+            "links": [
+              {
+                "href": "https://www.webbrain.one/privacy",
+                "label": "隐私政策",
+                "labelEn": "Privacy policy"
+              },
+              {
+                "href": "https://github.com/webbrain-one/webbrain/blob/main/docs/providers-and-models.md",
+                "label": "模型与提供方文档",
+                "labelEn": "Providers and models"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "许可证以仓库 LICENSE 文件为准，写的是 GPL-3.0-or-later。GitHub 接口的 license 字段当时是 NOASSERTION，不要只看那个字段。",
+            "textEn": "The license is the LICENSE file in the repo, which says GPL-3.0-or-later. The GitHub API license field was NOASSERTION at the check; do not rely on that field alone."
+          },
+          {
+            "text": "默认 Compass 会把请求需要的页面上下文交出去，「Help Improve WebBrain」默认开着。本地模型才是页面留在本机的那条路。源码公开不是安全审计。",
+            "textEn": "Default Compass sends the page context a request needs, and Help Improve WebBrain is on by default. A local model is the path where the page stays on your machine. Open source is not a security audit."
+          },
+          {
+            "text": "关掉动手前的许可会看到警告条，不是因此变得可以无人看管。付费墙它会说明看到了什么，不编造、不绕过。",
+            "textEn": "Turning off the permission gate shows a warning; it does not make the agent safe to leave unattended. On a paywall it says what it could see, and it does not invent or bypass."
+          },
+          {
+            "text": "官网演示里的示例文章和数字是页面上的示意。本库没有安装扩展或 Companion，没有连接模型，没有让它点击、填表或跑定时任务。",
+            "textEn": "The sample article and figures in the site demo are illustration on the page. This library did not install the extension or Companion, did not connect a model, and did not have it click, fill a form, or run a scheduled task."
+          }
+        ],
+        "previewCredit": "预览：WebBrain 官网首页的官方侧栏演示（示例文章），无头 Chrome 截下整块后等比缩小，左右补页面边缘色成 3:2，未裁切。不是本库安装扩展后的画面。",
+        "previewCreditEn": "Preview: the official sidebar demo on the WebBrain homepage (a sample article), captured whole in headless Chrome, scaled down, and padded left and right with the page edge color to 3:2, not cropped. Not a shot after this library installed the extension."
+      }
+    },
+    {
+      "id": "curiosity-echo",
+      "slug": "curiosity-echo",
+      "title": "Echo：Curiosity Studio 里的个人助手，读你已有权限的邮件和日程，改动要你批准",
+      "titleEn": "Echo: the personal assistant in Curiosity Studio that reads what you can already see and waits for approval",
+      "kind": "tool",
+      "hook": "工作室里的默认个人助手，发信和改日程都要你先批准。",
+      "hookEn": "Curiosity Studio's default assistant. Mail and calendar changes wait for you.",
+      "summary": "Echo 是 Curiosity Studio 里每个人默认对话的助手，不是一个单独的 App，也不是替你自动把信发出去的邮箱客户端。宣布文（https://blog.curiosity.ai/blog/2026-11-meet-echo ，页面写 2026-11-27）说，他只使用这个成员自己同步到、而且本来就有权限看的邮件、聊天、文件、日历、议题或工单、联系人和笔记。他可以起草回复、回复邀请、建立或改期会议、写笔记、给议题加星、把文件加到 space。这些都会先变成对话里的一张卡片，你批准之前不会执行。邮件卡片可以改收件人、主题和正文；发送或存草稿都要你按，邮件不会在你按下发送之前离开。勾了「不要再问」之后，可以按命令和来源记住一段时间或一直不再问；邮件这边即使勾了，也只允许不再询问就存草稿，发送仍然要等你。这些许可在 Preferences → AI Assistant 里可以收回。他不会提议用你没连接的邮箱发信，不会在你没同步的日历上建事件，也不会去改别人组织的会议。工作区管理员如果关掉收件箱、日历等，Echo 会失去对应的文件夹和命令。管理员可以改他的说明、工具和技能，名称和形象保持不变。管理员另有 @Sudo，那是改工作区本身的助手，不是 Echo。文档页（https://docs.curiosity.ai/workspace-build/ai-and-agents/echo ）把能读的文件夹和会改东西的命令列了出来，并写邮件绝不会由 Echo 单独发出。发布状态：宣布文末尾写 Echo ships with the next release of Curiosity Studio。公开更新日志最新一条是 11 月 23 日的 v26.11.74040，早于这篇宣布，日志里没有更晚的条目写 Echo 已经随某个已发布版本上线。文档已经用现在时描述他，但本库没有安装 Studio，不能写成你今天打开就一定已经能用。同月产品综述（页面写 2026-11-23）说工作区可接 Gmail、Google Calendar、Google Drive 和 Outlook Calendar，那是工作区的连接，Echo 只能看见已经为这个人同步、而且他本来就能打开的内容。价格页写开发者方案免费、最多 10 个测试用户、开发用途不限时间，企业方案从 50 人起、价格另谈，装在自己的服务器或私有云。这是工作室产品里的助手，不是免费的消费级邮箱。本库没有注册或安装 Curiosity Studio，没有连接 Gmail、日历或聊天，没有向 Echo 提问，没有批准任何操作，没有发信或改日程。",
+      "summaryEn": "Echo is the assistant every person in a Curiosity Studio workspace talks to by default. He is not a separate app, and he is not a mail client that sends for you on his own. The announcement (https://blog.curiosity.ai/blog/2026-11-meet-echo , the page says 2026-11-27) says he uses only the mail, chat, files, calendar, issues or tickets, contacts, and notes that this member already synced and already had permission to see. He can draft a reply, answer an invitation, create or move a meeting, write a note, star an issue, or add a file to a space. Each of those shows up first as a card in the chat and does not run until you approve it. An email card lets you edit the recipients, subject, and body; sending or saving a draft both wait for your button, and the mail does not leave before you press send. Don't ask again can remember a command and a source for a while or for good; on email, even that box only allows saving a draft without asking, and sending still waits for you. Those allowances can be taken back under Preferences → AI Assistant. He will not propose mail from a mailbox you have not connected, an event on a calendar you have not synced, or a change to a meeting someone else organizes. If administrators turn off the inbox, the calendar, and similar switches, Echo loses the matching folders and commands. Administrators can edit his instructions, tools, and skills; his name and picture stay the same. Administrators also have @Sudo, the assistant who changes the workspace itself, which is not Echo. The docs (https://docs.curiosity.ai/workspace-build/ai-and-agents/echo ) list the folders he can read and the commands that change something, and say an email is never sent by Echo alone. Release status: the announcement ends with Echo ships with the next release of Curiosity Studio. The newest public changelog entry is v26.11.74040 on 23 November, which is before that announcement, and no later note on that page says Echo has shipped in a released build. The docs already describe him in the present tense, but this library did not install Studio and cannot say that opening it today already includes him. The same month's product overview (the page says 2026-11-23) says a workspace can connect Gmail, Google Calendar, Google Drive, and Outlook Calendar. Those are workspace connections; Echo only sees what was synced for this person and what they could already open. The pricing page says the developer plan is free for up to 10 test users with no time limit for development use, and Enterprise starts from 50 users at a custom price, on your own servers or private cloud. This is an assistant inside a studio product, not a free consumer mail app. This library did not sign up for or install Curiosity Studio, did not connect Gmail, a calendar, or chat, did not ask Echo anything, did not approve an action, and did not send mail or change a calendar.",
+      "categories": [
+        "productivity"
+      ],
+      "role": "个人助手",
+      "sourceUrl": "https://blog.curiosity.ai/blog/2026-11-meet-echo",
+      "secondaryUrls": [
+        "https://blog.curiosity.ai/blog/2026-11-release-overview",
+        "https://curiosity.ai/",
+        "https://curiosity.ai/studio/",
+        "https://curiosity.ai/pricing/",
+        "https://docs.curiosity.ai/workspace-build/ai-and-agents/echo",
+        "https://docs.curiosity.ai/changelog/"
+      ],
+      "previewImage": "/previews/curiosity-echo.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "读是按你已有的权限。改日程、回邀请、加星、把文件放进 space，都先出现卡片，你批准之前不执行。邮件即使勾了不再询问，也只能存草稿，发送仍要你按。本库没有代为批准或发送。",
+      "approvalBoundaryEn": "Reading follows permissions you already have. Calendar changes, invitation replies, stars, and adding a file to a space appear as cards and do not run until you approve them. Even with don't-ask-again, email can only be saved as a draft; sending still waits for you. This library did not approve or send anything.",
+      "connectors": [
+        "Curiosity Studio",
+        "Gmail",
+        "Google Calendar",
+        "Outlook",
+        "Slack"
+      ],
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-30T03:20:00Z",
+      "qualityNote": "收录理由：这是工作室里面向个人的默认助手，只读你本来就能看的邮件、聊天、文件和日程，改日程或把信发出去之前先给你一张卡片。边界要先看发布状态。宣布文写他随 Curiosity Studio 的下一版一起交付。公开更新日志在这篇宣布之前停在 11 月 23 日，没有更晚的发行说明写他已经在某个已发布版本里。文档页已经用现在时写他能读什么、有哪些命令、批准怎么运作，但本库没有在已安装的 Studio 里见到他，不能写成读者今天打开就一定已经可用。Curiosity 这套产品早就有了，新的是这个默认的个人助手。他不是管整个工作室的 Sudo：Sudo 改工作区本身，Echo 只用这个人自己的那一份。管理员关掉收件箱或日历，他就失去对应的能力。价格页是开发者方案和企业方案，不是免费的消费级邮箱；开发者方案写明免费、最多十个测试用户，企业方案从五十人起、价格另谈。本库没有注册，没有安装 Studio，没有连接邮箱或日历，没有向他提问，也没有批准任何卡片。",
+      "qualityNoteEn": "Why listed: he is the default personal assistant inside the studio. He reads only the mail, chat, files, and calendar you could already see, and a calendar change or an outgoing email waits on a card. The release boundary comes first. The announcement says he ships with the next release of Curiosity Studio. The public changelog stops on 23 November, before that post, and has no later note saying he is already in a released build. The docs already describe, in the present tense, what he can read, which commands he has, and how approval works, but this library did not see him in an installed Studio and cannot say that opening the product today already includes him. The Curiosity suite is older; what is new is this default personal assistant. He is not Sudo, who administers the workspace: Sudo changes the workspace itself, and Echo stays on one person's own data. If administrators turn off the inbox or the calendar, he loses those abilities. The pricing page is a developer plan and an enterprise plan, not a free consumer mailbox; the developer plan says free for up to ten test users, and enterprise starts at fifty people with a custom price. This library did not sign up, did not install Studio, did not connect mail or a calendar, did not ask him anything, and did not approve a card.",
+      "verifyLog": "2026-11-30 早间（Asia/Shanghai）核对。宣布文 https://blog.curiosity.ai/blog/2026-11-meet-echo HTTP 200，title 含 Meet Echo，署名 Rafael，日期 2026-11-27。正文写 Echo is the new default assistant in Curiosity Studio；数据范围是 emails, chat messages, files, calendar, issues, tickets, contacts and notes；动作先以卡片出现，nothing happens until you approve it；邮件卡片可改收件人、主题和正文，An email never leaves without that press；Don't ask again 可按命令和来源设为 always 或接下来 1、4、8、24 小时，邮件只覆盖存草稿，sending still waits for you；收回处是 Preferences → AI Assistant。拒绝项：没连接的邮箱、没同步的日历、别人组织的会议。管理员关掉 inbox、calendar、contacts、notes 或 spaces 后，Echo 失去对应文件夹和命令。管理员可改 instructions, tools and skills，name and picture stay the same。文末原句：Echo ships with the next release of Curiosity Studio. 文头图 https://blog.curiosity.ai/assets/headers/2026-11-meet-echo.png HTTP 200，image/png，1800×600。文档 https://docs.curiosity.ai/workspace-build/ai-and-agents/echo HTTP 200，title Curiosity - Echo (User Assistant)。页内写他是默认助手，读 mail、chat、files、calendar、issues、tickets、contacts、notes；改东西的命令包括 reply、forward、draft-email、rsvp、create-event、update-event、note、favorite、add-to-space 等，每条都是提案；提示框标题 An email is never sent by Echo alone。沙箱无网络、不碰服务器磁盘，读经过本人权限。页面没有写 Echo 自己会定时跑；工作室另有 scheduled tasks 的管理编辑器，本条不因此把 Echo 标成例行。更新日志 https://docs.curiosity.ai/changelog/ HTTP 200，最新 <time> 为 23 Nov 2026，版本锚点 v26.11.74040，Docker 标签 curiosityai/curiosity:74040。全文检索 Echo 只有两处无关的 echoing / echoed 用词，没有 Echo 这个助手的发行说明。https://docs.curiosity.ai/workspace/changelog 返回「This page has moved」，正文没有 Echo。综述 https://blog.curiosity.ai/blog/2026-11-release-overview HTTP 200，页面含日期 2026-11-23，写 Gmail, Google Calendar, Google Drive and Outlook Calendar run in the workspace itself。官网 https://curiosity.ai/ HTTP 200，title Curiosity Studio | Build enterprise AI by describing it。产品页 https://curiosity.ai/studio/ HTTP 200。价格页 https://curiosity.ai/pricing/ HTTP 200，title Pricing | Developer and Enterprise Studio plans；Developer 写 Up to 10 test users、价格 Free、No time limit for development use；Enterprise Studio 写 Starting from 50 users、价格 Custom。预览：宣布文头图 1800×600 等比缩到 1200×400，上下各补 200px 图片角上的颜色，成 1200×800 WebP，没有裁切，没有加字。这是官方配图，不是登录 Studio 后的界面。去重：main c088c54 与开放 PR 标题正文没有 curiosity-echo、meet-echo 或这条宣布地址。未做：没有注册或安装 Studio，没有连接 Gmail、日历或聊天，没有向 Echo 提问，没有批准卡片，没有发信或改日程。",
+      "verifyLogEn": "Checked on the morning of 2026-11-30 (Asia/Shanghai). The announcement https://blog.curiosity.ai/blog/2026-11-meet-echo returned HTTP 200, title containing Meet Echo, byline Rafael, date 2026-11-27. The body says Echo is the new default assistant in Curiosity Studio; the data is emails, chat messages, files, calendar, issues, tickets, contacts and notes; actions appear as cards first and nothing happens until you approve it; an email card can change recipients, subject, and body, and An email never leaves without that press; Don't ask again can be always or the next 1, 4, 8, or 24 hours per command and source, and on email it only covers saving a draft, with sending still waiting for you; allowances are taken back under Preferences → AI Assistant. Refusals: a mailbox you have not connected, a calendar you have not synced, a meeting someone else organizes. Turning off inbox, calendar, contacts, notes, or spaces removes the matching folders and commands. Administrators may edit instructions, tools and skills; the name and picture stay the same. The closing sentence is Echo ships with the next release of Curiosity Studio. The header image https://blog.curiosity.ai/assets/headers/2026-11-meet-echo.png returned HTTP 200, image/png, 1800×600. The docs https://docs.curiosity.ai/workspace-build/ai-and-agents/echo returned HTTP 200, title Curiosity - Echo (User Assistant). The page says he is the default assistant and reads mail, chat, files, calendar, issues, tickets, contacts, and notes; changing commands include reply, forward, draft-email, rsvp, create-event, update-event, note, favorite, add-to-space, and each is a proposal; the callout title is An email is never sent by Echo alone. The sandbox has no network and no access to the server disk, and reads go through the person's own permissions. The page does not say Echo himself runs on a timer; Studio has a separate admin editor for scheduled tasks, and this entry does not mark Echo as a routine because of that. The changelog https://docs.curiosity.ai/changelog/ returned HTTP 200. The newest time element is 23 Nov 2026, anchor v26.11.74040, Docker tag curiosityai/curiosity:74040. Searching the page for Echo found only two unrelated uses of echoing / echoed, and no release note for the Echo assistant. https://docs.curiosity.ai/workspace/changelog says the page has moved and its body does not mention Echo. The overview https://blog.curiosity.ai/blog/2026-11-release-overview returned HTTP 200, contains the date 2026-11-23, and says Gmail, Google Calendar, Google Drive and Outlook Calendar run in the workspace itself. https://curiosity.ai/ returned HTTP 200, title Curiosity Studio | Build enterprise AI by describing it. https://curiosity.ai/studio/ returned HTTP 200. The pricing page https://curiosity.ai/pricing/ returned HTTP 200, title Pricing | Developer and Enterprise Studio plans; Developer says Up to 10 test users, price Free, No time limit for development use; Enterprise Studio says Starting from 50 users, price Custom. Preview: the 1800×600 announcement header was scaled to 1200×400 and padded 200px above and below with the color at the image corner, to a 1200×800 WebP, nothing cropped, no text added. It is the official illustration, not a screen from a signed-in Studio. Dedupe: main c088c54 and open PR titles and bodies do not contain curiosity-echo, meet-echo, or this announcement URL. Not done: no sign-up, no Studio install, no Gmail, calendar, or chat connection, no question to Echo, no approved card, no sent mail, and no calendar change.",
+      "landing": {
+        "what": "Curiosity 这套企业工作室里，每个人打开对话时默认叫到的那个助手。他按你已经同步、而且你本来就能看的邮件、聊天、文件和日程来回答。要改日程、回邀请或把信发出去，他先在对话里放一张卡片。工作室本身不是今天才有的；这篇宣布新的是 Echo 这个默认助手，而且原文写他随下一版 Studio 一起交付。",
+        "whatEn": "Inside Curiosity's studio, this is the assistant a new conversation starts with. He answers from the mail, chat, files, and calendar you already synced and could already see. To change a calendar, answer an invitation, or send mail, he first puts a card in the chat. The studio itself is older; the announcement's new piece is Echo as the default assistant, and the post says he ships with the next Studio release.",
+        "contrast": {
+          "leftLabel": "Echo",
+          "leftLabelEn": "Echo",
+          "rightLabel": "Sudo",
+          "rightLabelEn": "Sudo",
+          "rows": [
+            {
+              "aspect": "他动的是什么",
+              "aspectEn": "What he changes",
+              "left": "这个人自己的邮件、日程、笔记和收藏。改之前先给卡片。",
+              "leftEn": "This person's own mail, calendar, notes, and favorites. A card comes first.",
+              "right": "工作区本身：接入、工具、结构和设置。那是管理员的助手。",
+              "rightEn": "The workspace itself: connections, tools, structure, and settings. That is the admin assistant."
+            },
+            {
+              "aspect": "谁能在首页叫他",
+              "aspectEn": "Who can call him from home",
+              "left": "工作区里的每个人，新对话默认就是他。",
+              "leftEn": "Everyone in the workspace. A new chat starts with him.",
+              "right": "管理员在首页框里另外看到 @Sudo。",
+              "rightEn": "Administrators also see @Sudo in the home box."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先确认你的 Studio 里有没有他",
+            "titleEn": "Check whether your Studio already has him",
+            "body": "宣布文写他随下一版交付。公开更新日志在 11 月 23 日之后没有一条写他已经发布。文档已经描述他的行为。打开自己的 Studio 之前，先对一下你安装的版本说明，不要假定今天一定看得到。",
+            "bodyEn": "The announcement says he ships with the next release. The public changelog has no entry after 23 November saying he has shipped. The docs already describe how he behaves. Before you open your own Studio, compare the release notes of the build you have, and do not assume he is there today.",
+            "links": [
+              {
+                "href": "https://blog.curiosity.ai/blog/2026-11-meet-echo",
+                "label": "宣布文：Meet Echo",
+                "labelEn": "Announcement: Meet Echo"
+              },
+              {
+                "href": "https://docs.curiosity.ai/changelog/",
+                "label": "Curiosity 更新日志",
+                "labelEn": "Curiosity changelog"
+              }
+            ]
+          },
+          {
+            "title": "他只能读你已经能看的那些",
+            "titleEn": "He can read only what you can already see",
+            "body": "邮件、聊天、文件、日历、议题和笔记来自这个人自己的同步。没连接的邮箱和没同步的日历，他不会拿来发信或建事件。管理员关掉收件箱或日历，对应的命令就没有了。",
+            "bodyEn": "Mail, chat, files, calendar, issues, and notes come from what this person synced. He will not send from a mailbox you have not connected or create an event on a calendar you have not synced. If administrators turn off the inbox or the calendar, those commands go away.",
+            "links": [
+              {
+                "href": "https://docs.curiosity.ai/workspace-build/ai-and-agents/echo",
+                "label": "Echo 文档：能读什么、有哪些命令",
+                "labelEn": "Echo docs: what he reads and which commands"
+              },
+              {
+                "href": "https://blog.curiosity.ai/blog/2026-11-release-overview",
+                "label": "11 月综述里的工作区连接",
+                "labelEn": "November overview of workspace connections"
+              }
+            ]
+          },
+          {
+            "title": "卡片批准之前，什么都不会改",
+            "titleEn": "Nothing changes until you approve the card",
+            "body": "回复、改期、加星、放进 space，都先是一张卡片。邮件要你按发送或存草稿。勾了不再询问，邮件也只是可以不再问就存成草稿，发送还是要等你。",
+            "bodyEn": "Replies, reschedules, stars, and adding a file to a space start as a card. Mail waits for you to press send or save as draft. Don't ask again, on email, only allows saving a draft without asking. Sending still waits.",
+            "links": [
+              {
+                "href": "https://docs.curiosity.ai/workspace-build/ai-and-agents/echo",
+                "label": "批准怎么运作",
+                "labelEn": "How approval works"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "宣布文写 Echo 随下一版 Curiosity Studio 交付。11 月 23 日之后的公开更新日志里没有他已上线的发行说明。文档用现在时写成已有的助手。本库没有安装，不能保证你今天打开就看得到。",
+            "textEn": "The announcement says Echo ships with the next Curiosity Studio release. No public changelog entry after 23 November says he has shipped. The docs describe him in the present tense as an assistant that exists. This library did not install it and cannot promise you will see him today."
+          },
+          {
+            "text": "他不是独立 App，也不会在你按下发送之前把邮件送出去。不要和改工作区的 Sudo 当成同一个人。",
+            "textEn": "He is not a separate app, and he does not send mail before you press send. Do not treat him as the same person as Sudo, who changes the workspace."
+          },
+          {
+            "text": "价格页是开发者方案（免费，最多十个测试用户）和企业方案（从五十人起，价格另谈）。本库没有注册，也没有安装 Studio。",
+            "textEn": "The pricing page is a developer plan (free, up to ten test users) and an enterprise plan (from fifty people, custom price). This library did not sign up and did not install Studio."
+          },
+          {
+            "text": "预览是宣布文的官方头图，不是登录后的界面。本库没有连接邮箱或日历，没有向 Echo 提问，也没有批准任何操作。",
+            "textEn": "The preview is the announcement's official header image, not a signed-in screen. This library did not connect mail or a calendar, did not ask Echo anything, and did not approve an action."
+          }
+        ],
+        "previewCredit": "预览：宣布文的官方头图（像素猫），原图 1800×600，等比缩小后上下补图片边缘色成 3:2，未裁切。不是本库登录 Curiosity Studio 后的画面。",
+        "previewCreditEn": "Preview: the official header image on the announcement (the pixel cat), originally 1800×600, scaled down and padded above and below with the image edge color to 3:2, not cropped. Not a screen from Curiosity Studio after this library signed in."
+      }
+    },
+    {
+      "id": "clawdtime",
+      "slug": "clawdtime",
+      "title": "ClawdTime：装在 Mac 上的电脑操控代理，卡住时可以打电话问你",
+      "titleEn": "ClawdTime: a Mac computer-use agent that can call you when it gets stuck",
+      "kind": "tool",
+      "hook": "装在 Mac 上的电脑操控代理，需要你时可以打电话来问。",
+      "hookEn": "A Mac agent that drives your apps and browser, and can call when it needs you.",
+      "summary": "ClawdTime（https://www.clawdtime.com/ ）是装在 Mac 上的电脑操控代理：你用自然语言交代任务，它打开本机应用和浏览器，点击、输入、读屏幕，橙色光标会在动作前标出位置。需要你判断或登录时，它可以打电话来问，但这是预览，不是装完就能用的电话秘书。官网写系统要求是 Apple 芯片、macOS 14 或更新，页脚写 Version 0.4.0 is an early release。安装可以下载经过 Apple 签名和公证的 Mac 应用，或在终端粘贴官网的一行安装命令（无 sudo，只给当前用户装）。设置要你自己的模型密钥，以及辅助功能和屏幕录制两项权限，只有你本人能给。它可以在指定时间做事，官网的例子是每天早上 9 点查看收件箱并告诉你有什么新邮件；记忆要你打开才记。它也可以列出本机的 Claude Code 和 Codex 会话，并在聊天里回答它们的许可请求。安全边界按官网和隐私页写：付款或永久删除前会问；发送或发帖前也会问，除非你的话已经明确要它发送或发帖。密码由你在 Mac 上输入，它不会向你要密码，也不会往密码框里打字。可以按 Stop、按住 Escape，或者说 stop。屏幕画面只送给你选的模型服务商，不写到磁盘。电话预览需要 Chert 的电话线路，而且入门页写今天还需要从源码安装。没接听不等于同意；打不通会发一条短信。不要写成所有人装完就能 FaceTime。价格页（页上写 Updated 28 November 2026）写下载和使用免费，不注册、不向 ClawdTime 付费，你向自己的模型服务商付费。电话预览走 Chert 自己的套餐。页面上的每月约 25 美元等是计划中、尚未开售，现在不能买。模型方面，官网举例 OpenAI、Anthropic、Google Gemini、Mistral、Groq、OpenRouter 或自建端点；语音需要 OpenAI 的密钥。这是举例，不是本库测过的完整名单。仓库 https://github.com/cherthq/clawdtime 的接口没有许可证，仓库根目录也没有 LICENSE 文件，本条不把它写成已确认的开源项目。它不是给已有编程助手接上的后台引擎，自己就是这台 Mac 上的操控代理。本库没有下载应用，没有执行安装命令，没有打开应用，没有授权辅助功能或屏幕录制，没有填写模型密钥，没有让它操作任何应用或浏览器，没有打电话或发短信，也没有连接 Claude Code 或 Codex。",
+      "summaryEn": "ClawdTime (https://www.clawdtime.com/ ) is a computer-use agent you install on a Mac. You describe a task in plain language; it opens local apps and the browser, clicks, types, and reads the screen, and an orange cursor marks the spot before it moves. When it needs a decision or a sign-in, it can call and ask, but that phone path is a preview, not a finished phone secretary you get on install. The site says it needs Apple silicon and macOS 14 or later, and the footer says Version 0.4.0 is an early release. Install by downloading the Mac app, which the site says is signed and notarized by Apple, or by pasting the site's one-line install command in Terminal (no sudo, for your user only). Setup asks for your own model key and for two macOS permissions, Accessibility and Screen Recording, which only you can grant. It can do a task at a set time; the site's example is checking the inbox every morning at 9 and telling you what is new. Memory is kept only if you turn it on. It can also list the Claude Code and Codex sessions on the Mac and answer their permission requests from the chat. The safety lines, from the site and the privacy page: it asks before a payment or a delete you cannot undo, and it asks before a send or a post unless your request already told it to send or post. You type passwords on the Mac. It does not ask you for one, and it does not type into a password field. You can press Stop, hold Escape, or say stop. Pictures of the screen go only to the model provider you chose and are not written to disk. The phone preview needs a phone line from Chert, and the getting-started page says it still needs the source install today. A missed call is not a yes. If the call does not connect, it sends one text. Do not read this as FaceTime for everyone after a normal install. The pricing page (it says Updated 28 November 2026) says download and use are free, with no sign-up and no payment to ClawdTime; you pay your model provider. The phone preview uses Chert's own plans. The roughly $25 a month figure on the page is a planned price and is not on sale, so it cannot be bought now. For models, the site gives examples: OpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter, or your own endpoint. Voice needs an OpenAI key. Those are examples, not a complete list this library tested. The API for https://github.com/cherthq/clawdtime has no license, and the repository root has no LICENSE file, so this entry does not call it confirmed open source. It is not a background engine you attach to a coding assistant you already use; it is itself the agent on the Mac. This library did not download the app, did not run the install command, did not open the app, did not grant Accessibility or Screen Recording, did not enter a model key, did not have it drive any app or browser, did not place a call or send a text, and did not connect Claude Code or Codex.",
+      "categories": [
+        "automation",
+        "productivity"
+      ],
+      "role": "电脑操控代理",
+      "sourceUrl": "https://www.clawdtime.com/",
+      "secondaryUrls": [
+        "https://www.clawdtime.com/guides/getting-started",
+        "https://www.clawdtime.com/pricing",
+        "https://www.clawdtime.com/privacy",
+        "https://github.com/cherthq/clawdtime",
+        "https://github.com/cherthq/clawdtime/releases/tag/v0.4.0",
+        "https://github.com/cherthq/clawdtime/blob/main/docs/images/install/setup-permissions.png",
+        "https://news.ycombinator.com/item?id=50670940"
+      ],
+      "previewImage": "/previews/clawdtime.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": true,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "付款、无法撤销的删除，以及你没有明确要求的发送或发帖，都会先问你。没接的电话不是同意。模型密钥和两项 macOS 权限只有你自己能给。本库没有代为安装、授权或操作。",
+      "approvalBoundaryEn": "It asks before a payment, a delete you cannot undo, and a send or post you did not explicitly request. A missed call is not a yes. Only you can enter the model key and grant the two macOS permissions. This library did not install, grant, or drive it.",
+      "connectors": [
+        "macOS",
+        "Claude Code",
+        "Codex"
+      ],
+      "publishedAt": "2026-11-27",
+      "updatedAt": "2026-11-30T03:20:00Z",
+      "qualityNote": "收录理由：它按你的话操作这台 Mac 上的应用和浏览器，卡住或要登录时可以打电话来问，而且没接不等于同意。适合想让一台自己的电脑按吩咐干活、又要在付钱和发消息前停下来的人。边界：页脚写 0.4.0 是早期版本。电话是预览，今天还要 Chert 的线路和源码安装，不是装完就能打的 FaceTime。下载和使用不向 ClawdTime 付费，模型费用付给服务商；价格页上每月约 25 美元的方案还没开售。屏幕画面送给你选的模型，不写进磁盘。仓库没有许可证文件，不要把它当成已经确认的开源项目。它自己就是这台 Mac 上的操控代理，不是接在别的编程助手下面的后台引擎。官网举例的「每天早上看收件箱」是说明，不是本库跑过的结果。本库没有下载，没有执行安装命令，没有授权，没有填密钥，没有让它操作应用或浏览器，也没有打过电话。",
+      "qualityNoteEn": "Why listed: it drives the apps and the browser on your Mac from what you say, and it can call when it is stuck or needs a sign-in, with a missed call counting as no. Useful when you want your own computer to do the task and still stop before money and messages. Limits: the footer calls 0.4.0 an early release. Phone calls are a preview and, today, need a Chert line plus the source install. They are not FaceTime for everyone after a normal install. Download and use do not bill ClawdTime; model use is billed by the provider. The roughly $25 monthly plan on the pricing page is not on sale. Screen pictures go to the model you chose and are not written to disk. The repository has no license file, so do not treat it as confirmed open source. It is itself the agent on the Mac, not a background engine underneath some other coding assistant. The site's example of checking the inbox every morning is an illustration, not a run this library did. This library did not download it, did not run the install command, did not grant permissions, did not enter a key, did not have it drive an app or a browser, and did not place a call.",
+      "verifyLog": "2026-11-30 早间（Asia/Shanghai）核对。https://www.clawdtime.com/ HTTP 200，title ClawdTime: a computer use agent you can FaceTime. Built on Chert. 页脚写 Version 0.4.0 is an early release。要求 Apple silicon、macOS 14 or later。安装段写 Mac 应用 signed and notarized by Apple，以及 curl -fsSL https://www.clawdtime.com/install.sh | sh ，无 sudo。能力段写橙色光标、指定时间的例子 every morning at 9, check my inbox、记忆开关、电话预览需要 Chert 的号码和 source install、未接听不是 yes。常见问题写语音用 OpenAI key；模型举例 OpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter and more, or your own endpoint。入门页 https://www.clawdtime.com/guides/getting-started HTTP 200，写 Version 0.4.0 · Updated 28 November 2026；两项权限是 Accessibility 与 Screen Recording（macOS 15 及以后列表名是 Screen & System Audio Recording）；电话段写 can call your phone，也可以 FaceTime 打给它，Today this needs the source install and a phone line from Chert。价格页 https://www.clawdtime.com/pricing HTTP 200，Updated 28 November 2026；ClawdTime Free，不注册不向 ClawdTime 付费；电话预览走 Chert 的套餐；Planned plans 写 These plans are not on sale，PRO About $25 / month，A planned price. You cannot buy it yet。隐私页 https://www.clawdtime.com/privacy HTTP 200，Updated 28 November 2026：付款、无法撤销的删除、账户安全、授权和有约束力的条款前会问；发送或发帖前会问，除非请求里已经说了要发送；未接或无应答不是 yes；密码自己输入，never types into a password field；画面只给所选模型，Pictures of the screen are never written to disk；Stop、按住 Escape 或说 stop。发行说明 https://github.com/cherthq/clawdtime/releases/tag/v0.4.0 ，API published_at 2026-11-27T17:52:58Z，正文写 Apple silicon、macOS 14 or later，Mac 应用 Developer ID 签名且 DMG 已公证。gh api repos/cherthq/clawdtime：license null，homepage null，created_at 2026-11-11T21:45:37Z，pushed_at 2026-11-28T16:24:40Z，stargazers_count 4，forks_count 0。根目录列表没有 LICENSE 文件，README 也没有许可证声明，故不写开源。Show HN https://news.ycombinator.com/item?id=50670940 ，Firebase API score 13、descendants 19、by garygao、url https://www.clawdtime.com/ 、time 2026-11-27T19:52:07Z。预览用仓库里入门说明引用的官方设置图 https://raw.githubusercontent.com/cherthq/clawdtime/main/docs/images/install/setup-permissions.png （HTTP 200，1200×760，权限步骤，带 Stop），上下各补 20px 图片边缘色，成 1200×800 WebP，没有缩放裁切，没有加字。官网社交卡 https://www.clawdtime.com/assets/social-card.png 是 1200×630 的标语图，没有采用。这不是本库安装后的画面，也不是本库打过的电话。去重：main c088c54 与开放 PR 标题正文没有 clawdtime（#185 是另一件 macOS 后台引擎）。未做：没有下载 DMG，没有执行 install.sh，没有 onboard，没有授权，没有填密钥，没有操作应用或浏览器，没有打电话或发短信，没有连接 Claude Code 或 Codex。",
+      "verifyLogEn": "Checked on the morning of 2026-11-30 (Asia/Shanghai). https://www.clawdtime.com/ returned HTTP 200, title ClawdTime: a computer use agent you can FaceTime. Built on Chert. The footer says Version 0.4.0 is an early release. Requirements are Apple silicon and macOS 14 or later. The install section says the Mac app is signed and notarized by Apple, and gives curl -fsSL https://www.clawdtime.com/install.sh | sh with no sudo. The capabilities section describes the orange cursor, the timed example every morning at 9, check my inbox, the memory switch, and the phone preview needing a Chert number and the source install, with a missed call not counting as yes. The FAQ says voice uses an OpenAI key, and lists model examples OpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter and more, or your own endpoint. The getting-started page https://www.clawdtime.com/guides/getting-started returned HTTP 200 and says Version 0.4.0 · Updated 28 November 2026. The two permissions are Accessibility and Screen Recording (on macOS 15 and later the list is named Screen & System Audio Recording). The phone section says it can call your phone and you can call it on FaceTime, and Today this needs the source install and a phone line from Chert. The pricing page https://www.clawdtime.com/pricing returned HTTP 200, Updated 28 November 2026. ClawdTime is Free, with no sign-up and no payment to ClawdTime. The phone preview uses Chert's plans. Planned plans says These plans are not on sale, and PRO is About $25 / month, A planned price. You cannot buy it yet. The privacy page https://www.clawdtime.com/privacy returned HTTP 200, Updated 28 November 2026: it asks before a payment, a delete you cannot undo, an account-security change, a grant of access, and binding terms; it asks before a send or a post unless the request already said to send; a missed call or no answer is not a yes; you type passwords and it never types into a password field; pictures go only to the chosen model and Pictures of the screen are never written to disk; stop with Stop, holding Escape, or saying stop. Release notes https://github.com/cherthq/clawdtime/releases/tag/v0.4.0 , API published_at 2026-11-27T17:52:58Z, body saying Apple silicon and macOS 14 or later, Developer ID signing, and a notarized DMG. gh api repos/cherthq/clawdtime: license null, homepage null, created_at 2026-11-11T21:45:37Z, pushed_at 2026-11-28T16:24:40Z, stargazers_count 4, forks_count 0. The root listing has no LICENSE file and the README states no license, so it is not called open source. Show HN https://news.ycombinator.com/item?id=50670940 , Firebase API score 13, descendants 19, by garygao, url https://www.clawdtime.com/ , time 2026-11-27T19:52:07Z. The preview is the official setup image the getting-started materials point at, https://raw.githubusercontent.com/cherthq/clawdtime/main/docs/images/install/setup-permissions.png (HTTP 200, 1200×760, the permissions step, with Stop), padded 20px above and below with the image edge color to a 1200×800 WebP, not scaled or cropped, no text added. The site social card https://www.clawdtime.com/assets/social-card.png is a 1200×630 tagline image and was not used. This is not a screen after this library installed the app, and this library did not place the call. Dedupe: main c088c54 and open PR titles and bodies do not contain clawdtime (#185 is a different macOS background engine). Not done: no DMG download, install.sh was not run, onboard was not run, permissions were not granted, no key was entered, no app or browser was driven, no call or text was sent, and Claude Code and Codex were not connected.",
+      "landing": {
+        "what": "一个早期的 Mac 应用。你说话或打字，它在这台电脑上打开应用和浏览器，自己点击和输入，光标会先标出要点的地方。需要你点头或登录时，可以打电话来问，但电话今天还是预览。0.4.0 是官网自己标的早期版本。",
+        "whatEn": "An early Mac app. You speak or type, and it opens apps and the browser on that computer, clicking and typing itself, with a cursor marking the spot first. When it needs a yes or a sign-in it can call, but the phone path is still a preview. 0.4.0 is the early release the site itself names.",
+        "steps": [
+          {
+            "title": "先看这是不是你的 Mac，以及钱付给谁",
+            "titleEn": "Check the Mac, and who you pay",
+            "body": "需要 Apple 芯片和 macOS 14 或更新。下载和使用不向 ClawdTime 付费，也不用注册；模型费用付给你自己的服务商。价格页上的月费方案还没开售。0.4.0 是早期版本。",
+            "bodyEn": "It needs Apple silicon and macOS 14 or later. Download and use do not bill ClawdTime and do not require an account; model charges go to your provider. The monthly plans on the pricing page are not on sale. 0.4.0 is an early release.",
+            "links": [
+              {
+                "href": "https://www.clawdtime.com/guides/getting-started",
+                "label": "入门：系统要求和安装",
+                "labelEn": "Getting started: requirements and install"
+              },
+              {
+                "href": "https://www.clawdtime.com/pricing",
+                "label": "价格页",
+                "labelEn": "Pricing"
+              }
+            ]
+          },
+          {
+            "title": "安装和两项权限只能你自己做",
+            "titleEn": "Install and the two permissions are yours to do",
+            "body": "可以下 Mac 应用，或粘贴官网那一行安装命令。设置会要模型密钥，以及辅助功能和屏幕录制。这些授权只有坐在这台 Mac 前的人能给。本库没有执行安装，也没有跑设置。",
+            "bodyEn": "Download the Mac app, or paste the one-line install command from the site. Setup asks for a model key and for Accessibility and Screen Recording. Only the person at that Mac can grant them. This library did not run the install or the setup.",
+            "links": [
+              {
+                "href": "https://www.clawdtime.com/guides/getting-started",
+                "label": "设置步骤",
+                "labelEn": "Setup steps"
+              },
+              {
+                "href": "https://github.com/cherthq/clawdtime/releases/tag/v0.4.0",
+                "label": "0.4.0 发行说明",
+                "labelEn": "0.4.0 release notes"
+              }
+            ]
+          },
+          {
+            "title": "电话先当成预览",
+            "titleEn": "Treat phone calls as a preview",
+            "body": "需要你判断时，它可以打来问一句。今天这需要 Chert 的电话线路，以及源码安装。没接不是同意。打不通会发一条短信。普通安装不要期待已经能 FaceTime。",
+            "bodyEn": "When it needs a decision it can call and ask. Today that needs a phone line from Chert and the source install. Missing the call is not a yes. If the call does not connect, it sends one text. A normal install should not be expected to FaceTime already.",
+            "links": [
+              {
+                "href": "https://www.clawdtime.com/guides/getting-started#phone",
+                "label": "入门里的电话说明",
+                "labelEn": "Phone section in getting started"
+              },
+              {
+                "href": "https://www.clawdtime.com/privacy",
+                "label": "隐私与怎么停",
+                "labelEn": "Privacy and how to stop it"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "0.4.0 是早期版本。仓库接口没有许可证，根目录没有 LICENSE 文件，不要把它写成已确认的开源项目。",
+            "textEn": "0.4.0 is an early release. The repository API has no license and the root has no LICENSE file, so do not call it confirmed open source."
+          },
+          {
+            "text": "付款、无法撤销的删除，以及你没有明确要求的发送或发帖，都会先问。密码由你在 Mac 上输入。屏幕画面只送给所选模型，不写到磁盘。",
+            "textEn": "It asks before a payment, a delete you cannot undo, and a send or post you did not explicitly request. You type passwords on the Mac. Screen pictures go only to the chosen model and are not written to disk."
+          },
+          {
+            "text": "电话是预览：要 Chert 的线路和源码安装。未接不等于同意。价格页上约每月 25 美元的方案尚未开售。",
+            "textEn": "Phone calls are a preview: they need a Chert line and the source install. A missed call is not a yes. The roughly $25 monthly plan on the pricing page is not on sale."
+          },
+          {
+            "text": "它自己操作这台 Mac，不是接在别的编程助手下面的后台引擎。本库没有安装，没有授权，没有让它操作任何应用，也没有打过电话。",
+            "textEn": "It drives this Mac itself. It is not a background engine under another coding assistant. This library did not install it, did not grant permissions, did not have it drive an app, and did not place a call."
+          }
+        ],
+        "previewCredit": "预览：官方设置图里的权限一步（仓库入门说明引用的那张，带 Stop），1200×760，上下补图片边缘色成 3:2，未裁切。不是本库安装后的画面，也不是本库打过的电话。",
+        "previewCreditEn": "Preview: the permissions step from the official setup image (the one the getting-started materials point at, with Stop), 1200×760, padded above and below with the image edge color to 3:2, not cropped. Not a screen after this library installed it, and not a call this library placed."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12543,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-11-30T03:20:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 224,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12876,50 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://webbrain.one/",
+      "https://github.com/webbrain-one/webbrain",
+      "https://github.com/webbrain-one/webbrain/blob/main/README.md",
+      "https://github.com/webbrain-one/webbrain/blob/main/LICENSE",
+      "https://www.webbrain.one/privacy",
+      "https://chromewebstore.google.com/detail/webbrain/ljhijonmfahplgbbacgcfnaihbjljhhb",
+      "https://addons.mozilla.org/firefox/addon/webbrain/",
+      "https://microsoftedge.microsoft.com/addons/detail/dfbioajafcijomhljabppcelecgdgfeo",
+      "https://news.ycombinator.com/item?id=50684551",
+      "https://github.com/webbrain-one/webbrain/blob/main/docs/architecture.md",
+      "https://github.com/webbrain-one/webbrain/blob/main/docs/providers-and-models.md",
+      "https://github.com/webbrain-one/webbrain/blob/main/docs/vision-mode.md",
+      "https://github.com/webbrain-one/webbrain/blob/main/docs/slash-commands.md",
+      "https://www.webbrain.one/docs/",
+      "https://www.webbrain.one/docs/architecture/",
+      "https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.2.1",
+      "https://blog.curiosity.ai/blog/2026-11-meet-echo",
+      "https://blog.curiosity.ai/blog/2026-11-release-overview",
+      "https://curiosity.ai/",
+      "https://curiosity.ai/studio/",
+      "https://curiosity.ai/pricing/",
+      "https://docs.curiosity.ai/workspace-build/ai-and-agents/echo",
+      "https://docs.curiosity.ai/changelog/",
+      "https://www.clawdtime.com/",
+      "https://www.clawdtime.com/guides/getting-started",
+      "https://www.clawdtime.com/pricing",
+      "https://www.clawdtime.com/privacy",
+      "https://github.com/cherthq/clawdtime",
+      "https://github.com/cherthq/clawdtime/releases/tag/v0.4.0",
+      "https://github.com/cherthq/clawdtime/blob/main/docs/images/install/setup-permissions.png",
+      "https://news.ycombinator.com/item?id=50670940",
+      "https://www.webbrain.one/",
+      "https://raw.githubusercontent.com/webbrain-one/webbrain/main/README.md",
+      "https://raw.githubusercontent.com/webbrain-one/webbrain/main/LICENSE",
+      "https://raw.githubusercontent.com/webbrain-one/webbrain/main/docs/architecture.md",
+      "https://raw.githubusercontent.com/webbrain-one/webbrain/main/docs/providers-and-models.md",
+      "https://raw.githubusercontent.com/webbrain-one/webbrain/main/docs/vision-mode.md",
+      "https://raw.githubusercontent.com/webbrain-one/webbrain/main/docs/slash-commands.md",
+      "https://blog.curiosity.ai/assets/headers/2026-11-meet-echo.png",
+      "https://raw.githubusercontent.com/cherthq/clawdtime/main/README.md",
+      "https://raw.githubusercontent.com/cherthq/clawdtime/main/docs/images/install/setup-permissions.png",
+      "https://hacker-news.firebaseio.com/v0/item/50684551.json",
+      "https://hacker-news.firebaseio.com/v0/item/50670940.json"
     ]
   }
 }
