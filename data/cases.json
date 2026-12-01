@@ -1,6 +1,175 @@
 {
   "cases": [
     {
+      "id": "meshy-agent-desktop",
+      "slug": "meshy-agent-desktop",
+      "title": "Meshy Agent Desktop：在自己电脑上把描述做成可动零件，并排好打印",
+      "titleEn": "Meshy Agent Desktop: an on-computer agent that builds moving 3D parts and sets up the print",
+      "kind": "tool",
+      "hook": "描述或参考图做成可动 3D 零件，并在切片软件里排好打印。",
+      "hookEn": "A sentence or photo becomes moving 3D parts, then a setup in your slicer.",
+      "summary": "Meshy Agent Desktop App（官方博客 https://www.meshy.ai/blog/meshy-agent-desktop-app ，署名 Bonnie，Posted: November 30, 2026）是装在自己电脑上的 3D agent。博客的说法是：你给出描述，它负责造型、可动零件，以及你已经装好的切片软件里的打印设置。外观由 Meshy 生成，博客写鹈鹕的身体来自一张参考图；必须严丝合缝、能够活动的结构由 agent 在你的电脑上写代码来做。教程（https://www.meshy.ai/tutorials/meshy-3d-agent-guide ）写这些代码跑在本机的 Blender 里，你不必自己打开 Blender；扩展里也写了可以连接 Autodesk Fusion。网页里的 Meshy 3D Agent 仍然在，功能页写它在浏览器或桌面应用里都能对话生成模型；桌面版多出来的是本机集成、按毫米做可动零件，以及在切片软件里排盘。首页另有一行 Meshy MCP（给 Claude Code、Cursor、Codex 等的一条命令）和一个 Meshy App（文案是用手机拍照得到 3D 模型，链到 /app）。这三条都不是这个桌面应用，本条不另开卡。打印这一步，博客、教程和功能页都写发出去之前会先问你；桌面产品页的短句则是检查之后就送去打印机，发送前自己再看一眼。平台以各页原文为准，不选边：博客和这次打开的桌面页写 Mac 与 Windows 都在公开测试；功能页的常见问题写成 Mac（Apple 芯片）和 Windows；教程仍写 Windows 目前只对受邀用户开放。教程把切片软件写成扩展页上的名单：Bambu Studio、Orca Slicer、Creality Print、Anycubic Slicer Next、ElegooSlicer、PrusaSlicer、QIDI Studio、Flash Studio、Snapmaker Orca、UltiMaker Cura，树脂侧是 CHITUBOX、Lychee Slicer 和 PreForm。Game engines 标签列出 Unity、Unreal Engine、Godot 和 Roblox Studio，页面只说列出。功能页常见问题里的导出格式是 STL、3MF、GLB、FBX、OBJ、USDZ、BLEND 和 DXF，默认 GLB，这是整个 3D Agent 的说法，不单是桌面应用。鹈鹕骑车是官方示例：博客写 45 个零件、6 个按颜色分的盘、大部分第一次就能装上，曲柄相隔 180 度；博客另有一张「某一个真实模型」的设置表（喷嘴 0.4 mm、黄色 PLA、A2 槽、层高 0.16 mm）。生成图片和模型会用套餐点数，教程写付费步骤前会暂停；桌面页写首次安装并登录送 200 点 Agent 点数。本库没有下载或运行安装包，没有注册或登录，没有连接 Blender 或任何切片软件，也没有把任务送到打印机。",
+      "summaryEn": "Meshy Agent Desktop App (official blog https://www.meshy.ai/blog/meshy-agent-desktop-app , byline Bonnie, Posted: November 30, 2026) is a 3D agent installed on your own computer. The blog's account is: you give a description, and it handles the look, the moving parts, and the print setup in the slicer you already have. Meshy generates the look; the blog says the pelican's body comes from a reference image, while the structure that has to fit and move is written as code on your computer. The tutorial (https://www.meshy.ai/tutorials/meshy-3d-agent-guide ) says that code runs in Blender on the machine and that you do not have to open Blender yourself; the extensions text also says it can connect to Autodesk Fusion. The web Meshy 3D Agent is still there: the feature page says it makes models by chat in the browser or in the desktop app. What the desktop app adds is local integrations, parts built to the millimeter that move, and plate setup in the slicer. The homepage has a separate Meshy MCP one-liner (one command for Claude Code, Cursor, Codex, and other MCP clients) and a Meshy App (the line is snap a photo on your phone and get a 3D model, linking to /app). Those are not this desktop app, and this entry does not add cards for them. On the print itself, the blog, the tutorial, and the feature page all say it asks before anything is sent; the desktop product page's short line is that it checks the print and then sends it, so look once more before a job leaves. Platform wording is taken from each page, with no side picked: the blog and the desktop page opened this run say Mac and Windows are both in public beta; the feature-page FAQ says Mac (Apple silicon) and Windows; the tutorial still says Windows is invite-only for now. The tutorial writes the slicers as the list on the extensions page: Bambu Studio, Orca Slicer, Creality Print, Anycubic Slicer Next, ElegooSlicer, PrusaSlicer, QIDI Studio, Flash Studio, Snapmaker Orca, and UltiMaker Cura, plus CHITUBOX, Lychee Slicer, and PreForm for resin. The Game engines tab lists Unity, Unreal Engine, Godot, and Roblox Studio, and the page only says it lists them. The feature-page FAQ's export formats are STL, 3MF, GLB, FBX, OBJ, USDZ, BLEND, and DXF, with GLB as the default; that answer is for the 3D Agent as a whole, not only the desktop app. The pelican on a bike is an official example: the blog says 45 parts, 6 color-sorted plates, and that most parts fit on the first try, with the cranks 180° apart; the blog also has a settings table it calls one real model (0.4 mm nozzle, yellow PLA, slot A2, 0.16 mm layer height). Generating images and models spends plan credits, and the tutorial says it pauses before a paid step; the desktop page says a first install and sign-in grants 200 Agent credits. This library did not download or run an installer, did not sign up or sign in, did not connect Blender or any slicer, and did not send a job to a printer.",
+      "categories": [
+        "design"
+      ],
+      "role": "AI 3D desktop agent",
+      "sourceUrl": "https://www.meshy.ai/blog/meshy-agent-desktop-app",
+      "secondaryUrls": [
+        "https://www.meshy.ai/agent-desktop",
+        "https://www.meshy.ai/tutorials/meshy-3d-agent-guide",
+        "https://www.meshy.ai/features/3d-agent",
+        "https://www.meshy.ai/",
+        "https://download.meshy.ai/desktop/latest/mac",
+        "https://download.meshy.ai/desktop/latest/windows"
+      ],
+      "previewImage": "/previews/meshy-agent-desktop.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "安装桌面应用、登录 Meshy 账号、连接 Blender 或切片软件，以及把一件作品送到打印机之前，先自己确认。官方博客、教程和功能页写发出打印前会先问你；桌面产品页的短句是检查之后就送去打印机。本库没有代为安装、登录或发送。",
+      "approvalBoundaryEn": "Decide for yourself before you install the desktop app, sign in to a Meshy account, connect Blender or a slicer, or send a job to a printer. The official blog, tutorial, and feature page say it asks before anything is sent to the printer; the desktop product page's short line is that it checks the print and then sends it. This library did not install, sign in, or send a job.",
+      "connectors": [
+        "Blender",
+        "Autodesk Fusion",
+        "Bambu Studio",
+        "Orca Slicer",
+        "Creality Print",
+        "PrusaSlicer",
+        "UltiMaker Cura"
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-12-01T12:30:00Z",
+      "qualityNote": "收录理由：这是一条具体的 AI 和 3D 打印交接。官方说桌面应用跑在你的电脑上，从一句描述或参考图做出能活动、能装配的零件，再读取你已经装好的切片软件来分件、对颜色、排盘和写打印参数。它不是浏览器里的 Meshy 3D Agent，也不是首页上的 Meshy MCP 或手机上的 Meshy App。边界：公开页对 Mac 和 Windows 的说法不一致，本条不选边。11 月 30 日的博客，以及这次用 Linux 浏览器打开的桌面产品页，写的是 Mac 和 Windows 都在公开测试，产品页上两个下载按钮都在。功能页正文也有一句 Mac 和 Windows 公开测试，折叠的常见问题又写成 Mac（Apple 芯片）和 Windows 的公开测试。同一天更新过的教程仍写 Mac 是公开测试、Windows 目前只对受邀用户开放，并说以下载页当时显示的为准。桌面页加载的文案表里还有没有在这次 Linux 画面上出现的句子，包括「Mac · Apple 芯片」和「Mac 公开测试、Windows 私人测试」。Mac 按钮跳转后的文件名带 darwin-arm64，Windows 按钮跳转后的文件名带 win32-x64；本库没有下载这两个安装包。鹈鹕骑车是官方示例，不是本库打出来的：博客写 45 个零件、6 个按颜色分的盘、大部分零件第一次就能装上，曲柄相隔 180 度；功能页和桌面页另写装配指南 11 步、典型建模 5 到 30 分钟。博客表格里的喷嘴 0.4 mm、黄色 PLA、A2 槽、层高 0.16 mm、4 层壁、30% 填充，页面自己说是某一个真实模型的设置。教程列出的切片软件，以及 Game engines 标签上的 Unity、Unreal Engine、Godot、Roblox Studio，都只是页面上的名单；标签页没有写已经能在这些引擎里直接操作。生成图片和三维模型会用套餐里的点数，教程写付费步骤前会停下；桌面页写首次安装并登录送 200 点 Agent 点数。价格页这次没有打开，所以没有抄任何售价或促销。这些数字都是官方页面的说法。本库没有下载或运行安装包，没有注册或登录，没有连接 Blender 或任何切片软件，没有把任务送到打印机，也没有调用 API 或 MCP。",
+      "qualityNoteEn": "Why listed: this is a concrete handoff between an AI agent and a 3D print. The official pages say the desktop app runs on your computer, turns a sentence or a reference image into parts that move and fit, then reads the slicer you already installed to split the model, match colors, arrange plates, and write print settings. It is not the Meshy 3D Agent in the browser, and it is not the Meshy MCP line or the phone app on the homepage. Limits: the public pages do not agree about Mac and Windows, and this entry does not pick a side. The November 30 blog, and the desktop product page as opened in a Linux browser this run, say Mac and Windows are both in public beta, and both download buttons were on the page. The feature page also has a line saying public beta on Mac and Windows, while its collapsed FAQ says public beta on Mac (Apple silicon) and Windows. The tutorial, updated the same day, still says the Mac version is in public beta and Windows is invite-only for now, and that the download page shows what is currently open. The desktop page's loaded copy table also contains sentences that did not appear on this Linux screen, including “Mac · Apple silicon” and “open beta on Mac, Windows in private beta.” The file name behind the Mac button includes darwin-arm64, and the file name behind the Windows button includes win32-x64; this library did not download either installer. The pelican on a bike is an official example, not a print made here: the blog says 45 parts, 6 color-sorted plates, and that most parts fit on the first try, with the cranks 180° apart; the feature page and the desktop page also say an 11-step assembly guide and a typical modeling job of 5 to 30 minutes. The blog table's 0.4 mm nozzle, yellow PLA, slot A2, 0.16 mm layer height, 4 walls, and 30% infill are what the page itself calls the settings for one real model. The slicers named in the tutorial, and Unity, Unreal Engine, Godot, and Roblox Studio on the Game engines tab, are lists on the page; the tab does not say the agent already drives those engines. Generating images and 3D models spends credits from the plan, and the tutorial says Meshy pauses before paid steps; the desktop page says a first install and sign-in grants 200 Agent credits. The pricing page was not opened, so no sale price is copied. All of these figures are statements on official pages. This library did not download or run an installer, did not sign up or sign in, did not connect Blender or any slicer, did not send a job to a printer, and did not call an API or MCP.",
+      "verifyLog": "2026-12-01 晚间（Asia/Shanghai，约 19:55–20:30）：用本机 Chrome 打开官方页（curl 直接抓取得到 Cloudflare「Just a moment」/ HTTP 403，浏览器通过 Turnstile 后才读到正文）。博客 https://www.meshy.ai/blog/meshy-agent-desktop-app 标题 Meshy Agent Desktop App: A powerful AI agent for dynamic 3D builds - Meshy；正文 Bonnie、Posted: November 30, 2026；TL;DR 写 Available in public beta on Mac and Windows，并有 Download Meshy Agent Desktop App for Mac or Windows，链接指向 https://www.meshy.ai/agent-desktop 。鹈鹕示例写 Give the bike a push and the wheels turn while the legs pedal along. The cranks sit 180° apart；数字为 45 parts、6 color-sorted plates、Most parts fit on the first try。齿轮组装配说明写 seven steps，和鹈鹕不是同一段。打印设置表的引子是 Here is what it set up for one real model：Printer FDM printer, read from the slicer；Nozzle 0.4 mm；Filament PLA, yellow, slot A2；Build plate Textured PEI plate；Layer height 0.16 mm；Walls 4；Infill 30%；Supports Yes。How to Get Started 写 Mac and Windows: the app is in public beta on both。Send to print 一句是 After you confirm, your slicer sends the job to the printer。博客正文没有写出具体切片软件名字，也没有 Apple silicon 或 invite-only。教程 https://www.meshy.ai/tutorials/meshy-3d-agent-guide 标题 How to Use Meshy Agent Desktop App: 3D Print & Game Guide，页头 Posted: September 15, 2026 · Last updated: November 30, 2026；本库没有取回 9 月 15 日的旧版，不知道当时有多少已经是桌面流程。开篇写 It checks with you before anything is sent to your printer。扩展一节写 it asks you before it acts in any of them；Modeling apps 写 Blender 和 Autodesk Fusion；Slicers 先点名 Bambu Studio, Orca Slicer, Creality Print, PrusaSlicer, UltiMaker Cura, and others, including resin slicers；Printers 写 It asks before sending anything to a printer；Game engines 写 The Extensions page has a Game engines tab that lists Unity, Unreal Engine, Godot, and Roblox Studio。FAQ「Which slicers」全文列出 Bambu Studio, Orca Slicer, Creality Print, Anycubic Slicer Next, ElegooSlicer, PrusaSlicer, QIDI Studio, Flash Studio, Snapmaker Orca, and UltiMaker Cura，加上 CHITUBOX, Lychee Slicer, and PreForm。FAQ 平台句是 The Mac version is in public beta, and the Windows version is invite-only for now. The download page always shows what is currently open。费用句是 generating images and 3D models uses credits from your plan. Meshy pauses before paid steps so you can confirm first。教程里的鹈鹕检查写的是翅膀够到车把、腿在踏板转一整圈时不碰身体、卡扣能咬住；全文没有 120 度、5 mm 或 36 checks。功能页 https://www.meshy.ai/features/3d-agent 可见文案 Public beta on Mac and Windows；导出示例写 Export STL / 3MF for your slicer, or GLB / FBX for Unity, Unreal, and Blender，并写 waits for your go-ahead。页面上的示例卡写 Pelican on a bike、about 5 h 30 min · 130 g、Print “Legs plate” with Bambu Studio、Printer Bambu Lab P2S、Material Orange PLA · slot 3、Estimated time about 24 min、按钮 Deny 和 Start this print。另一段写 45 parts on 6 plates、A typical modeling job takes 5 to 30 minutes、Assembly guide · 45 parts · 11 steps，以及 built with code in the Blender on your computer 和 Nothing is sent to your printer until you confirm。折叠 FAQ 的 DOM 文本（JSON-LD 与可见段落一致）写：导出格式 STL, 3MF, GLB, FBX, OBJ, USDZ, BLEND, and DXF, with GLB as the default；桌面应用 Is in public beta on Mac (Apple silicon) and Windows；免费档 Meshy 3D Agent is available on the Free plan，Chatting with the agent is free, and you only spend credits on the actions you run。Unity / Unreal / Godot 出现在「把 FBX、OBJ 或 GLB 带进引擎」的回答里，不是桌面扩展已接通的证据。页脚插件名单另有 Roblox Studio 等，不当作本应用已控制这些软件。G2 Rating: 4.8 和 Trustpilot Rating: 4.8 只是页面上的展示，没有打开 G2 或 Trustpilot 核对。首页 https://www.meshy.ai/ 有 New / Meshy Agent for Desktop is here. Download now，链到 https://www.meshy.ai/agent-desktop?source=web-home-hero ；MCP 段是 npx add-mcp @meshy-ai/meshy-mcp-server ；导航 Meshy App 的说明是 Snap a photo, get a 3D model — right from your phone，链到 https://www.meshy.ai/app 。https://www.meshy.ai/app 仅用 curl -I 看到 HTTP 200，没有把手机应用写进本条。https://www.meshy.ai/download 与 https://www.meshy.ai/desktop 均为 HTTP 404。https://www.meshy.ai/agent/desktop （斜杠，不是连字符）打开后是一个聊天壳，标题 Meshy，画面上有 Could not load this canvas，没有下载按钮；博客和功能页的下载 CTA 用的是连字符 https://www.meshy.ai/agent-desktop 。该页标题 Meshy Agent for Desktop。这次 Linux Chrome（Mozilla/5.0，Linux x86_64）看到的首屏文案是 Download for Mac、Download for Windows、For Mac and Windows · Sign in with Meshy，以及 Public beta is now available on Mac and Windows。两个按钮的 href 是 https://download.meshy.ai/desktop/latest/mac 和 https://download.meshy.ai/desktop/latest/windows 。同一页加载的文案表里还有未在这次画面上显示的变体：RequirementsMac = For Mac · Apple silicon · Sign in with Meshy；RequirementsWindows = For Windows · Sign in with Meshy；BodyMacOpen = Open beta now available on Mac; Windows is in private beta.；BodyPrivate = Private beta now open on Mac, with Windows coming soon.；另有申请表字符串 ChipAppleSilicon = Apple silicon (M series)、ChipIntel = Intel。换成 Mac 或 Windows 的 User-Agent 再加载时，Cloudflare 再次拦截，本库没有完成那两次访问，所以不能把这些变体写成对应系统上实际显示的句子。curl -I（未保存安装包正文，size_download 0）：Mac 地址 HTTP 302 到 https://download.meshy.ai/desktop/darwin-arm64/0.6.15/Meshy-0.6.15-arm64.dmg ，再 HTTP 200，content-type application/x-apple-diskimage，content-length 338417720；Windows 地址 HTTP 302 到 https://download.meshy.ai/desktop/win32-x64/0.6.15/Meshy-Setup-0.6.15-x64.exe ，再 HTTP 200，content-type application/vnd.microsoft.portable-executable，content-length 278200652。0.6.15 只是跳转目标文件名里的数字。桌面页示例块里还有一行 Meshy 7.1，本库没有判断它是模型名、应用版本还是示意图标签。桌面页另写 fixes anything that rubs（没有角度）、fires the job over to your printer，以及 Works your slicer: sets up the print, checks it and sends it；首次安装卡片写 Install the app for the first time, get 200 credits / 200 Agent credits land in your account。价格页没有打开。去重：main c088c54 的 data 与 src 没有 meshy；GitHub code search（repo:mostdesign01-sudo/ai-up-lab meshy）0 条；当时 83 个打开的 PR 的标题和正文也没有 meshy，含草稿 catalog-hold #190（MinGent / Cubebot / AWS Quick Docs）。预览：Chrome 视口设为 1200×800，滚动到顶后截 https://www.meshy.ai/agent-desktop 的首屏，原样转成 WebP，没有裁切，也没有加字。画面是产品页的营销首屏（吉祥物、Mac / Windows 下载按钮、首次安装 200 点的卡片），不是已安装应用的窗口；公开页的首屏没有给出桌面应用自己的界面。未做：没有下载或运行 dmg / exe，没有注册或登录，没有连接 Blender、Fusion 或任何切片软件，没有向打印机发送任务，没有调用 Meshy API 或 MCP，没有打开价格页。",
+      "verifyLogEn": "2026-12-01 evening (Asia/Shanghai, about 19:55–20:30): official pages were opened in local Chrome (a direct curl received a Cloudflare “Just a moment” page / HTTP 403; the body was readable only after the browser passed Turnstile). Blog https://www.meshy.ai/blog/meshy-agent-desktop-app , title Meshy Agent Desktop App: A powerful AI agent for dynamic 3D builds - Meshy; body byline Bonnie, Posted: November 30, 2026; the TL;DR says Available in public beta on Mac and Windows and has Download Meshy Agent Desktop App for Mac or Windows, linking to https://www.meshy.ai/agent-desktop . The pelican example says Give the bike a push and the wheels turn while the legs pedal along. The cranks sit 180° apart; the numbers are 45 parts, 6 color-sorted plates, Most parts fit on the first try. The gear-set assembly line says seven steps and is a different example from the pelican. The print-settings table is introduced with Here is what it set up for one real model: Printer FDM printer, read from the slicer; Nozzle 0.4 mm; Filament PLA, yellow, slot A2; Build plate Textured PEI plate; Layer height 0.16 mm; Walls 4; Infill 30%; Supports Yes. How to Get Started says Mac and Windows: the app is in public beta on both. The send-to-print line is After you confirm, your slicer sends the job to the printer. The blog body names no slicer and does not say Apple silicon or invite-only. Tutorial https://www.meshy.ai/tutorials/meshy-3d-agent-guide , title How to Use Meshy Agent Desktop App: 3D Print & Game Guide, header Posted: September 15, 2026 · Last updated: November 30, 2026; the September 15 version was not retrieved, so it is unknown how much of the desktop workflow was already there. The opening says It checks with you before anything is sent to your printer. The extensions section says it asks you before it acts in any of them; Modeling apps names Blender and Autodesk Fusion; Slicers first names Bambu Studio, Orca Slicer, Creality Print, PrusaSlicer, UltiMaker Cura, and others, including resin slicers; Printers says It asks before sending anything to a printer; Game engines says The Extensions page has a Game engines tab that lists Unity, Unreal Engine, Godot, and Roblox Studio. The “Which slicers” FAQ lists Bambu Studio, Orca Slicer, Creality Print, Anycubic Slicer Next, ElegooSlicer, PrusaSlicer, QIDI Studio, Flash Studio, Snapmaker Orca, and UltiMaker Cura, plus CHITUBOX, Lychee Slicer, and PreForm. The platform FAQ says The Mac version is in public beta, and the Windows version is invite-only for now. The download page always shows what is currently open. The billing line says generating images and 3D models uses credits from your plan. Meshy pauses before paid steps so you can confirm first. The pelican checks in the tutorial are that the wings reach the handlebars, the legs clear the body through a full turn of the pedals, and the snap joints hold; the page does not contain 120 degrees, 5 mm, or 36 checks. Feature page https://www.meshy.ai/features/3d-agent shows Public beta on Mac and Windows; the export example says Export STL / 3MF for your slicer, or GLB / FBX for Unity, Unreal, and Blender, and waits for your go-ahead. The on-page example card reads Pelican on a bike, about 5 h 30 min · 130 g, Print “Legs plate” with Bambu Studio, Printer Bambu Lab P2S, Material Orange PLA · slot 3, Estimated time about 24 min, with Deny and Start this print. Another block says 45 parts on 6 plates, A typical modeling job takes 5 to 30 minutes, Assembly guide · 45 parts · 11 steps, built with code in the Blender on your computer, and Nothing is sent to your printer until you confirm. The collapsed FAQ DOM (JSON-LD matches the paragraph text) says export formats STL, 3MF, GLB, FBX, OBJ, USDZ, BLEND, and DXF, with GLB as the default; the desktop app is in public beta on Mac (Apple silicon) and Windows; and Meshy 3D Agent is available on the Free plan, Chatting with the agent is free, and you only spend credits on the actions you run. Unity, Unreal, and Godot appear in the answer about bringing FBX, OBJ, or GLB into an engine, which is not evidence that a desktop extension already drives them. The footer plugin list also names Roblox Studio and others, and is not treated as control of those apps. G2 Rating: 4.8 and Trustpilot Rating: 4.8 are only what the page displays; G2 and Trustpilot were not opened. Homepage https://www.meshy.ai/ has New / Meshy Agent for Desktop is here. Download now, linking https://www.meshy.ai/agent-desktop?source=web-home-hero ; the MCP block is npx add-mcp @meshy-ai/meshy-mcp-server ; the Meshy App nav line is Snap a photo, get a 3D model — right from your phone, linking https://www.meshy.ai/app . https://www.meshy.ai/app was only a curl -I of HTTP 200, and the phone app is not part of this entry. https://www.meshy.ai/download and https://www.meshy.ai/desktop are both HTTP 404. https://www.meshy.ai/agent/desktop (a slash, not a hyphen) opened a chat shell titled Meshy, with Could not load this canvas on screen and no download buttons; the blog and feature CTAs use the hyphenated https://www.meshy.ai/agent-desktop . That page is titled Meshy Agent for Desktop. This Linux Chrome (Mozilla/5.0, Linux x86_64) showed Download for Mac, Download for Windows, For Mac and Windows · Sign in with Meshy, and Public beta is now available on Mac and Windows. The button hrefs are https://download.meshy.ai/desktop/latest/mac and https://download.meshy.ai/desktop/latest/windows . The copy table loaded on the same page also has variants that were not shown on this screen: RequirementsMac = For Mac · Apple silicon · Sign in with Meshy; RequirementsWindows = For Windows · Sign in with Meshy; BodyMacOpen = Open beta now available on Mac; Windows is in private beta.; BodyPrivate = Private beta now open on Mac, with Windows coming soon.; plus application-form strings ChipAppleSilicon = Apple silicon (M series) and ChipIntel = Intel. Reloading with a Mac or Windows user agent was stopped by Cloudflare again, so those variants were not confirmed as what those systems display. curl -I (installer bodies not saved, size_download 0): the Mac URL returned HTTP 302 to https://download.meshy.ai/desktop/darwin-arm64/0.6.15/Meshy-0.6.15-arm64.dmg , then HTTP 200, content-type application/x-apple-diskimage, content-length 338417720; the Windows URL returned HTTP 302 to https://download.meshy.ai/desktop/win32-x64/0.6.15/Meshy-Setup-0.6.15-x64.exe , then HTTP 200, content-type application/vnd.microsoft.portable-executable, content-length 278200652. 0.6.15 is only the number in those redirect file names. The desktop page's example block also contains the line Meshy 7.1; this library did not decide whether that is a model name, an app version, or a label on the illustration. The desktop page also says fixes anything that rubs (no angle), fires the job over to your printer, and Works your slicer: sets up the print, checks it and sends it; the first-install card says Install the app for the first time, get 200 credits / 200 Agent credits land in your account. The pricing page was not opened. Dedupe: data and src on main c088c54 contain no meshy; GitHub code search (repo:mostdesign01-sudo/ai-up-lab meshy) returned 0; the titles and bodies of the 83 open PRs at the time also contained no meshy, including draft catalog-hold #190 (MinGent / Cubebot / AWS Quick Docs). Preview: Chrome viewport set to 1200×800, scrolled to the top, screenshot of the first screen of https://www.meshy.ai/agent-desktop , converted to WebP as-is, nothing cropped, no text added. The picture is the product page's marketing first screen (mascot, Mac / Windows download buttons, and the first-install 200-credit card), not the installed application's window; the public pages' first screens do not show the desktop app's own UI. Not done: the dmg and exe were not downloaded or run, no account was created or signed in to, Blender, Fusion, and every slicer were not connected, no job was sent to a printer, the Meshy API and MCP were not called, and the pricing page was not opened.",
+      "landing": {
+        "what": "Meshy 在 2026 年 11 月 30 日的博客里把这款桌面应用写成「agent 走出浏览器」：描述一个东西，它在你的电脑上做出能活动、能装配的零件，再按你已经装好的切片软件准备打印。网页版仍负责对话生成模型文件。教程页头还留着 Posted: September 15, 2026 · Last updated: November 30, 2026，所以桌面说明不是从这篇博客才开始存在的；9 月 15 日的旧版本库没有取回。",
+        "whatEn": "Meshy's November 30, 2026 blog presents this desktop app as the agent stepping out of the browser: describe a thing, and on your computer it builds parts that move and fit, then prepares the print from the slicer you already installed. The web version still makes a model file by chat. The tutorial header still reads Posted: September 15, 2026 · Last updated: November 30, 2026, so the desktop guide did not begin with this blog; the September 15 version was not retrieved.",
+        "contrast": {
+          "caption": "对照只取教程的 Web vs Desktop 表，以及桌面产品页上的同一对照。右列不是本库跑出来的结果。",
+          "captionEn": "The comparison follows the tutorial's Web vs Desktop table and the same comparison on the desktop product page. The right column is not a result from this library.",
+          "leftLabel": "网页里的 Meshy 3D Agent",
+          "leftLabelEn": "Meshy 3D Agent on the web",
+          "rightLabel": "Meshy Agent Desktop",
+          "rightLabelEn": "Meshy Agent Desktop",
+          "rows": [
+            {
+              "aspect": "跑在哪里",
+              "aspectEn": "Where it runs",
+              "left": "浏览器标签页，不用安装。",
+              "leftEn": "A browser tab, with nothing to install.",
+              "right": "装在 Mac 或 Windows 上。各页对是否公开测试的说法不一致，见边界。",
+              "rightEn": "Installed on Mac or Windows. The pages do not agree on whether both are public beta; see the limits."
+            },
+            {
+              "aspect": "可动、要严丝合缝的零件",
+              "aspectEn": "Parts that move and have to fit",
+              "left": "教程写网页版做不到按精确尺寸做可动零件。",
+              "leftEn": "The tutorial says the web version cannot build moving parts to exact sizes.",
+              "right": "官方说由本机上的代码完成，教程写这段代码在 Blender 里跑。",
+              "rightEn": "The official pages say code on the computer does this, and the tutorial says that code runs in Blender."
+            },
+            {
+              "aspect": "打印准备",
+              "aspectEn": "Print setup",
+              "left": "教程写切片和打印仍由你自己做，你拿到的是模型文件。",
+              "leftEn": "The tutorial says slicing and printing stay with you, and you get a model file.",
+              "right": "官方说它分件、按颜色排盘，并在你的切片软件里打开。送到打印机之前是否先问你，各页用词不完全一样。",
+              "rightEn": "The official pages say it splits parts, sorts plates by color, and opens them in your slicer. The pages do not use the same words for whether it asks before sending a job to the printer."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先对一下 Mac 和 Windows 的说法",
+            "titleEn": "Read the Mac and Windows lines first",
+            "body": "博客和这次打开的桌面产品页写两边都是公开测试，页面上有 Mac 和 Windows 两个下载按钮。功能页的常见问题写成 Mac（Apple 芯片）和 Windows。教程仍写 Windows 目前只对受邀用户开放，并说以下载页为准。桌面页的文案表里还有「Windows 私人测试」等句子，这次 Linux 浏览器没有显示它们。先看你自己打开时页面上实际写的那一句。",
+            "bodyEn": "The blog and the desktop product page opened this run say both systems are in public beta, and the page has Mac and Windows download buttons. The feature-page FAQ says Mac (Apple silicon) and Windows. The tutorial still says Windows is invite-only for now, and that the download page is what is currently open. The desktop page's copy table also has lines such as “Windows in private beta” that this Linux browser did not show. Read the sentence that is actually on the page when you open it.",
+            "links": [
+              {
+                "href": "https://www.meshy.ai/blog/meshy-agent-desktop-app",
+                "label": "官方博客（2026-11-30）",
+                "labelEn": "Official blog (2026-11-30)"
+              },
+              {
+                "href": "https://www.meshy.ai/agent-desktop",
+                "label": "桌面产品页（下载按钮在这里）",
+                "labelEn": "Desktop product page (the download buttons)"
+              },
+              {
+                "href": "https://www.meshy.ai/tutorials/meshy-3d-agent-guide",
+                "label": "官方教程",
+                "labelEn": "Official tutorial"
+              }
+            ]
+          },
+          {
+            "title": "安装、登录，再连接本机的 Blender 和切片软件",
+            "titleEn": "Install, sign in, then connect Blender and the slicer on your machine",
+            "body": "产品页的按钮指向 download.meshy.ai 的 Mac 与 Windows 地址。教程写：安装后用 Meshy 账号登录；在 Printer 页加入你的打印机和耗材；在 Extensions 的 Slicers 里点你已经安装的切片软件，显示 Ready 才算接上。Blender 也是扩展之一，教程写接上之后由 Meshy 在里面建模，你只需要聊天。本库没有下载安装包，也没有做这些连接。",
+            "bodyEn": "The buttons on the product page point at the Mac and Windows addresses on download.meshy.ai. The tutorial says: after install, sign in with a Meshy account; add your printer and filament on the Printer page; on Extensions, under Slicers, click the slicer you already installed, and it counts as connected when it shows Ready. Blender is an extension too; the tutorial says Meshy models in it once it is connected, and you only chat. This library did not download an installer or make these connections.",
+            "links": [
+              {
+                "href": "https://www.meshy.ai/agent-desktop",
+                "label": "Download for Mac / Download for Windows",
+                "labelEn": "Download for Mac / Download for Windows"
+              },
+              {
+                "href": "https://www.meshy.ai/tutorials/meshy-3d-agent-guide",
+                "label": "教程里的 8 步打印流程",
+                "labelEn": "The tutorial's 8-step print workflow"
+              }
+            ]
+          },
+          {
+            "title": "用一句话或参考图做，付费步骤和送去打印前自己看一眼",
+            "titleEn": "Describe it in a sentence or with a photo, and look before a paid step or a print",
+            "body": "教程的例子是：Make a pelican riding a bicycle. When I push it along, its legs should pedal. 它会先停在概念图，并写明付费步骤前会暂停。打印文件出来以后，教程写每个颜色一张卡片，上面有 Open in slicer；你在切片软件里核对打印机和耗材，再切片、发送。功能页的示例卡上有 Deny 和 Start this print。桌面页还有一句检查之后就送去打印机，发送前自己再确认一次。",
+            "bodyEn": "The tutorial's example is: Make a pelican riding a bicycle. When I push it along, its legs should pedal. It stops on a concept image first, and it says it pauses before a paid step. After the print files arrive, the tutorial says each color is a card with Open in slicer; you check the printer and filament in the slicer, then slice and send. The feature page's example card has Deny and Start this print. The desktop page also has a line that it checks the print and then sends it, so confirm once more before a job leaves.",
+            "links": [
+              {
+                "href": "https://www.meshy.ai/features/3d-agent",
+                "label": "功能页（含打印前的确认示例）",
+                "labelEn": "Feature page (includes the before-print example)"
+              },
+              {
+                "href": "https://www.meshy.ai/blog/meshy-agent-desktop-app",
+                "label": "博客里的某一个真实模型的打印设置表",
+                "labelEn": "The blog's print-settings table for one real model"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "Mac / Windows 以你打开页面时的原文为准。博客和这次的 Linux 画面写两边公开测试；功能页常见问题写 Mac（Apple 芯片）；教程写 Windows 只对受邀用户开放。本库没有用 Mac 或 Windows 的浏览器把后两种说法核对成实际显示的句子，也没有下载安装包。",
+            "textEn": "For Mac / Windows, use the sentence on the page when you open it. The blog and this run's Linux screen say both are in public beta; the feature-page FAQ says Mac (Apple silicon); the tutorial says Windows is invite-only. This library did not confirm the latter two as the sentence a Mac or Windows browser actually shows, and did not download an installer."
+          },
+          {
+            "text": "45 个零件、6 个盘、180 度、11 步装配、5 到 30 分钟，以及喷嘴 0.4 mm、层高 0.16 mm 那张表，都是官方示例或「某一个真实模型」的写法，不是本库的测试，也不是基准。教程和桌面页都没有写出 120 度、5 mm 或 36 次检查。",
+            "textEn": "45 parts, 6 plates, 180 degrees, an 11-step assembly, 5 to 30 minutes, and the 0.4 mm nozzle / 0.16 mm layer-height table are an official example or the page's wording for one real model. They are not a test run here and not a benchmark. Neither the tutorial nor the desktop page states 120 degrees, 5 mm, or 36 checks."
+          },
+          {
+            "text": "生成图片和三维模型会消耗套餐点数，付费步骤前官方说会暂停。桌面页写首次安装并登录送 200 点 Agent 点数；本库没有登录，没有核对应到账。价格页没有打开，条目里没有售价。",
+            "textEn": "Generating images and 3D models spends plan credits, and the official pages say it pauses before a paid step. The desktop page says a first install and sign-in grants 200 Agent credits; this library did not sign in and did not confirm that grant. The pricing page was not opened, and this entry has no sale price."
+          },
+          {
+            "text": "Game engines 标签只是列出 Unity、Unreal Engine、Godot 和 Roblox Studio。功能页写的是可以把 FBX、OBJ、GLB 带进 Unity、Unreal、Blender 或 Godot。不要把它读成桌面 agent 已经能操作这些引擎。",
+            "textEn": "The Game engines tab only lists Unity, Unreal Engine, Godot, and Roblox Studio. The feature page says you can bring FBX, OBJ, or GLB into Unity, Unreal, Blender, or Godot. Do not read that as the desktop agent already driving those engines."
+          }
+        ],
+        "previewCredit": "预览是桌面产品页的营销首屏：吉祥物、Mac 与 Windows 下载按钮，以及首次安装送点数的卡片。不是已安装应用的窗口。",
+        "previewCreditEn": "The preview is the desktop product page's marketing first screen: the mascot, the Mac and Windows download buttons, and the first-install credit card. It is not the installed application's window."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12303,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-01T12:30:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 222,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12636,20 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://www.meshy.ai/blog/meshy-agent-desktop-app",
+      "https://www.meshy.ai/tutorials/meshy-3d-agent-guide",
+      "https://www.meshy.ai/features/3d-agent",
+      "https://www.meshy.ai/",
+      "https://www.meshy.ai/agent-desktop",
+      "https://www.meshy.ai/agent/desktop",
+      "https://www.meshy.ai/app",
+      "https://www.meshy.ai/download",
+      "https://www.meshy.ai/desktop",
+      "https://download.meshy.ai/desktop/latest/mac",
+      "https://download.meshy.ai/desktop/latest/windows",
+      "https://download.meshy.ai/desktop/darwin-arm64/0.6.15/Meshy-0.6.15-arm64.dmg",
+      "https://download.meshy.ai/desktop/win32-x64/0.6.15/Meshy-Setup-0.6.15-x64.exe"
     ]
   }
 }
