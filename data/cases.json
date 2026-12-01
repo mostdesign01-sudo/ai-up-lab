@@ -1,6 +1,390 @@
 {
   "cases": [
     {
+      "id": "mingent",
+      "slug": "mingent",
+      "title": "MinGent：装在 Windows 上的个人代理，自己浏览网页、改文件、操作程序",
+      "titleEn": "MinGent: a personal agent for Windows that browses, edits files, and uses your programs",
+      "kind": "tool",
+      "hook": "Windows 上的开源个人代理，能浏览网页、改文件、操作程序。",
+      "hookEn": "An open-source Windows agent for the browser, your files, and installed programs.",
+      "summary": "MinGent（https://mingent.org/ ）是给 Windows 10 和 11 的个人代理，官网写当前是 1.7.0，免费且开源（页脚和法律页都写 MIT）。它跑在你自己的电脑上，不安装 Node.js、Python、包或 MCP 服务器。浏览：自带浏览器基于 Windows 已有的 WebView2，能搜索、打开页面、点击和输入，你可以看着做。程序：通过 Windows 的无障碍接口操作已安装的程序；官网写点击和输入发生在一个绿色框里，随仓库发布的 README.txt 写成窗口带你的强调色描边和一个 MinGent 小标签。README 还写，它可以从开始菜单按名字打开计算器或 Excel 这类程序，除了 Full auto、以及 Auto 里关掉「启动并使用其它程序」的情况，打开前会先问；你自己已经打开的程序，也要你允许这一个。文件：用自己的读写器处理 Word、Excel、PowerPoint 和 PDF，官网写不需要安装 Office；README 写已有文档不会就地改，而是写出一份完整的新文件。视频和声音走它的浏览器和 Windows Media Foundation；README 写它能量出响度、静音和音高，但听不出歌词，也叫不出歌名。命令走 PowerShell。模型：本机引擎是 llama.cpp，官网和 README 都写这是它会下载的那一个程序，钉死一个版本，对照写在源码里的 SHA-256 再解压；也可以用 OpenRouter、你自己的 Claude / OpenAI / Gemini API 密钥、Ollama、LM Studio，或任何兼容 OpenAI 格式的服务器。Gemini 网页是实验功能，走随程序附带的浏览器扩展，不用密钥。Ask 会在跑命令、上网、以及修改工作文件夹以外的文件之前问你。Auto 自己干活，默认仍会在安装软件、大范围删除、付款或碰到密码之前问，这些项可以在设置里关掉；Full auto 什么都不问，关掉程序后回到你原来的 Auto。一次回复用它自己的文件工具改过的文件可以撤销，命令行造成的改动撤不回。README 还写较大的任务可以交给帮手（查资料的 explorer、检查结果的 reviewer，或通用帮手），也可以写技能和定时任务；定时任务在保存前会先给你看全文，Full auto 也一样。程序本身：README 写没有账号、不发遥测，数据留在它自己的文件夹里，Erase everything 可以清掉。获取方式是从 GitHub（https://github.com/zenpositive/MinGent ）下载只含源码的压缩包，用 Windows 自带的 csc.exe 运行 Build-MinGent.bat 编译。适合想在自己的 Windows 上让一个代理跨浏览器、文件和桌面程序干活，又不想先装一套运行库的人。本库没有下载压缩包，没有运行 bat，没有安装，也没有连接任何模型。",
+      "summaryEn": "MinGent (https://mingent.org/ ) is a personal agent for Windows 10 and 11. The site says the current version is 1.7.0, free and open source (the footer and the legal page both say MIT). It runs on your own PC and installs no Node.js, Python, packages, or MCP servers. Browsing: its own browser is built on the WebView2 Windows already has, and it can search, open pages, click, and type while you watch. Programs: it uses the Windows accessibility interface; the site says clicks and typing happen inside a green frame, and the README.txt shipped with the repo says the window gets an outline in your accent color and a small MinGent tag. The README also says it can open a program by its Start menu name, such as Calculator or Excel, and that it asks first except in Full auto and except in Auto when “Starting and using other programs” is switched off; a program you already opened needs you to allow that one program. Files: its own readers and writers handle Word, Excel, PowerPoint, and PDF, and the site says Office is not required; the README says an existing document is never changed in place, and the agent writes a complete new file. Video and sound go through its browser and Windows Media Foundation; the README says it can measure loudness, silence, and pitch, but it cannot make out words or name a song. Commands go through PowerShell. Models: the on-PC engine is llama.cpp, and both the site and the README say that is the one program it downloads, pinned to one release and checked against SHA-256 sums written in the source before it is unpacked. You can also use OpenRouter, your own Claude, OpenAI, or Gemini API key, Ollama, LM Studio, or any server that speaks the OpenAI format. Gemini’s website is experimental, through a browser extension that comes with MinGent, without a key. Ask mode checks with you before a command, before the internet, and before changing files outside its work folder. Auto works on its own and by default still asks before installing software, deleting widely, paying, or touching a password; those rows can be switched off. Full auto asks nothing, and closing the program returns you to your previous Auto choice. Undo restores files a reply changed with its own file tools; changes made by commands cannot be undone. The README also says a bigger job can be handed to a helper (an explorer that researches, a reviewer that checks finished work, or a general helper), and that you can write skills and scheduled tasks; a scheduled task is shown to you in full before it is saved, including in Full auto. The program itself: the README says there is no account and no telemetry, what it keeps stays in its own folder, and Erase everything can remove it. You get it by downloading a source-only zip from GitHub (https://github.com/zenpositive/MinGent ) and running Build-MinGent.bat, which compiles with the csc.exe that is part of Windows. Useful if you want one agent on your own Windows machine across the browser, files, and desktop programs without first installing a runtime. This library did not download the zip, did not run the bat, did not install it, and did not connect any model.",
+      "categories": [
+        "assistant",
+        "files",
+        "browser",
+        "desktop"
+      ],
+      "role": "Personal Windows agent",
+      "sourceUrl": "https://mingent.org/",
+      "secondaryUrls": [
+        "https://mingent.org/legal",
+        "https://github.com/zenpositive/MinGent",
+        "https://github.com/zenpositive/MinGent/blob/main/README.txt",
+        "https://github.com/zenpositive/MinGent/releases/tag/v1.7.0",
+        "https://news.ycombinator.com/item?id=50696223"
+      ],
+      "previewImage": "/previews/mingent.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": true,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "Ask 会在跑命令、上网和改工作文件夹以外的文件之前问你。Auto 默认仍会在装软件、大范围删除、付款和密码之前问，但这些开关可以关掉；Full auto 什么都不问。本库没有下载、构建或安装。",
+      "approvalBoundaryEn": "Ask mode checks before a command, the internet, and files outside the work folder. Auto still asks by default before installs, wide deletes, payments, and passwords, but those switches can be turned off; Full auto asks nothing. This library did not download, build, or install it.",
+      "connectors": [
+        "Windows",
+        "WebView2",
+        "PowerShell",
+        "Word",
+        "Excel",
+        "PowerPoint",
+        "PDF",
+        "llama.cpp",
+        "OpenRouter"
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-12-01T01:20:00Z",
+      "qualityNote": "收录理由：这是装在自己 Windows 上的个人代理，跨浏览器、文件和已安装的程序干活，不是一条只写代码的命令行。官网写它不装 Node.js、Python、包或 MCP 服务器，用 Windows 自带的 C# 编译器从源码构建，MIT，给 Windows 10 和 11。边界：Ask、Auto、Full auto 是三档。Auto 默认仍会在装软件、大范围删除、付款或密码之前问，但设置里可以逐项关掉；Full auto 什么都不问，退出程序后回到原来的 Auto。撤销只覆盖它自己的文件工具改过的文件，命令行造成的删改撤不回。官网写的绿色框，README 写成你的强调色描边加一个小标签，两套说法都留着。打开开始菜单里的程序，除了 Full auto 和关掉对应开关的 Auto，会先问你。本机 llama.cpp 是它会下载的那一个程序，校验和写在源码里，本库没有打开那段源码核对，也没有下载。帮手、技能和定时任务都按 README，没有跑过。本库没有下载发布包，没有运行构建脚本，没有安装，也没有接任何模型。",
+      "qualityNoteEn": "Why listed: this is a personal agent on your own Windows machine that works across the browser, files, and installed programs, not a coding-only command line. The site says it installs no Node.js, Python, packages, or MCP servers, and that you build it from source with the C# compiler that ships with Windows. It is MIT, for Windows 10 and 11. Limits: Ask, Auto, and Full auto are three settings. Auto still asks by default before installs, wide deletes, payments, or passwords, but each of those can be switched off; Full auto asks nothing and returns to your previous Auto choice when you quit. Undo covers only files its own file tools changed; deletes and edits made by commands cannot be undone. The site’s green frame and the README’s accent-color outline with a small tag are both kept. Opening a Start-menu program asks first, except in Full auto and except in Auto with that switch off. The local llama.cpp build is the one program it downloads, with checksums the README says are written in the source; this library did not open that source to check them and did not download it. Helpers, skills, and scheduled tasks follow the README and were not run. This library did not download the release zip, did not run the build script, did not install it, and did not connect any model.",
+      "verifyLog": "2026-12-01 早间（Asia/Shanghai，约 08:50–09:20）：https://mingent.org/ HTTP 200，title 为 MinGent: an AI agent for Windows with no dependencies。页头写 An AI agent with no dependencies. 正文写 MinGent is an AI agent for Windows. It uses websites and your apps, works in your files, and runs models on your PC or in the cloud. It installs no Node.js, Python, packages or MCP servers。版本行写 1.7.0 for Windows 10 and 11. Free and open source. 功能表原文：Browses for you. It searches, opens pages, clicks and types while you watch. / Its own browser, built on the WebView2 that Windows already has. No extension and no MCP server.；Works in your programs. It opens Excel, or anything else you have, and clicks and types inside a green frame. / The accessibility interface in Windows.；Reads and writes Word, Excel, PowerPoint and PDF files. / Its own readers and writers. Office isn't needed.；Watches videos and measures sound files. / The video player in its browser and Windows Media Foundation；Runs commands, builds and tests. / PowerShell.；Runs models on your PC. / llama.cpp. It is the one thing MinGent downloads: a single pinned release, checked against SHA-256 sums written in the source. 模型表：On your PC 写 The built-in engine runs open models from Hugging Face, with nothing leaving the PC.；OpenRouter；Claude, OpenAI, Gemini 写 Your own API key, straight to the provider.；Ollama, LM Studio 写 Or any other server that speaks the OpenAI format.；Gemini's website 写 through a small browser extension that comes with MinGent. Experimental. Ask 一节原文：In Ask mode it checks with you before a command, before using the internet and before changing files outside its work folder. Auto works on its own and still asks before it installs software, deletes widely, pays for something or touches a password.；Undo 写 One click restores the files a reply changed.；Your data 写 MinGent has no account and sends no telemetry. 获取段写 Download the zip from GitHub, extract it and double-click Build-MinGent.bat. The zip holds source code only, about 97,000 lines of C#. The compiler that is part of Windows builds it in a few seconds and downloads nothing. 页脚写 Free and open source under the MIT license。页脚另写 This site has no scripts, cookies or web fonts, and loads nothing from other sites. 但这次抓到的首页 HTML 在 </body> 前有一条 https://static.cloudflareinsights.com/beacon.min.js 的 script（data-cf-beacon）。https://mingent.org/legal HTTP 200，写 licensed under the MIT license、provided \"as is\"、You are responsible for what the agent does，并写 This site sets no cookies, has no analytics or trackers。网站页脚、法律页和程序 README 的「无遥测」不是同一句话，本条不把它们收成一句。仓库 https://github.com/zenpositive/MinGent ：gh api 创建 2026-10-30T17:39:58Z，最近推送 2026-11-20T14:07:35Z，license SPDX MIT，2 stars，0 forks，homepage https://mingent.org ，描述 A supply-chain-resistant AI agent for Windows that runs on local models. Zero dependencies. 最新 release 名 MinGent 1.7.0，tag v1.7.0，published 2026-11-20T14:07:36Z，不是 draft。README.md 写 compile it from the source with the C# compiler that is part of Windows，并写 Use Ask mode for anything you can't undo. README.txt（仓库文件，不是发布 zip）写 This is version 1.7.0；src 约 93,000 lines of C#，可选 Gemini helper 约 300 lines of JavaScript，和首页的 about 97,000 lines of C# 不是同一个数，两个都留着。README.txt 写 The one program MinGent downloads, the built-in engine (llama.cpp's server), is pinned to one release and checked against SHA-256 checksums written in the source；本库没有打开存放校验和的源码文件，没有下载 llama.cpp，也没有下载 MinGent-1.7.0.zip，所以没有核对首页示例里的那个哈希。模式一节标题 ASK, AUTO OR FULL AUTO：Ask (switch off) 问命令、上网和工作文件夹以外的文件；Auto (switch on) 只在风险步骤前问；Full auto (red) 写 it asks nothing at all，并写关掉程序后回到原来的 Auto。Undo 写 restores the old file contents，并写 Changes made by commands it ran (a build, a script, Remove-Item) cannot be undone. 文档一节写 An existing document is never changed in place。声音一节写 It can't make out words or name a song. 程序一节写 It can open a program by its name in the Start menu, such as Calculator or Excel. MinGent asks first, except in Full auto。窗口描边原文：that window has an outline in your accent color and a small \"MinGent\" tag. Helpers 一节写 explorer、reviewer 或 general helper。定时任务写 Before anything is saved, MinGent shows you the task's name, when it runs and the whole instruction, and waits for your OK - also in Full auto. 隐私一节写 no account, no telemetry, no crash reports. Show HN：Algolia https://hn.algolia.com/api/v1/items/50696223 HTTP 200，title Show HN: MinGent – A supply-chain-resistant AI agent for Windows，url https://mingent.org/ ，author zenpositive，created_at 2026-11-30T05:55:21.000Z，points 3，children 0。HN 网页直接打开返回 419，点数只来自 Algolia，不写进正文。预览：无头 Chrome（/opt/google/chrome/chrome，--force-device-scale-factor=1，窗口 1200×800）打开首页首屏，得到 1200×800 PNG，再编成 public/previews/mingent.webp，没有裁切，没有加字。og:image https://mingent.org/img/og.png 是 1200×630，没有采用。去重：main c088c54 的 data 里没有 mingent 或 mingent.org；当时打开的 82 个 PR 的标题和正文也没有 mingent、MinGent、cubebot、aws quick、local bakery。未做：没有下载 zip，没有运行 Build-MinGent.bat，没有安装，没有接模型、扩展或 MCP，没有看 YouTube 演示（https://www.youtube.com/watch?v=V2J8M5qTQQ4 只作为首页链接记下，没有打开）。",
+      "verifyLogEn": "2026-12-01 morning (Asia/Shanghai, about 08:50–09:20): https://mingent.org/ HTTP 200, title MinGent: an AI agent for Windows with no dependencies. The header reads An AI agent with no dependencies. The body says MinGent is an AI agent for Windows. It uses websites and your apps, works in your files, and runs models on your PC or in the cloud. It installs no Node.js, Python, packages or MCP servers. The version line reads 1.7.0 for Windows 10 and 11. Free and open source. The feature table says: Browses for you. It searches, opens pages, clicks and types while you watch. / Its own browser, built on the WebView2 that Windows already has. No extension and no MCP server.; Works in your programs. It opens Excel, or anything else you have, and clicks and types inside a green frame. / The accessibility interface in Windows.; Reads and writes Word, Excel, PowerPoint and PDF files. / Its own readers and writers. Office isn't needed.; Watches videos and measures sound files. / The video player in its browser and Windows Media Foundation; Runs commands, builds and tests. / PowerShell.; Runs models on your PC. / llama.cpp. It is the one thing MinGent downloads: a single pinned release, checked against SHA-256 sums written in the source. The model table: On your PC says The built-in engine runs open models from Hugging Face, with nothing leaving the PC.; OpenRouter; Claude, OpenAI, Gemini says Your own API key, straight to the provider.; Ollama, LM Studio says Or any other server that speaks the OpenAI format.; Gemini's website says through a small browser extension that comes with MinGent. Experimental. The Ask section says: In Ask mode it checks with you before a command, before using the internet and before changing files outside its work folder. Auto works on its own and still asks before it installs software, deletes widely, pays for something or touches a password. Undo says One click restores the files a reply changed. Your data says MinGent has no account and sends no telemetry. The get section says Download the zip from GitHub, extract it and double-click Build-MinGent.bat. The zip holds source code only, about 97,000 lines of C#. The compiler that is part of Windows builds it in a few seconds and downloads nothing. The footer says Free and open source under the MIT license. The footer also says This site has no scripts, cookies or web fonts, and loads nothing from other sites. The homepage HTML fetched here includes a script tag for https://static.cloudflareinsights.com/beacon.min.js (data-cf-beacon) before </body>. https://mingent.org/legal HTTP 200 says licensed under the MIT license, provided \"as is\", You are responsible for what the agent does, and This site sets no cookies, has no analytics or trackers. The site footer, the legal page, and the program README’s “no telemetry” are not the same sentence, and this entry does not collapse them. Repo https://github.com/zenpositive/MinGent : gh api created 2026-10-30T17:39:58Z, pushed 2026-11-20T14:07:35Z, license SPDX MIT, 2 stars, 0 forks, homepage https://mingent.org , description A supply-chain-resistant AI agent for Windows that runs on local models. Zero dependencies. Latest release name MinGent 1.7.0, tag v1.7.0, published 2026-11-20T14:07:36Z, not a draft. README.md says compile it from the source with the C# compiler that is part of Windows, and Use Ask mode for anything you can't undo. README.txt (a repo file, not the release zip) says This is version 1.7.0; about 93,000 lines of C# in src, plus an optional Gemini helper of about 300 lines of JavaScript. That is not the same figure as the homepage’s about 97,000 lines of C#. Both stay. README.txt says The one program MinGent downloads, the built-in engine (llama.cpp's server), is pinned to one release and checked against SHA-256 checksums written in the source. This library did not open the source file that holds the checksums, did not download llama.cpp, and did not download MinGent-1.7.0.zip, so the hash shown in the homepage example was not checked. The modes section is titled ASK, AUTO OR FULL AUTO: Ask (switch off) asks before commands, the internet, and files outside the work folder; Auto (switch on) asks only before risky steps; Full auto (red) says it asks nothing at all, and says closing the program returns to the previous Auto choice. Undo says restores the old file contents, and Changes made by commands it ran (a build, a script, Remove-Item) cannot be undone. The documents section says An existing document is never changed in place. The sound section says It can't make out words or name a song. The programs section says It can open a program by its name in the Start menu, such as Calculator or Excel. MinGent asks first, except in Full auto. The window outline says that window has an outline in your accent color and a small \"MinGent\" tag. The Helpers section names an explorer, a reviewer, or a general helper. Scheduled tasks say Before anything is saved, MinGent shows you the task's name, when it runs and the whole instruction, and waits for your OK - also in Full auto. The privacy section says no account, no telemetry, no crash reports. Show HN: Algolia https://hn.algolia.com/api/v1/items/50696223 HTTP 200, title Show HN: MinGent – A supply-chain-resistant AI agent for Windows, url https://mingent.org/ , author zenpositive, created_at 2026-11-30T05:55:21.000Z, points 3, children 0. Opening the HN page itself returned 419, so the point count comes only from Algolia and is not in the entry text. Preview: headless Chrome (/opt/google/chrome/chrome, --force-device-scale-factor=1, window 1200×800) opened the homepage first screen, producing a 1200×800 PNG, then encoded to public/previews/mingent.webp; nothing cropped, no text added. The og:image https://mingent.org/img/og.png is 1200×630 and was not used. Dedupe: mingent and mingent.org are absent from data on main c088c54; the titles and bodies of the 82 open PRs at the time also lack mingent, MinGent, cubebot, aws quick, and local bakery. Not done: the zip was not downloaded, Build-MinGent.bat was not run, it was not installed, no model, extension, or MCP server was connected, and the YouTube demo (https://www.youtube.com/watch?v=V2J8M5qTQQ4 , only noted as a homepage link) was not opened.",
+      "landing": {
+        "what": "一个只跑在你自己 Windows 10 或 11 上的个人代理。作者把它做成没有 Node、Python 和包管理器的 C# 程序：浏览器、文件和开始菜单里的程序由它自己的代码和 Windows 自带接口完成，本机模型引擎是唯一会额外下载的程序。它也能把较大的任务交给帮手，并保存技能和定时任务。仓库创建于 2026-10-30，1.7.0 发布于 2026-11-20，Show HN 在 2026-11-30。",
+        "whatEn": "A personal agent that runs only on your own Windows 10 or 11 machine. The author built it as a C# program with no Node, Python, or package manager: the browser, files, and Start-menu programs are handled by its own code and interfaces Windows already has, and the local model engine is the only extra download. It can also hand a larger job to a helper, and it can store skills and scheduled tasks. The repo was created on 2026-10-30, 1.7.0 was published on 2026-11-20, and the Show HN is 2026-11-30.",
+        "steps": [
+          {
+            "title": "先读许可和法律页",
+            "titleEn": "Read the license and the legal page first",
+            "body": "MIT，按原样提供，没有担保。法律页写你要对代理在你的电脑和账号上做的事负责，并建议不能撤销的事用 Ask。模型服务商、Hugging Face 和你打开的网站另有它们自己的条款。",
+            "bodyEn": "MIT, provided as is, with no warranty. The legal page says you are responsible for what the agent does on your computers and accounts, and it suggests Ask mode for anything you cannot undo. Model providers, Hugging Face, and sites you open have their own terms.",
+            "links": [
+              {
+                "href": "https://mingent.org/legal",
+                "label": "MinGent 法律页",
+                "labelEn": "MinGent legal"
+              },
+              {
+                "href": "https://github.com/zenpositive/MinGent/blob/main/LICENSE",
+                "label": "MIT 许可证",
+                "labelEn": "MIT license"
+              }
+            ]
+          },
+          {
+            "title": "核对压缩包再在本机编译",
+            "titleEn": "Check the zip, then compile it on your PC",
+            "body": "从 GitHub Releases 下载源码 zip，按发布页核对 SHA-256，解压后双击 Build-MinGent.bat。编译用的是 Windows 自带的 csc.exe。本机 llama.cpp 要等你在程序里设置模型时才会下载。本库没有做这些步骤。",
+            "bodyEn": "Download the source zip from GitHub Releases, check its SHA-256 against the release page, extract it, and double-click Build-MinGent.bat. The compile uses csc.exe, which is part of Windows. The local llama.cpp download happens later, when you set up a model in the program. This library did not do these steps.",
+            "links": [
+              {
+                "href": "https://github.com/zenpositive/MinGent/releases/tag/v1.7.0",
+                "label": "MinGent 1.7.0 发布",
+                "labelEn": "MinGent 1.7.0 release"
+              },
+              {
+                "href": "https://github.com/zenpositive/MinGent/blob/main/README.txt",
+                "label": "README.txt",
+                "labelEn": "README.txt"
+              }
+            ]
+          },
+          {
+            "title": "先用 Ask，再决定要不要 Auto",
+            "titleEn": "Start in Ask, then decide about Auto",
+            "body": "Ask 会在命令、上网和工作文件夹以外的文件改动前给你一张允许或拒绝的卡片。Auto 默认仍会拦住安装、大范围删除、付款和密码，但可以关掉。Full auto 什么都不问。接云模型会把你发出去的内容交给那个服务商。",
+            "bodyEn": "Ask shows an allow-or-deny card before commands, the internet, and file changes outside the work folder. Auto still blocks installs, wide deletes, payments, and passwords by default, and those can be switched off. Full auto asks nothing. A cloud model receives what you send, under that provider’s terms.",
+            "links": [
+              {
+                "href": "https://mingent.org/",
+                "label": "MinGent 官网",
+                "labelEn": "MinGent home"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "不是只写代码的工具。它的浏览器、文件读写和开始菜单程序都写在官网和 README 里；帮手和定时任务也有，但本库没有跑过。",
+            "textEn": "It is not a coding-only tool. The browser, file readers, and Start-menu programs are on the site and in the README; helpers and scheduled tasks are documented too, and this library did not run them."
+          },
+          {
+            "text": "Full auto 什么都不问，而且 Auto 的每一项询问都可以关掉。官网「Auto 仍会问」指的是默认，不是关不掉。",
+            "textEn": "Full auto asks nothing, and each Auto prompt can be switched off. The site’s “Auto still asks” is the default, not a lock."
+          },
+          {
+            "text": "撤销不包括命令行改过的文件。已有的 Word、Excel、PowerPoint 或 PDF，README 写不会就地修改。",
+            "textEn": "Undo does not include files changed by commands. The README says an existing Word, Excel, PowerPoint, or PDF file is not edited in place."
+          },
+          {
+            "text": "首页页脚写本站没有脚本，这次抓到的 HTML 里却有 Cloudflare 统计脚本；法律页写本站没有分析。程序 README 的「不发遥测」说的是 MinGent 这个程序，不是这个网站。",
+            "textEn": "The homepage footer says the site has no scripts, but the HTML fetched here includes a Cloudflare analytics script; the legal page says the site has no analytics. The README’s “no telemetry” is about the MinGent program, not about the website."
+          },
+          {
+            "text": "本库没有下载压缩包，没有运行 Build-MinGent.bat，没有安装，也没有连接任何模型或扩展。",
+            "textEn": "This library did not download the zip, did not run Build-MinGent.bat, did not install it, and did not connect any model or extension."
+          }
+        ],
+        "previewCredit": "预览：MinGent 官网首页首屏，无头 Chrome 按 1200×800 截取，未裁切、未加字",
+        "previewCreditEn": "Preview: the first screen of the MinGent homepage, captured at 1200×800 in headless Chrome, not cropped and with no text added"
+      }
+    },
+    {
+      "id": "cubebot",
+      "slug": "cubebot",
+      "title": "Cubebot：自托管的常驻个人代理，每只有沙箱、对话和记忆",
+      "titleEn": "Cubebot: self-hosted persistent agents, each with a sandbox, one conversation, and memory",
+      "kind": "tool",
+      "hook": "自托管的常驻代理，每只有沙箱、一份对话和自己的记忆。",
+      "hookEn": "Self-hosted agents that each keep a sandbox, one conversation, and their memory.",
+      "summary": "Cubebot（https://cubebot.io/ ）是 Victor Bona 做的自托管运行时，给常驻的 AI 代理用。官网写：每个代理有自己的沙箱（有 KVM 时是一台虚拟机，否则是容器）、一块重启后还在的磁盘、一份恢复日志、恰好一段不会断的对话，以及一份跨房间和任务的记忆。程序用 Rust 写，许可证是 Apache-2.0，没有付费档，也不需要向 Cubebot 注册云账号。下载页写最新版 v0.7.2，发布于 2026-11-30。安装（https://cubebot.io/docs/install/ ）是在 Linux 或 macOS 上用 Docker 跑一行 curl 安装脚本，或在 Kubernetes 上用 Helm；仓库在 https://github.com/vicotrbb/cubebot 。安装页写代理通过宿主机的 Docker 套接字启动，因此编排器在这台机器上是 root。功能以功能导览（https://cubebot.io/docs/features/ ）里标成「今天已经在跑」的为准，导览自己写这些要么在自动测试里跑过，要么在真实安装里跑过，没做的列在页尾：终端和文件、Chromium 和完整桌面、记忆、空闲时的 dream、技能（带 SKILL.md 的文件夹）、定时例程（cron、webhook 或账号事件）、MCP（沙箱里的本地服务器，或远程的 Streamable HTTP）。控制台能看每一步。权限按导览和首页的说法：连接分 Read、Read and write、Full，可以对所有代理开放或逐个授予；代理在这些授予里面行动，不是每次工具调用都问你。付款卡要等人批准才输入；让代理去搭建代理、房间和团队，导览写会在当轮等你批准。看门狗（https://cubebot.io/docs/watchdog/ ）读工具调用和变更，通知管理员，文档写它不自己停掉代理。连接器目录写有 45 个原生连接器；Google（Gmail、日历、云端硬盘、通讯录、表格和文档）和 Microsoft 365（Outlook 邮件和日历、OneDrive、To Do）在目录里标的是「对照录好的厂商响应测过」，不是「对照线上服务测过」。首页把已发布的块叫 painted，下一块原料（raw wood）是看板和混合记忆，不承诺日期；功能导览的 Not yet 还包括从文件和 Git 导入技能、连接器的厂商 webhook、会议里的聊天、以及加入其它应用里的会议。仓库里没有名为 STATUS.md 的文件，已发布和未发布以功能导览和首页时间线为准。适合想把一个会跨重启记住事情的代理放在自己机器上的人。本库没有运行 install.sh，没有部署 Helm，没有创建代理，也没有连接 Gmail、日历或任何账号。",
+      "summaryEn": "Cubebot (https://cubebot.io/ ) is a self-hosted runtime for persistent AI agents, built by Victor Bona. The site says each agent gets its own sandbox (a KVM virtual machine when that is available, otherwise a container), a volume that survives restarts, a recovery journal, exactly one continuous conversation, and one memory shared across rooms and tasks. It is written in Rust, under Apache-2.0, with no paid tier and no Cubebot cloud account to create. The download page says the latest release is v0.7.2, published 2026-11-30. Install (https://cubebot.io/docs/install/ ) is a one-line curl script with Docker on Linux or macOS, or Helm on Kubernetes; the repo is https://github.com/vicotrbb/cubebot . The install page says agents start through the host's Docker socket, which makes the orchestrator root on that machine. Capabilities follow the feature tour (https://cubebot.io/docs/features/ ), which labels them as what runs today and says each item has run in automated tests or real installs, with what has not at the bottom of the page: a terminal and files, Chromium and a full desktop, memory, dreams while idle, skills (a folder with a SKILL.md), routines (cron, a webhook, or an account event), and MCP (a local server inside the sandbox, or a remote one over Streamable HTTP). The console shows each step. Grants, as the tour and the homepage describe them: a connection is Read, Read and write, or Full, open to every agent or granted one by one; agents act inside those grants and are not asked before each tool call. A payment card is typed only after a person approves it; asking an agent to set up agents, rooms, and teams waits for your approval on that turn, the tour says. The watchdog (https://cubebot.io/docs/watchdog/ ) reads tool calls and changes and notifies administrators; the docs say it never stops an agent by itself. The connector catalog says there are 45 native connectors. Google (Gmail, Calendar, Drive, Contacts, Sheets, and Docs) and Microsoft 365 (Outlook mail and calendar, OneDrive, and To Do) are marked there as tested against recorded vendor responses, not as tested against the live service. The homepage calls shipped blocks painted, and the next raw wood is Kanban and hybrid memory, with no date promised. The tour’s Not yet list also includes skill imports from files and Git, vendor webhooks for connectors, chat inside meetings, and agents joining meetings in other apps. The repo has no file named STATUS.md; shipped and unshipped follow the feature tour and the homepage timeline. Useful if you want an agent that keeps its memory across restarts on a machine you control. This library did not run install.sh, did not deploy Helm, did not create an agent, and did not connect Gmail, a calendar, or any account.",
+      "categories": [
+        "assistant",
+        "automation",
+        "desktop"
+      ],
+      "role": "Self-hosted personal agents",
+      "sourceUrl": "https://cubebot.io/",
+      "secondaryUrls": [
+        "https://cubebot.io/docs/install/",
+        "https://cubebot.io/docs/features/",
+        "https://cubebot.io/docs/watchdog/",
+        "https://cubebot.io/docs/security/",
+        "https://cubebot.io/integrations/",
+        "https://cubebot.io/changelog/",
+        "https://cubebot.io/download/",
+        "https://github.com/vicotrbb/cubebot",
+        "https://github.com/vicotrbb/cubebot/blob/main/MANIFESTO.md",
+        "https://news.ycombinator.com/item?id=50704614"
+      ],
+      "previewImage": "/previews/cubebot.webp",
+      "sourceType": "official-docs",
+      "language": "zh",
+      "difficulty": "advanced",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": true,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "它不在每次工具调用前询问：你先授予工具、账号、房间和预算。付款，以及让代理去搭建代理和房间，文档写会等你批准。看门狗只通知，不自己停掉代理。Docker 安装会让编排器通过本机套接字成为 root。本库没有安装，也没有连接任何账号。",
+      "approvalBoundaryEn": "It does not ask before each tool call: you grant tools, accounts, rooms, and budgets first. Payments, and asking an agent to set up agents and rooms, wait for a person, the docs say. The watchdog only notifies; it does not stop an agent itself. A Docker install makes the orchestrator root through the host socket. This library did not install it or connect any account.",
+      "connectors": [
+        "Docker",
+        "Kubernetes",
+        "Chromium",
+        "MCP",
+        "PostgreSQL"
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-12-01T01:20:00Z",
+      "qualityNote": "收录理由：想自己留住一个会跨重启记住事情的个人代理时，它给每个代理一台沙箱、一块不丢的磁盘、一段对话和一份记忆，控制台能看步骤。能力只按功能导览里标成今天已经跑过的写：终端、文件、Chromium、桌面、例程、技能和 MCP。连接器目录里的 Gmail、Google 日历和 Outlook 标的是对照录好的响应，不是本库连上账号试出来的。首页把看板和混合记忆放在下一块、不承诺日期。边界：代理在授予内行动，不是每步都问；付款和让它搭建平台会等你点头。看门狗只通知管理员。用 Docker 安装时，编排器通过宿主机套接字成为这台机器的 root。没有付费档，Apache-2.0。仓库没有 STATUS.md。本库没有运行安装脚本，没有部署 Helm，没有创建代理，也没有连接任何账号。",
+      "qualityNoteEn": "Why listed: if you want a personal agent that keeps its memory across restarts on hardware you control, each agent here gets a sandbox, a volume, one conversation, and a memory, and the console shows the steps. Capabilities are only what the feature tour marks as running today: a terminal, files, Chromium, a desktop, routines, skills, and MCP. Gmail, Google Calendar, and Outlook in the connector catalog are marked as tested against recorded responses, not as accounts this library connected. The homepage puts Kanban and hybrid memory in the next block and promises no date. Limits: agents act inside grants and are not asked at every step; payments and asking one to set up the platform wait for you. The watchdog only notifies administrators. With Docker, the orchestrator is root on that machine through the host socket. There is no paid tier. The license is Apache-2.0. The repo has no STATUS.md. This library did not run the install script, did not deploy Helm, did not create an agent, and did not connect any account.",
+      "verifyLog": "2026-12-01 早间（Asia/Shanghai，约 08:50–09:20）：https://cubebot.io/ HTTP 200，title Cubebot · A self-hosted home for your AI agents。meta description 写 Free, open-source and self-hosted AI agents with their own sandbox, one permanent conversation, memory that outlives every restart, and 45 native connectors. 首屏写 Cubebot is a self-hosted runtime for persistent AI agents. Each one gets its own sandbox, its own volume, one permanent conversation, and a memory that outlives any restart. Built in Rust, in the open, on infrastructure you control. 安装命令写在页面上：curl -fsSL https://cubebot.io/install.sh | bash。沙箱原文：a KVM guest of its own, or a declared container where KVM is not available. 首页步骤 3 原文：Tools, credentials, rooms, and budgets are explicit grants. Agents act inside them without per-call approval, every important action leaves a record, and a watchdog tells you when something looks wrong. 时间线把 Oct 24 到 Nov 23 标成已发布（含 sandbox、memory、desktop、v0.1.0、tasks、connectors、teams、calendar、meetings、apps、watchdog），Next 两项是 Kanban 和 Hybrid memory，并写 Painted blocks ship today. Raw wood is next, with no dates promised. 页脚写 Free and open source under Apache-2.0. Latest release v0.7.2. 以及 Built in the open by Victor Bona. 页头 Star 按钮在截图时显示 129。https://cubebot.io/docs/install/ HTTP 200。开头写 Linux or macOS with Docker and Compose 2.23 or later。警告原文：Agents start through the host's Docker socket. That makes the orchestrator root on this machine. 四个问题的选项包括 kvm、container、off。Helm 示例是 helm install cubebot oci://ghcr.io/vicotrbb/charts/cubebot。页尾写 no paid tier and no account to create. https://cubebot.io/docs/features/ HTTP 200，lede 写 What runs today, in plain words. Everything on this page has run in automated tests or real installs; what has not is listed at the end. 正文包括 Terminal and files、Browser and desktop（Chromium on a full desktop）、One memory per agent、Dreams、A shared skill library（Skills are folders with a SKILL.md）、Routines（cron、webhook、account event）、Connections（45 native connectors；Levels you set. Read, Read and write, or Full）、MCP servers、Payment cards（typed only after a person approves the payment）、Agents that build（Each request waits for your approval on the turn that asked）。Watchdog 段写 It never stops anything by itself. Not yet 列表：Hybrid memory retrieval、Skill imports from files and Git、Vendor webhooks for connectors、Chat inside meetings、Agents joining meetings in other apps。https://cubebot.io/docs/watchdog/ HTTP 200，写 Agents work inside their grants without asking. The watchdog reads what they and the platform do, flags what looks wrong, and leaves the decision to a person. https://cubebot.io/docs/security/ HTTP 200，写 Each agent's sandbox is the boundary，并有 Not qualified yet（含 Sandbox escape testing of the VMM's guest devices）。Docker Compose 一段写 there is no firewall around agents，以及 they can reach this machine's private networks and cloud metadata. https://cubebot.io/integrations/ HTTP 200，图例 Painted = tested against the live service，Half-painted = tested against recorded vendor responses。Google 一条写 Google Gmail, Calendar, Drive, Contacts, Sheets and Docs through your own OAuth client. … Tested against recorded responses. Microsoft 一条写 Microsoft 365 Outlook mail and calendar, OneDrive and To Do through your own Entra app. … Tested against recorded responses. https://cubebot.io/download/ HTTP 200，写 The latest release is v0.7.2, published 2026-11-30。https://cubebot.io/changelog/ HTTP 200，最新一条标题 Nine connectors and local models，下一条 v0.7.1 Nov 30, 2026。仓库 gh api：vicotrbb/cubebot，Apache-2.0，Rust，130 stars，10 forks，创建 2026-10-25T19:06:43Z，pushed 2026-11-30T18:31:35Z，最新 release v0.7.2 published 2026-11-30T19:03:02Z。git tree 递归列表里没有 STATUS.md；有 MANIFESTO.md、LICENSE、site/src/pages/changelog.astro。MANIFESTO.md 写 Agents act autonomously within those grants, without approval for each invocation. 宣言是目标文本，能力以功能导览为准，不把宣言里的「数千代理」写成已经做到。Show HN：Algolia item 50704614 HTTP 200，title Show HN: Cubebot – self-hosted AI agents with their own memory and computer，url https://github.com/vicotrbb/cubebot ，author Vicbona，created_at 2026-11-30T19:19:16.000Z，points 2，children 0。HN 网页直接打开返回 419。预览：无头 Chrome 窗口 1200×800 打开首页首屏，编成 public/previews/cubebot.webp，没有裁切，没有加字。og.png 为 1200×630，没有采用。install.sh 没有抓取、没有执行。去重同 MinGent 条：main c088c54 和当时 82 个打开的 PR 标题正文都没有 cubebot。未做：没有运行安装脚本，没有 helm install，没有创建代理，没有填写管理员密码，没有连接模型、Gmail、日历、Outlook 或任何 MCP。",
+      "verifyLogEn": "2026-12-01 morning (Asia/Shanghai, about 08:50–09:20): https://cubebot.io/ HTTP 200, title Cubebot · A self-hosted home for your AI agents. The meta description says Free, open-source and self-hosted AI agents with their own sandbox, one permanent conversation, memory that outlives every restart, and 45 native connectors. The first screen says Cubebot is a self-hosted runtime for persistent AI agents. Each one gets its own sandbox, its own volume, one permanent conversation, and a memory that outlives any restart. Built in Rust, in the open, on infrastructure you control. The install command is on the page: curl -fsSL https://cubebot.io/install.sh | bash. The sandbox line says a KVM guest of its own, or a declared container where KVM is not available. Homepage step 3 says Tools, credentials, rooms, and budgets are explicit grants. Agents act inside them without per-call approval, every important action leaves a record, and a watchdog tells you when something looks wrong. The timeline marks Oct 24 through Nov 23 as shipped (including sandbox, memory, desktop, v0.1.0, tasks, connectors, teams, calendar, meetings, apps, watchdog). The two Next items are Kanban and Hybrid memory, and the page says Painted blocks ship today. Raw wood is next, with no dates promised. The footer says Free and open source under Apache-2.0. Latest release v0.7.2. and Built in the open by Victor Bona. The header Star button showed 129 in the screenshot. https://cubebot.io/docs/install/ HTTP 200. It opens with Linux or macOS with Docker and Compose 2.23 or later. The warning says Agents start through the host's Docker socket. That makes the orchestrator root on this machine. The four questions include kvm, container, and off. The Helm example is helm install cubebot oci://ghcr.io/vicotrbb/charts/cubebot. The close says no paid tier and no account to create. https://cubebot.io/docs/features/ HTTP 200. The lede says What runs today, in plain words. Everything on this page has run in automated tests or real installs; what has not is listed at the end. The body includes Terminal and files, Browser and desktop (Chromium on a full desktop), One memory per agent, Dreams, A shared skill library (Skills are folders with a SKILL.md), Routines (cron, webhook, account event), Connections (45 native connectors; Levels you set. Read, Read and write, or Full), MCP servers, Payment cards (typed only after a person approves the payment), and Agents that build (Each request waits for your approval on the turn that asked). The Watchdog section says It never stops anything by itself. The Not yet list is Hybrid memory retrieval, Skill imports from files and Git, Vendor webhooks for connectors, Chat inside meetings, and Agents joining meetings in other apps. https://cubebot.io/docs/watchdog/ HTTP 200 says Agents work inside their grants without asking. The watchdog reads what they and the platform do, flags what looks wrong, and leaves the decision to a person. https://cubebot.io/docs/security/ HTTP 200 says Each agent's sandbox is the boundary, and has a Not qualified yet list (including Sandbox escape testing of the VMM's guest devices). The Docker Compose section says there is no firewall around agents, and they can reach this machine's private networks and cloud metadata. https://cubebot.io/integrations/ HTTP 200. The legend is Painted = tested against the live service, Half-painted = tested against recorded vendor responses. The Google entry says Google Gmail, Calendar, Drive, Contacts, Sheets and Docs through your own OAuth client. … Tested against recorded responses. The Microsoft entry says Microsoft 365 Outlook mail and calendar, OneDrive and To Do through your own Entra app. … Tested against recorded responses. https://cubebot.io/download/ HTTP 200 says The latest release is v0.7.2, published 2026-11-30. https://cubebot.io/changelog/ HTTP 200; the latest title is Nine connectors and local models, and the next entry is v0.7.1 Nov 30, 2026. Repo gh api: vicotrbb/cubebot, Apache-2.0, Rust, 130 stars, 10 forks, created 2026-10-25T19:06:43Z, pushed 2026-11-30T18:31:35Z, latest release v0.7.2 published 2026-11-30T19:03:02Z. The recursive git tree has no STATUS.md; it has MANIFESTO.md, LICENSE, and site/src/pages/changelog.astro. MANIFESTO.md says Agents act autonomously within those grants, without approval for each invocation. The manifesto is an ambition text; capabilities follow the feature tour, and the manifesto’s “thousands of agents” is not written here as something already achieved. Show HN: Algolia item 50704614 HTTP 200, title Show HN: Cubebot – self-hosted AI agents with their own memory and computer, url https://github.com/vicotrbb/cubebot , author Vicbona, created_at 2026-11-30T19:19:16.000Z, points 2, children 0. Opening the HN page itself returned 419. Preview: headless Chrome at a 1200×800 window opened the homepage first screen, encoded to public/previews/cubebot.webp; nothing cropped, no text added. og.png is 1200×630 and was not used. install.sh was not fetched and was not run. Dedupe is the same check as the MinGent entry: absent from main c088c54 and from the titles and bodies of the 82 open PRs. Not done: the install script was not run, helm install was not run, no agent was created, no administrator password was set, and no model, Gmail, calendar, Outlook, or MCP server was connected.",
+      "landing": {
+        "what": "一台放在你自己机器上的代理运行时，作者 Victor Bona。每个代理有一台一直开着的沙箱电脑、一块不丢的磁盘和一段不会因为重启而断掉的对话。首页用积木区分已经发布的块和还没做的原料：看板和按语义回忆的混合记忆还在原料里。第一次发布是 2026-11-03 的 v0.1.0，这次看到的最新版是 2026-11-30 的 v0.7.2。",
+        "whatEn": "An agent runtime you keep on your own machine, by Victor Bona. Each agent has a sandbox computer that stays on, a volume that stays, and one conversation that does not break when the machine restarts. The homepage uses blocks to separate what has shipped from what is still raw wood: Kanban and hybrid memory that recalls by meaning are still wood. The first release was v0.1.0 on 2026-11-03, and the latest release seen here is v0.7.2 on 2026-11-30.",
+        "steps": [
+          {
+            "title": "先看安装会拿到什么权限",
+            "titleEn": "Read what the install is allowed to do",
+            "body": "Docker 路径会让编排器通过本机 Docker 套接字成为 root。没有 KVM 时代理是容器，和宿主机共用内核。安全页写 Docker Compose 安装没有围在代理外面的防火墙。只想先看控制台，安装问题里有 off。",
+            "bodyEn": "The Docker path makes the orchestrator root through the host Docker socket. Without KVM, an agent is a container and shares the host kernel. The security page says a Docker Compose install has no firewall around agents. If you only want to look at the console, one install answer is off.",
+            "links": [
+              {
+                "href": "https://cubebot.io/docs/install/",
+                "label": "安装指南",
+                "labelEn": "Install guide"
+              },
+              {
+                "href": "https://cubebot.io/docs/security/",
+                "label": "安全页",
+                "labelEn": "Security"
+              }
+            ]
+          },
+          {
+            "title": "用功能导览区分已经做好和还没做",
+            "titleEn": "Use the feature tour to separate done from not done",
+            "body": "导览写今天能用的包括终端、文件、Chromium、桌面、记忆、技能、例程和 MCP。页尾的 Not yet 包括混合记忆、从 Git 导入技能、会议内聊天。连接器目录里，Gmail 和 Outlook 标的是对照录好的响应，不是本库连上试过。",
+            "bodyEn": "The tour says what you can use today includes a terminal, files, Chromium, a desktop, memory, skills, routines, and MCP. Not yet, at the bottom, includes hybrid memory, skill imports from Git, and chat inside meetings. In the connector catalog, Gmail and Outlook are marked as tested against recorded responses, not as accounts this library connected.",
+            "links": [
+              {
+                "href": "https://cubebot.io/docs/features/",
+                "label": "功能导览",
+                "labelEn": "Feature tour"
+              },
+              {
+                "href": "https://cubebot.io/integrations/",
+                "label": "连接器目录",
+                "labelEn": "Connector catalog"
+              }
+            ]
+          },
+          {
+            "title": "授予权限，而不是指望每步都问你",
+            "titleEn": "Grant access instead of expecting a prompt every step",
+            "body": "文档写代理在你给的工具、账号、房间和预算里自己行动。付款和让它创建代理会等你。看门狗只把可疑动作告诉管理员。本库没有安装，也没有做任何授予。",
+            "bodyEn": "The docs say an agent acts on its own inside the tools, accounts, rooms, and budgets you grant. Payments and asking it to create agents wait for you. The watchdog only tells an administrator about suspicious actions. This library did not install it and did not grant anything.",
+            "links": [
+              {
+                "href": "https://cubebot.io/docs/watchdog/",
+                "label": "看门狗",
+                "labelEn": "Watchdog"
+              },
+              {
+                "href": "https://github.com/vicotrbb/cubebot/blob/main/MANIFESTO.md",
+                "label": "宣言",
+                "labelEn": "Manifesto"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "首页的长清单不是逐项实测。本条只写功能导览标成今天已跑过的能力，以及连接器目录自己标出的测试方式。",
+            "textEn": "The long homepage list was not checked item by item. This entry only states what the feature tour marks as running today, and the testing label the connector catalog prints itself."
+          },
+          {
+            "text": "Gmail、Google 日历和 Outlook 在目录里是「对照录好的厂商响应」。本库没有连接这些账号，不能写成已经可用的邮箱或日历助手。",
+            "textEn": "Gmail, Google Calendar, and Outlook are “tested against recorded vendor responses” in the catalog. This library did not connect those accounts, so they are not written here as a mail or calendar assistant that was shown to work."
+          },
+          {
+            "text": "看板、混合记忆，以及导览 Not yet 里的其余项，都还没发布。宣言里的规模是目标，不是现状。",
+            "textEn": "Kanban, hybrid memory, and the rest of the tour’s Not yet list are not shipped. Scale in the manifesto is an ambition, not the current state."
+          },
+          {
+            "text": "Docker 安装使编排器成为这台机器的 root。安全页写有几项还没完成资格测试，包括虚拟机逃逸测试。",
+            "textEn": "A Docker install makes the orchestrator root on that machine. The security page lists items that are not qualified yet, including virtual-machine escape testing."
+          },
+          {
+            "text": "本库没有运行 install.sh，没有部署 Helm，没有创建代理，也没有连接任何模型或账号。",
+            "textEn": "This library did not run install.sh, did not deploy Helm, did not create an agent, and did not connect any model or account."
+          }
+        ],
+        "previewCredit": "预览：Cubebot 官网首页首屏，无头 Chrome 按 1200×800 截取，未裁切、未加字",
+        "previewCreditEn": "Preview: the first screen of the Cubebot homepage, captured at 1200×800 in headless Chrome, not cropped and with no text added"
+      }
+    },
+    {
+      "id": "aws-quick-docs",
+      "slug": "aws-quick-docs",
+      "title": "AWS Quick Docs 预览：云端文档里人和代理一起改，表格和幻灯片还没进预览",
+      "titleEn": "AWS Quick Docs preview: people and agents co-edit a cloud document; Sheets and Slides are not in preview yet",
+      "kind": "tool",
+      "hook": "AWS Quick Docs 预览：云端文档里，人和代理一起改。",
+      "hookEn": "AWS Quick Docs is in preview: people and agents edit one cloud document together.",
+      "summary": "AWS Quick（https://aws.amazon.com/quick/ ）是 AWS 的办公 AI 工作区，产品页标题写 the AI workspace built only for work。2026-11-29 的 What's New（https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/ ）宣布 Quick Docs 预览：人和代理在同一份云端文档里从草稿改到定稿，团队可以实时一起改，也可以在评论里叫 Quick 或一个专家代理（文中例子是法律审阅）处理反馈；每一处修改会显示是谁改的、信息从哪来。预览在网页和桌面端，区域是 US East (N. Virginia)、US West (Oregon)、Europe (Ireland)、Europe (London) 和 Asia Pacific (Sydney)。管理员到 https://pages.awscloud.com/Quick-Docs-Preview.html 申请；What's New 写如果获准，访问从 12 月起提供。注册页的标题是 private preview，并写要提交包括 AWS 账号编号在内的信息，获准后 AWS 再联系下一步；还写可以在 Word 和 Quick Docs 之间搬文档。该页后部有一段 Lorem ipsum，本条不把那段当产品说明。2026-11-30 的亚马逊新闻（https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work ）同时介绍 Quick Docs、Quick Sheets 和 Quick Slides，写它们是给人和代理在云端一起改的文档、表格和幻灯片。新闻稿写代理可以更新内容、留言或回复、做带追踪的修改，Quick 有自己的光标；员工把自己的项目、对话和过往决定带进文件。例子是销售负责人让代理用客户上周在邮件里的反馈改幻灯片的某一段。主动建议会在新评论、客户邮件或新闻可能影响草稿时提出修改。Quick Sheets 写基于内存列式引擎，支持 500 多种常用表格函数和数据透视表。实时数据可以接到 Quick 已经连接的数据库、应用和软件，以及 Amazon S3、Amazon Aurora 这类 AWS 服务。新闻稿写 Quick Docs 从 12 月起对客户开放预览，Quick Sheets 和 Quick Slides 在 2027 年 1 月进入预览；并写 Docs 背后的技术已经每月被超过 15 万名亚马逊员工使用，这是 AWS 的说法。What's New 没有提 Sheets 和 Slides，区域名单也只出现在 What's New。产品页价格块（页面上渲染出来的，不是新闻稿）写 Free 为 $0 /user/month，副标题 Free for everyone，其中一条是 Quick on your desktop—proactive AI across email, messaging, and local files；Plus 为 $20 /user/month (annually)，另写 $25/user/month billed monthly，副标题是最多 300 人的团队。同一块还有其它档，本条只引这两档。免费档那句桌面邮件和本地文件是页面文案，本库没有用过。本库没有申请预览，没有登录 AWS，没有打开任何 Quick 文档，也没有试表格或幻灯片——后两者还没进预览。",
+      "summaryEn": "AWS Quick (https://aws.amazon.com/quick/ ) is AWS’s AI workspace for work. The product page title says the AI workspace built only for work. The What’s New post of 2026-11-29 (https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/ ) announces Quick Docs in preview: people and agents stay in one cloud document from first draft to final version, teammates can co-edit in real time, and a reviewer can ask Quick or a specialist agent (the example is a legal reviewer) to handle feedback from a comment. Each change shows who made it and where the information came from. It is offered on the web and on desktop in US East (N. Virginia), US West (Oregon), Europe (Ireland), Europe (London), and Asia Pacific (Sydney). Administrators request access at https://pages.awscloud.com/Quick-Docs-Preview.html . What’s New says that if accepted, access starts in December. The registration page’s title says private preview, and it says you submit information including an AWS account number, and AWS contacts you with next steps if you are accepted. It also says you can move work to and from Word. The lower part of that page contains a Lorem ipsum passage, which this entry does not treat as product copy. The Amazon news post of 2026-11-30 (https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work ) introduces Quick Docs, Quick Sheets, and Quick Slides together, as documents, spreadsheets, and presentations where people and agents work in the cloud. The post says agents can update information, leave or answer comments, and make tracked edits, and that Quick has its own cursor. An employee brings their projects, conversations, and past decisions into the file. The example is a sales lead asking an agent to update one paragraph on a slide with feedback a customer sent by email the week before. Proactive suggestions propose an edit when a new comment, a client email, or news could affect a draft. Quick Sheets is described as an in-memory columnar engine with more than 500 common spreadsheet functions and pivot tables. Live data can connect to databases, apps, and software Quick already connects to, plus AWS services such as Amazon S3 and Amazon Aurora. The post says Quick Docs is in preview for customers starting in December, and Quick Sheets and Quick Slides enter preview in January 2027. It also says the technology behind Quick Docs is already used by more than 150,000 Amazon employees each month, which is AWS’s statement. What’s New does not mention Sheets or Slides, and the region list appears only in What’s New. The pricing block on the product page (rendered on the page, not taken from the news post) shows Free at $0 /user/month, subtitle Free for everyone, including the line Quick on your desktop—proactive AI across email, messaging, and local files, and Plus at $20 /user/month (annually), also written as $25/user/month billed monthly, for teams of up to 300. The same block has other tiers; this entry quotes these two. The Free line about desktop mail and local files is page copy, and this library did not use it. This library did not request the preview, did not sign in to AWS, did not open a Quick document, and did not try Sheets or Slides — those two are not in preview yet.",
+      "categories": [
+        "assistant",
+        "files",
+        "content"
+      ],
+      "role": "Work documents assistant",
+      "sourceUrl": "https://aws.amazon.com/quick/",
+      "secondaryUrls": [
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/",
+        "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+        "https://pages.awscloud.com/Quick-Docs-Preview.html"
+      ],
+      "previewImage": "/previews/aws-quick-docs.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "Docs 仍是预览，要管理员申请，获准才从 12 月起给访问。表格和幻灯片还没进预览。申请、登录或把邮件交给 Quick 都由你自己决定。本库没有申请，没有登录，也没有打开文档。",
+      "approvalBoundaryEn": "Docs is still a preview: an administrator requests access, and if accepted it starts in December. Sheets and Slides are not in preview yet. Requesting access, signing in, or handing mail to Quick is your decision. This library did not request access, did not sign in, and did not open a document.",
+      "connectors": [
+        "AWS Quick"
+      ],
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-12-01T01:20:00Z",
+      "qualityNote": "收录理由：这是 AWS 办公工作区里新加的文档、表格和幻灯片，人和代理在同一份云端文件里改，不是又一个编程代理。先说能不能用：今天不能当成已经开放的三件套。Docs 是预览，What's New 写管理员申请、获准后从 12 月起给访问，注册页标题写 private preview。表格和幻灯片按 11 月 30 日的新闻稿要到 2027 年 1 月才进预览。代理有自己的光标、能做追踪修改、能按上周的客户邮件改幻灯片某一段、表格有 500 多种函数，都是 AWS 的说法。价格只引产品页上渲染出来的免费档（每人每月 0 美元）和 Plus（按年每人每月 20 美元，按月 25 美元）。免费档那句桌面邮件、消息和本地文件没有用过。同一篇新闻还写了行业目录、HP 和语音，本条不把那些写成已经试过的功能。本库没有申请预览，没有登录 AWS，没有打开 Quick 文档，也没有试表格或幻灯片。",
+      "qualityNoteEn": "Why listed: this is documents, spreadsheets, and slides added to AWS’s workspace for work, where people and agents edit the same cloud file. It is not another coding agent. First, can you use all three today: no. Docs is a preview. What’s New says an administrator requests access and, if accepted, access starts in December. The registration page title says private preview. Sheets and Slides, in the November 30 news post, enter preview in January 2027. An agent cursor, tracked edits, updating a slide paragraph from last week’s customer email, and 500 spreadsheet functions are AWS’s statements. The only prices quoted are the ones rendered on the product page: Free at $0 per user a month, and Plus at $20 per user a month billed annually or $25 billed monthly. The Free line about desktop email, messaging, and local files was not used. The same news post also covers an industry catalog, HP, and voice; none of those are written here as features this library tried. This library did not request the preview, did not sign in to AWS, did not open a Quick document, and did not try Sheets or Slides.",
+      "verifyLog": "2026-12-01 早间（Asia/Shanghai，约 08:50–09:20）：https://aws.amazon.com/quick/ HTTP 200，title AI Workspace - AWS Quick - AWS。og:description 写 AWS Quick is the AI workspace for work. Connect your tools, data, and teams with AI-powered research, BI, dashboards, and automation. 首屏标题写 AWS Quick, the AI workspace built only for work。页面 HTML 里 Quick Docs、Quick Sheets、Quick Slides 三个词出现次数都是 0，所以这三件套不写在产品页首屏上。价格在渲染出的对比卡里：Free，副标题 Free for everyone，价格 $0 /user/month，功能第一条原文 Quick on your desktop—proactive AI across email, messaging, and local files。Plus，副标题 For teams of up to 300 who need collaboration and user management，价格 $20 /user/month (annually)，并写 $25/user/month billed monthly。同一块还渲染了 Max（$100 起，本条不展开）以及企业档。https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/ HTTP 200，title AWS Quick now includes Quick Docs (Preview) - AWS，Posted on: Nov 29, 2026。正文写 AI-native documents where your team and agents work from first draft to final version in one place，以及 mention Quick in a comment，a specialist agent, such as a legal reviewer。区域原文：US East (N. Virginia), US West (Oregon), Europe (Ireland), Europe (London), and Asia Pacific (Sydney)。申请句原文：administrators can register here. If accepted, access will be provided starting in December. 链接指向 https://pages.awscloud.com/Quick-Docs-Preview.html 。该 What's New 没有出现 Sheets 或 Slides。注册页 HTTP 200，title Announcing private preview of Quick Docs。可见句包括 Sign up today for the Quick Docs preview, with access starting in December.、submit your information, including your AWS Account Number、start a document with an agent working alongside you、you can move work to and from Word。页后部有 Lorem ipsum dolor sit amet，不采用。没有提交表单，没有填写账号编号。https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work HTTP 200，title AWS Quick: One AI workspace for work, starting on your PC，article:published_time 2026-11-30T08:01:16.041Z，作者行 Jigar Thakkar, Vice President, Agentic AI for Business, AWS Quick，Published November 30, 2026。Docs/Sheets/Slides 段原文包括 AI-native documents, spreadsheets, and presentations built for people and agents to work together in the cloud，Agents can keep data up to date, leave comments or respond to them, and make tracked edits. Quick has its own cursor，update a specific paragraph on a slide with feedback a customer shared over email the previous week，in-memory columnar engine，more than 500 popular spreadsheet functions，pivot tables，Amazon S3 and Amazon Aurora，Each update appears as a suggestion linked to its source, keeping employees in control。时间句：Quick Docs will be available in preview for customers starting in December. … Quick Sheets and Quick Slides will be available in preview in January 2027. 另有 The technology behind Quick Docs is already used by more than 150,000 Amazon employees each month. 同一篇还写行业目录、Kiro、主动助手、语音和 2027 年的 HP 合作，本条不把它们写成已试用功能。TechCrunch 链接没有打开，不用作来源。预览：无头 Chrome 窗口 1200×800 打开 https://aws.amazon.com/quick/ 首屏（标题、Try Quick for free，以及一段宣传视频封面），编成 public/previews/aws-quick-docs.webp，没有裁切，没有加字。这不是打开的 Quick 文档。去重：main c088c54 和当时 82 个打开的 PR 标题正文没有 aws quick、quick docs 或 aws-quick。未做：没有申请预览，没有登录 AWS，没有打开文档，没有试 Sheets 或 Slides，没有核对免费档的桌面邮件或本地文件。",
+      "verifyLogEn": "2026-12-01 morning (Asia/Shanghai, about 08:50–09:20): https://aws.amazon.com/quick/ HTTP 200, title AI Workspace - AWS Quick - AWS. The og:description says AWS Quick is the AI workspace for work. Connect your tools, data, and teams with AI-powered research, BI, dashboards, and automation. The first screen heading says AWS Quick, the AI workspace built only for work. In the page HTML the three strings Quick Docs, Quick Sheets, and Quick Slides each occur 0 times, so the trio is not on the product-page first screen. Pricing is in the rendered comparison cards: Free, subtitle Free for everyone, price $0 /user/month, first feature line Quick on your desktop—proactive AI across email, messaging, and local files. Plus, subtitle For teams of up to 300 who need collaboration and user management, price $20 /user/month (annually), also written $25/user/month billed monthly. The same block also renders Max (from $100; not expanded here) and enterprise tiers. https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/ HTTP 200, title AWS Quick now includes Quick Docs (Preview) - AWS, Posted on: Nov 29, 2026. The body says AI-native documents where your team and agents work from first draft to final version in one place, and mention Quick in a comment, a specialist agent, such as a legal reviewer. The regions are US East (N. Virginia), US West (Oregon), Europe (Ireland), Europe (London), and Asia Pacific (Sydney). The request sentence says administrators can register here. If accepted, access will be provided starting in December. The link is https://pages.awscloud.com/Quick-Docs-Preview.html . That What’s New post does not mention Sheets or Slides. The registration page HTTP 200, title Announcing private preview of Quick Docs. Visible sentences include Sign up today for the Quick Docs preview, with access starting in December., submit your information, including your AWS Account Number, start a document with an agent working alongside you, and you can move work to and from Word. The lower page contains Lorem ipsum dolor sit amet, which is not used. The form was not submitted and no account number was entered. https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work HTTP 200, title AWS Quick: One AI workspace for work, starting on your PC, article:published_time 2026-11-30T08:01:16.041Z, byline Jigar Thakkar, Vice President, Agentic AI for Business, AWS Quick, Published November 30, 2026. The Docs/Sheets/Slides section includes AI-native documents, spreadsheets, and presentations built for people and agents to work together in the cloud; Agents can keep data up to date, leave comments or respond to them, and make tracked edits. Quick has its own cursor; update a specific paragraph on a slide with feedback a customer shared over email the previous week; in-memory columnar engine; more than 500 popular spreadsheet functions; pivot tables; Amazon S3 and Amazon Aurora; Each update appears as a suggestion linked to its source, keeping employees in control. The timing sentences: Quick Docs will be available in preview for customers starting in December. … Quick Sheets and Quick Slides will be available in preview in January 2027. Also The technology behind Quick Docs is already used by more than 150,000 Amazon employees each month. The same post also covers an industry catalog, Kiro, a proactive assistant, voice, and an HP collaboration in 2027; those are not written as features tried here. The TechCrunch link was not opened and is not a source. Preview: headless Chrome at a 1200×800 window opened the first screen of https://aws.amazon.com/quick/ (the heading, Try Quick for free, and a promo video poster), encoded to public/previews/aws-quick-docs.webp; nothing cropped, no text added. This is not an opened Quick document. Dedupe: main c088c54 and the titles and bodies of the 82 open PRs do not contain aws quick, quick docs, or aws-quick. Not done: the preview was not requested, AWS was not signed in to, no document was opened, Sheets and Slides were not tried, and the Free plan’s desktop mail and local files were not checked.",
+      "landing": {
+        "what": "AWS 已经在卖的办公工作区 Quick，这次加上给人和代理一起改的文档。表格和幻灯片写在同一篇 11 月 30 日的新闻里，但要到 2027 年 1 月才进预览。Docs 本身也还不是公开可用：管理员申请，获准后从 12 月起给访问，注册页把它叫做 private preview。",
+        "whatEn": "Quick is the work workspace AWS already offers. This announcement adds documents that people and agents edit together. Spreadsheets and slides are in the same November 30 news post, and they enter preview in January 2027. Docs itself is not publicly usable yet: an administrator requests access, and if accepted it starts in December. The registration page calls it a private preview.",
+        "steps": [
+          {
+            "title": "先分清三件东西哪一件能申请",
+            "titleEn": "Separate which of the three you can request",
+            "body": "What's New 只讲 Quick Docs 预览，并列出五个区域。新闻稿补上表格和幻灯片的时间：2027 年 1 月。不要把三件套当成今天都能打开。",
+            "bodyEn": "What’s New talks only about the Quick Docs preview and lists five regions. The news post adds the timing for spreadsheets and slides: January 2027. Do not treat the trio as something you can open today.",
+            "links": [
+              {
+                "href": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/",
+                "label": "What's New：Quick Docs 预览",
+                "labelEn": "What’s New: Quick Docs preview"
+              },
+              {
+                "href": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+                "label": "亚马逊新闻 2026-11-30",
+                "labelEn": "Amazon news, 2026-11-30"
+              }
+            ]
+          },
+          {
+            "title": "由管理员申请，不要代填账号",
+            "titleEn": "Have an administrator request access; don’t file an account for someone else",
+            "body": "注册页要 AWS 账号编号。获准与否由 AWS 决定，访问从 12 月起。本库没有提交这张表。",
+            "bodyEn": "The registration page asks for an AWS account number. AWS decides whether you are accepted, and access starts in December. This library did not submit the form.",
+            "links": [
+              {
+                "href": "https://pages.awscloud.com/Quick-Docs-Preview.html",
+                "label": "Quick Docs 预览申请页",
+                "labelEn": "Quick Docs preview request"
+              }
+            ]
+          },
+          {
+            "title": "价格看产品页，不看新闻稿",
+            "titleEn": "Read prices on the product page, not in the news post",
+            "body": "产品页渲染出的免费档是每人每月 0 美元，Plus 按年是每人每月 20 美元、按月是 25 美元。免费档文案里的桌面邮件和本地文件，本库没有用过。页面上还有别的档。",
+            "bodyEn": "The product page renders Free at $0 per user a month, and Plus at $20 per user a month billed annually or $25 billed monthly. This library did not use the Free plan’s desktop mail and local files. The page has other tiers.",
+            "links": [
+              {
+                "href": "https://aws.amazon.com/quick/",
+                "label": "AWS Quick 产品页",
+                "labelEn": "AWS Quick product page"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "Docs、Sheets、Slides 不是今天全部一般可用。只有 Docs 进入了预览申请，而且要等获准，从 12 月起。",
+            "textEn": "Docs, Sheets, and Slides are not all generally available today. Only Docs is in a preview request, and access starts in December if you are accepted."
+          },
+          {
+            "text": "光标、追踪修改、500 多种函数、15 万名亚马逊员工，都是 AWS 写的，本库没有打开文档核对。",
+            "textEn": "The cursor, tracked edits, 500 functions, and 150,000 Amazon employees are what AWS wrote. This library did not open a document to check them."
+          },
+          {
+            "text": "注册页后部有 Lorem ipsum。本条只用页面前部讲预览的那几句。",
+            "textEn": "The registration page has Lorem ipsum further down. This entry uses only the preview sentences at the top of that page."
+          },
+          {
+            "text": "本库没有申请预览，没有登录 AWS，没有打开 Quick 文档，也没有试表格或幻灯片。",
+            "textEn": "This library did not request the preview, did not sign in to AWS, did not open a Quick document, and did not try Sheets or Slides."
+          }
+        ],
+        "previewCredit": "预览：AWS Quick 产品页首屏（标题和宣传视频封面），无头 Chrome 按 1200×800 截取，未裁切、未加字。不是打开的 Quick 文档。",
+        "previewCreditEn": "Preview: the first screen of the AWS Quick product page (the heading and a promo video poster), captured at 1200×800 in headless Chrome, not cropped and with no text added. Not an opened Quick document."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12518,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-01T01:20:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 224,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12851,29 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://mingent.org/",
+      "https://mingent.org/legal",
+      "https://mingent.org/img/og.png",
+      "https://github.com/zenpositive/MinGent",
+      "https://github.com/zenpositive/MinGent/blob/main/README.txt",
+      "https://github.com/zenpositive/MinGent/releases/tag/v1.7.0",
+      "https://news.ycombinator.com/item?id=50696223",
+      "https://cubebot.io/",
+      "https://cubebot.io/docs/install/",
+      "https://cubebot.io/docs/features/",
+      "https://cubebot.io/docs/watchdog/",
+      "https://cubebot.io/docs/security/",
+      "https://cubebot.io/integrations/",
+      "https://cubebot.io/changelog/",
+      "https://cubebot.io/download/",
+      "https://github.com/vicotrbb/cubebot",
+      "https://github.com/vicotrbb/cubebot/blob/main/MANIFESTO.md",
+      "https://news.ycombinator.com/item?id=50704614",
+      "https://aws.amazon.com/quick/",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/",
+      "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+      "https://pages.awscloud.com/Quick-Docs-Preview.html"
     ]
   }
 }
