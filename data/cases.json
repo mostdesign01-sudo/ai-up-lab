@@ -1,6 +1,221 @@
 {
   "cases": [
     {
+      "id": "claude-for-apple-watch",
+      "slug": "claude-for-apple-watch",
+      "title": "Claude for Apple Watch：在手表上跟 Claude 语音对话",
+      "titleEn": "Claude for Apple Watch: talk with Claude by voice on your wrist",
+      "kind": "tool",
+      "hook": "在手表上跟 Claude 语音说话，发消息前先在表上点允许。",
+      "hookEn": "Talk with Claude by voice on your watch, and tap to allow an action.",
+      "summary": "Claude for Apple Watch 是 Anthropic 官方帮助中心在 2026-12-01 的更新说明里写下的手表语音助手。帮助中心文章（https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch ）写：全计划可用，包括 Free、Pro、Max、Ultra、Team 和 Enterprise；Enterprise 在上线时默认关闭，要由 owner 打开。不支持的情况有：Claude for Intune；组织启用了 HIPAA、使用客户管理的加密密钥（CMEK）、按 FERPA 配置、关掉了 Chat，或屏蔽了 Claude Mobile。使用前需要 watchOS 26 或更新的 Apple Watch，以及已登录最新版 Claude for iOS 的配对 iPhone。用法是语音：点 New session 新开一轮，或接着最近的聊天；对话中可以静音、调音量、结束，也可以在设置里改声音、语言、语速和模型。手表连着 Wi-Fi 或蜂窝网络时，不必把 iPhone 放在旁边。大约每 14 天，手表需要 iPhone 在附近重新登录。第一次由 iPhone 帮手表登录时，会收到一封新 Apple Watch 的邮件。需要许可的操作（例如发消息）会在手表上出一张卡片，可以选允许一次、始终允许或拒绝；定位、日历和提醒只有允许一次和拒绝。对某个已连接工具选了始终允许，这个选择会作用到你使用 Claude 的所有地方。英文下，已连接工具也可以口头说 yes 或 no；定位、日历和提醒必须点卡片。聊天设成 Auto 时，有些操作可以不问就执行。定位、日历和提醒按 iPhone 上 Settings > Connectors 里的 Always、Ask 或 Never。手表上要读到日历，iOS 里必须选中全部日历；只选一部分的话，手表上一个都读不到。Team 和 Enterprise 没有定位。Claude 不能在手表上创建或修改日历事件或提醒。本库没有 Apple Watch，没有安装或更新 Claude iOS，没有配对，没有进行语音对话，没有批准过任何操作，也没有打开过日历、定位或提醒连接器。",
+      "summaryEn": "Claude for Apple Watch is the wrist voice assistant described in Anthropic's help center, in an update dated 2026-12-01. The help article (https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch ) says it is available on every plan: Free, Pro, Max, Ultra, Team, and Enterprise. On Enterprise it is off by default at launch, and an owner can turn it on. It is not available in Claude for Intune, or for organizations that have enabled HIPAA, use customer-managed encryption keys (CMEK), are set up for FERPA, have turned off Chat, or block Claude Mobile. You need an Apple Watch with watchOS 26 or later, and a paired iPhone signed in to the latest Claude for iOS. You talk: tap New session, or pick a recent chat. During a conversation you can mute, change the volume, end it, or open settings to change the voice, language, speed, or model. On Wi-Fi or cellular the watch works without the iPhone nearby. About every 14 days the watch needs the iPhone nearby to sign in again. The first time an iPhone signs the watch in, you get an email about a new Apple Watch. When Claude needs permission, for example to send a message, the watch shows a card: Allow once, Always allow, or Decline. Location, calendar, and reminders offer only Allow once and Decline. Always allow for a connected tool applies everywhere you use Claude. In English, Claude may also ask out loud for connected tools and you can say yes or no; location, calendar, and reminders have to be answered by tapping the card. In chats set to Auto, some actions can run without asking. Location, calendar, and reminders follow Always, Ask, or Never under Settings > Connectors on the iPhone. The watch can read a calendar only if every calendar is selected in Claude for iOS; if only some are selected, it can read none. Location is not available on Team and Enterprise. Claude cannot create or change calendar events or reminders from the watch. This library has no Apple Watch, did not install or update Claude for iOS, did not pair a watch, did not hold a voice conversation, did not approve any action, and did not open the calendar, location, or reminders connectors.",
+      "categories": [
+        "productivity"
+      ],
+      "role": "Wrist voice assistant",
+      "sourceUrl": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch",
+      "secondaryUrls": [
+        "https://support.claude.com/en/articles/12138966-release-notes",
+        "https://news.ycombinator.com/item?id=50720021"
+      ],
+      "previewImage": "/previews/claude-for-apple-watch.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "starter",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "发消息这类需要许可的操作，先在手表卡片上点允许一次、始终允许或拒绝。定位、日历和提醒只有允许一次和拒绝，而且必须点卡片。Auto 模式下官方写有些操作可以不问就执行，用之前先看清当前聊天是不是 Auto。本库没有代为配对、开口或点允许。",
+      "approvalBoundaryEn": "For an action that needs permission, such as sending a message, tap Allow once, Always allow, or Decline on the watch card. Location, calendar, and reminders offer only Allow once and Decline, and you have to tap the card. The help article says some actions can run without asking when the chat is set to Auto, so check that before you rely on it. This library did not pair a watch, speak to it, or tap Allow.",
+      "connectors": [
+        "Apple Watch",
+        "Claude for iOS",
+        "Calendar",
+        "Reminders"
+      ],
+      "publishedAt": "2026-12-01",
+      "updatedAt": "2026-12-02T01:20:00Z",
+      "qualityNote": "收录理由：官方把 Claude 做到了 Apple Watch 上，可以用语音接着聊，要替你做事时先在手表上出卡片。适合已经在用 Claude、又想不掏手机就开口的人。边界：适用计划、不支持的组织设置、watchOS 26、大约每 14 天要靠近 iPhone 重新登录、定位日历提醒的开关，以及不能在手表上创建或修改日历和提醒，都是帮助中心的说法，不是本库试出来的。Enterprise 默认关闭。Auto 模式下有些操作可以不问就执行，这是官方写的，用之前要自己看清。本库没有 Apple Watch，没有安装或更新 Claude iOS，没有配对，没有进行语音对话，没有批准过任何操作，也没有打开过日历、定位或提醒连接器。",
+      "qualityNoteEn": "Why listed: Claude now has an official Apple Watch app for voice conversations, and actions that need permission show a card on the watch first. Useful if you already use Claude and want to talk without taking out the phone. Limits: the plans, the organization settings that block it, watchOS 26, signing in again with the iPhone nearby about every 14 days, the location, calendar, and reminders switches, and the line that Claude cannot create or change calendar events or reminders from the watch, are all statements from the help center, not something this library tried. Enterprise is off by default. The help article says some actions can run without asking in Auto mode, so check that yourself before you rely on it. This library has no Apple Watch, did not install or update Claude for iOS, did not pair a watch, did not hold a voice conversation, did not approve any action, and did not open the calendar, location, or reminders connectors.",
+      "verifyLog": "2026-12-02 上午（Asia/Shanghai，约 09:01–09:10）：https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch HTTP 200，title 为 Use Claude for Apple Watch | Claude Help Center，面包屑在 Claude Mobile apps / Claude for iOS 下，页内写 Updated today。正文核对过的原意：available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise)；On Enterprise plans, it's off by default at launch, and an owner can turn it on；isn't available in Claude for Intune, or for organizations that have enabled HIPAA, use CMEK, are set up for FERPA, have turned off Chat, or block Claude Mobile；Apple Watch with watchOS 26 or later，paired iPhone with the latest Claude for iOS；New session 或 recent chat；可改 voice, language, speed, or model；watch works without your iPhone nearby when it's on Wi-Fi or cellular；About every 14 days, your watch needs your iPhone nearby to sign in again；email saying that a new Apple Watch was added；Allow once / Always allow / Decline，location, calendar, and reminders 只有 Allow once 和 Decline；Always allow applies everywhere you use Claude；英文可口头 yes/no，定位日历提醒必须点卡片；In chats set to Auto, some actions can run without asking；Settings > Connectors 的 Always / Ask / Never；all calendars are selected，否则 can't read any calendars on your watch；Location isn't available on Team and Enterprise plans；can't create or change calendar events or reminders from the watch。官方更新说明 https://support.claude.com/en/articles/12138966-release-notes HTTP 200，og:title 为 Release notes | Claude Help Center，December 1, 2026 一节标题 Claude for Apple Watch，写 You can now have voice conversations with Claude from your Apple Watch，并指向这篇帮助文章；计划范围与 Enterprise 默认关闭、Intune 不可用，和帮助文章一致，细节以帮助文章为准。没有另找到独立的产品营销页，所以主链用帮助中心，不编一条。HN https://news.ycombinator.com/item?id=50720021 页面 HTTP 200，Algolia items 接口 HTTP 200：标题 Claude for Apple Watch，作者 rbinv，2026-12-01T19:45:27Z，核对时 4 points、1 条顶层评论。分不高，不拿来当热度。预览：无头 Chrome，窗口 1200×800、device scale factor 1，截帮助中心文章首屏，PNG 实测 1200×800，原尺寸转 WebP，没有裁切，没有加字、水印或分数。未做：没有 Apple Watch，没有安装或更新 Claude for iOS，没有配对，没有语音对话，没有点过允许、始终允许或拒绝，没有打开日历、定位或提醒连接器，没有登录 claude.ai 去终止会话。",
+      "verifyLogEn": "2026-12-02 morning (Asia/Shanghai, about 09:01–09:10): https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch HTTP 200, title Use Claude for Apple Watch | Claude Help Center, breadcrumb under Claude Mobile apps / Claude for iOS, on-page line Updated today. Wording checked: available on all plans (Free, Pro, Max, Ultra, Team, and Enterprise); On Enterprise plans, it's off by default at launch, and an owner can turn it on; isn't available in Claude for Intune, or for organizations that have enabled HIPAA, use CMEK, are set up for FERPA, have turned off Chat, or block Claude Mobile; Apple Watch with watchOS 26 or later and a paired iPhone with the latest Claude for iOS; New session or a recent chat; voice, language, speed, or model; the watch works without the iPhone nearby on Wi-Fi or cellular; about every 14 days the watch needs the iPhone nearby to sign in again; an email that a new Apple Watch was added; Allow once / Always allow / Decline, with only Allow once and Decline for location, calendar, and reminders; Always allow applies everywhere you use Claude; in English you can say yes or no, while location, calendar, and reminders require a tap; in Auto, some actions can run without asking; Settings > Connectors Always / Ask / Never; all calendars must be selected or the watch can read none; location is not available on Team and Enterprise; Claude cannot create or change calendar events or reminders from the watch. Official release notes https://support.claude.com/en/articles/12138966-release-notes HTTP 200, og:title Release notes | Claude Help Center; the December 1, 2026 section is titled Claude for Apple Watch and says you can now have voice conversations with Claude from your Apple Watch, linking this help article. Plan coverage, Enterprise off by default, and Intune match the help article; the help article is the detailed source. No separate marketing page was found, so the primary link is the help center and none was invented. HN https://news.ycombinator.com/item?id=50720021 page HTTP 200 and the Algolia items API HTTP 200: title Claude for Apple Watch, author rbinv, 2026-12-01T19:45:27Z, 4 points and 1 top-level comment at the check. The score is low and is not treated as heat. Preview: headless Chrome at a 1200×800 window with device scale factor 1, first screen of the help article, PNG measured 1200×800, encoded to WebP at the same size, nothing cropped, no text, watermark, or score added. Not done: no Apple Watch, Claude for iOS not installed or updated, no pairing, no voice conversation, no Allow / Always allow / Decline tap, calendar, location, and reminders connectors not opened, claude.ai not signed in to terminate a session.",
+      "landing": {
+        "what": "Anthropic 官方的 Apple Watch 应用，用来在手腕上跟 Claude 语音对话。帮助中心把它放在 Claude for iOS 下面：手表自己登录，第一次会发一封新 Apple Watch 的邮件，以后大约每 14 天要让 iPhone 靠近再登一次。它不是另一套模型，只是手机上那个 Claude 的手表入口。",
+        "whatEn": "Anthropic's official Apple Watch app for talking with Claude by voice. The help center files it under Claude for iOS: the watch signs itself in, the first time sends an email about a new Apple Watch, and about every 14 days it needs the iPhone nearby to sign in again. It is not a separate model, just the watch door to the Claude account on the phone.",
+        "steps": [
+          {
+            "title": "先看计划和做不到的事",
+            "titleEn": "Read the plans and the blocks first",
+            "body": "帮助中心写全计划都能用，Enterprise 要 owner 打开。Intune、HIPAA、CMEK、FERPA、关掉 Chat，或屏蔽 Claude Mobile 的组织用不了。Team 和 Enterprise 没有定位。手表上不能新建或修改日历和提醒。",
+            "bodyEn": "The help center says every plan can use it, and Enterprise needs an owner to turn it on. Organizations on Intune, HIPAA, CMEK, FERPA, with Chat turned off, or with Claude Mobile blocked cannot. Team and Enterprise have no location. The watch cannot create or change calendar events or reminders.",
+            "links": [
+              {
+                "href": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch",
+                "label": "使用 Claude for Apple Watch",
+                "labelEn": "Use Claude for Apple Watch"
+              },
+              {
+                "href": "https://support.claude.com/en/articles/12138966-release-notes",
+                "label": "2026-12-01 更新说明",
+                "labelEn": "Release notes, 2026-12-01"
+              }
+            ]
+          },
+          {
+            "title": "用配对的 iPhone 登录，再在手表上打开",
+            "titleEn": "Sign in on the paired iPhone, then open it on the watch",
+            "body": "官方步骤是：把 iPhone 上的 Claude 更新到最新版并登录；手表上如果没有 Claude，从 iPhone 的 Watch app 安装；iPhone 放在旁边时打开手表上的 Claude，它会自己登录。本库没有 iPhone 配对，也没有做这几步。",
+            "bodyEn": "The official steps are: update Claude on the iPhone to the latest version and sign in; if Claude is missing on the watch, install it from the Watch app on the iPhone; open Claude on the watch with the iPhone nearby and it signs in by itself. This library had no paired iPhone and did not do these steps.",
+            "links": [
+              {
+                "href": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch",
+                "label": "官方安装与登录步骤",
+                "labelEn": "Official setup and sign-in"
+              }
+            ]
+          },
+          {
+            "title": "开口之前，看清卡片上的许可",
+            "titleEn": "Before you talk, read the permission card",
+            "body": "发消息会在手表上出卡片。定位、日历和提醒只有允许一次和拒绝，而且必须点，不能只口头答应。日历要在 iPhone 的连接器里选中全部日历，否则手表上一个都读不到。",
+            "bodyEn": "Sending a message raises a card on the watch. Location, calendar, and reminders offer only Allow once and Decline, and you must tap; a spoken yes is not enough. The watch reads calendars only if every calendar is selected in the iPhone connector, otherwise it reads none.",
+            "links": [
+              {
+                "href": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch",
+                "label": "批准操作，以及定位、日历、提醒",
+                "labelEn": "Approving actions, location, calendar, reminders"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "本库没有 Apple Watch，没有安装或更新 Claude iOS，没有配对，没有语音对话，没有批准过任何操作，也没有打开过日历、定位或提醒连接器。",
+            "textEn": "This library has no Apple Watch, did not install or update Claude for iOS, did not pair a watch, did not hold a voice conversation, did not approve any action, and did not open the calendar, location, or reminders connectors."
+          },
+          {
+            "text": "大约每 14 天要让 iPhone 靠近重新登录。首次登录和偶尔续期密钥时会发邮件，邮件里的位置官方写会显示 Unknown location。",
+            "textEn": "About every 14 days the iPhone has to be nearby to sign in again. The first sign-in, and occasional security-key renewals, send an email; the help article says that email shows Unknown location."
+          }
+        ],
+        "previewCredit": "预览：无头 Chrome 以 1200×800 窗口截官方帮助中心文章首屏，原尺寸转成 WebP，没有裁切，没有加字。",
+        "previewCreditEn": "Preview: headless Chrome at a 1200×800 window, the first screen of the official help article, encoded to WebP at the same size, not cropped, no text added."
+      }
+    },
+    {
+      "id": "draftmux",
+      "slug": "draftmux",
+      "title": "Draftmux：把助手写的 PR、Issue 和 Slack 草稿拿出来改",
+      "titleEn": "Draftmux: polish the PR, issue, and Slack text your agent writes",
+      "kind": "tool",
+      "hook": "把助手写的对外文字拿出来，对着预览改完再交回去。",
+      "hookEn": "Polish agent-written PR, issue, or Slack text beside a live preview.",
+      "summary": "Draftmux（https://draftmux.raine.dev/ ，作者 Raine Virta，仓库 https://github.com/raine/draftmux ）是一个用来打磨编程助手写出的对外文字的编辑器。官网写：从 Claude Code 或 pi 把 PR 说明、Issue 或 Slack 更新交出来，放在目标样子的实时预览旁边改，再交回去。README 写得更具体：初稿由原来的会话 fork 出来，所以带着已经讨论过的上下文；可以手改，也可以选中一段再改写，页面上的选区动作有 Alternatives、Shorten 和 Tighten；选中文字时，聊天只改那一段。也可以和这份草稿自己的代理聊天。预览能切成 GitHub、Slack、富文本或纯文本。说一句 done, file the issue，或 README 里的 done, open the PR，定稿会交回原来的会话，助手按你留下的文字去用。用 draftmux 打开一个本地 Markdown 文件，也能当成草稿来改。按 ⌘N 可以从空白草稿写 Slack 或邮件，不必来自编程会话。编辑、预览、复制，以及 GitHub 和富文本草稿的 Markdown 格式化，在没有 Claude Code 或 pi 时也能用；由代理撰写初稿需要其中之一。本次打开的 README 写：草稿由 pi，或 Claude Code 2.1.293 及更新版本来写。官网和 README 都给出同一条安装命令：curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh。平台按 README：Apple 芯片的 Mac，macOS 11 或更新；Linux 为 x86_64 和 arm64，glibc 2.35 或更新；Windows 为 x64，Windows 10 版本 1803 或更新。许可证是 MIT，Copyright 2026 Raine Virta。这个站点不是 2026-12-01 才第一次出现，更早一次公开介绍在 2026-11-26。本库没有执行安装脚本，没有安装 skill，没有从 Claude Code 或 pi 交出过草稿，没有打开过预览，也没有把文本交回助手。",
+      "summaryEn": "Draftmux (https://draftmux.raine.dev/ , by Raine Virta, repo https://github.com/raine/draftmux ) is an editor for polishing the outward text a coding agent writes. The site says you hand a PR description, issue, or Slack update off from Claude Code or pi, edit it beside a live preview of how it will look, and hand it back. The README is more specific: the first draft is written by a fork of the session you were already in, so it has that context; you can edit by hand or rewrite a selection, and the page's selection actions include Alternatives, Shorten, and Tighten; with text selected, a chat message changes only that part. You can also talk to the draft's own agent. The preview switches among GitHub, Slack, rich text, and plain text. Saying done, file the issue, or the README's done, open the PR, hands the finished text back to the original session for the agent to use as you left it. Opening a local Markdown file with draftmux edits that file as a draft. ⌘N starts a blank draft for a Slack message or an email that does not come from a coding session. Editing, previews, copying, and Markdown formatting of GitHub and rich-text drafts work without Claude Code or pi; an agent-written first draft needs one of them. The README as opened for this entry says drafts are written by pi, or by Claude Code 2.1.293 or later. The site and the README both show the same install line: curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh. Platforms, as the README states them: Apple silicon Macs on macOS 11 or later; Linux on x86_64 and arm64 with glibc 2.35 or later; x64 Windows 10 version 1803 or later. The license is MIT, Copyright 2026 Raine Virta. The site did not first appear on 2026-12-01; an earlier public post is from 2026-11-26. This library did not run the install script, did not install the skill, did not hand a draft off from Claude Code or pi, did not open a preview, and did not hand text back to an agent.",
+      "categories": [
+        "coding",
+        "content",
+        "productivity"
+      ],
+      "role": "Draft editor",
+      "sourceUrl": "https://draftmux.raine.dev/",
+      "secondaryUrls": [
+        "https://github.com/raine/draftmux",
+        "https://github.com/raine/draftmux/blob/main/LICENSE",
+        "https://draftmux.raine.dev/changelog/",
+        "https://news.ycombinator.com/item?id=50713581",
+        "https://news.ycombinator.com/item?id=50654378"
+      ],
+      "previewImage": "/previews/draftmux.webp",
+      "sourceType": "community",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "对助手说 done、让它去发 Issue、开 PR 或把消息发出去之前，先自己读完草稿。安装脚本是官网和 README 上的命令，本库没有执行。本库也没有安装 skill，没有把文本交回任何助手。",
+      "approvalBoundaryEn": "Read the draft yourself before you tell the agent it is done and let it file an issue, open a PR, or send the message. The install line is the one on the site and in the README; this library did not run it, did not install the skill, and did not hand text back to any agent.",
+      "connectors": [
+        "Claude Code",
+        "pi",
+        "GitHub",
+        "Slack"
+      ],
+      "publishedAt": "2026-11-26",
+      "updatedAt": "2026-12-02T01:20:00Z",
+      "qualityNote": "收录理由：编程助手已经有上下文，适合让它起草 PR 说明、Issue、Slack 或邮件，但在对话界面里改这种对外文字很别扭。Draftmux 把草稿放到带目标预览的编辑器里改，再交回原会话。作者是 Raine Virta，许可证是 MIT。边界：初稿要靠 pi 或 Claude Code，本次打开的 README 写的是 2.1.293 或更新；没有这两者时，编辑、预览、复制，以及 GitHub 和富文本草稿的 Markdown 格式化仍然能用。平台和安装命令按官网和 README，本库没有照着做。站点在 2026-11-26 就有过一次公开介绍，不是 2026-12-01 才第一次出现。本库没有执行安装脚本，没有安装 skill，没有从 Claude Code 或 pi 交出过草稿，没有打开过预览，也没有把文本交回助手。",
+      "qualityNoteEn": "Why listed: a coding agent already has the context, so it is a reasonable writer of a PR description, issue, Slack note, or email, but polishing that outward text inside the agent chat is awkward. Draftmux puts the draft in an editor next to a preview of the destination, then hands it back. The author is Raine Virta and the license is MIT. Limits: an agent-written first draft needs pi or Claude Code, and the README opened for this entry says Claude Code 2.1.293 or later; without either of them, editing, previews, copying, and Markdown formatting of GitHub and rich-text drafts still work. Platforms and the install line are taken from the site and the README, and this library did not follow them. The site had an earlier public post on 2026-11-26, so this is not its first appearance on 2026-12-01. This library did not run the install script, did not install the skill, did not hand a draft off from Claude Code or pi, did not open a preview, and did not hand text back to an agent.",
+      "verifyLog": "2026-12-02 上午（Asia/Shanghai，约 09:01–09:10）：https://draftmux.raine.dev/ HTTP 200，title 为 Draftmux: polish what your agent writes before it goes out，description 写 Hand a PR description, issue or Slack update off from Claude Code or pi, polish it beside a live preview, and hand it back。页内安装命令为 curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh；平台行写 Apple silicon, macOS 11 or later，以及 Linux、Windows。选区动作可见 Alternatives、Shorten、Tighten。页脚链到 GitHub、changelog/ 和 MIT license。https://draftmux.raine.dev/changelog/ HTTP 200，本次没有把更新日志逐条抄进正文。README https://raw.githubusercontent.com/raine/draftmux/main/README.md HTTP 200：fork 初稿、手改、选区改写、和草稿代理聊天、GitHub / Slack / rich text / plain text 预览、done, file the issue 与 done, open the PR、draftmux 打开本地 Markdown、⌘N 空白草稿写 Slack 或 email、编辑预览复制和 GitHub 与富文本的 Markdown 格式化可以没有 Claude Code / pi、草稿由 pi 或 Claude Code 2.1.293 or later 来写、macOS Apple silicon 且 macOS 11+、Linux x86_64 与 arm64 且 glibc 2.35+、Windows x64 且 Windows 10 version 1803 or later、Claude Code 需要 native installer 而不是 npm 包。LICENSE https://raw.githubusercontent.com/raine/draftmux/main/LICENSE HTTP 200，全文为 MIT License，Copyright (c) 2026 Raine Virta。GitHub API https://api.github.com/repos/raine/draftmux HTTP 200：full_name raine/draftmux，license SPDX MIT，homepage https://draftmux.raine.dev ，created 2026-11-10T17:41:31Z，pushed 2026-12-01T20:49:25Z，核对时 stargazers_count 138、forks 7。https://github.com/raine/draftmux/releases/latest 跳到 tag v0.8.0 后 HTTP 200，本条不把这个 tag 写成功能版本，因为没有读发行说明。HN 今日帖 https://news.ycombinator.com/item?id=50713581 页面 HTTP 200，Algolia HTTP 200：标题 Show HN: A GUI for polishing the text your coding agent writes，作者 rane，2026-12-01T11:29:50Z，核对时 197 points、38 条顶层评论。更早一帖 https://news.ycombinator.com/item?id=50654378 页面 HTTP 200，Algolia HTTP 200：标题 Show HN: Draftmux – Polish the text your coding agent writes before it goes out，作者 rane，2026-11-26T12:02:56Z，核对时 3 points、0 条评论。publishedAt 取更早这一天，避免写成今天才首次出现。预览：无头 Chrome，窗口 1200×800、device scale factor 1，截官网首屏（页内是编辑器界面，带 GitHub 预览和 Watch the demo），PNG 实测 1200×800，原尺寸转 WebP，没有裁切，没有加字。未做：没有执行 install.sh 或 install.ps1，没有 brew install，没有安装 skill，没有从 Claude Code 或 pi 交出草稿，没有打开预览，没有把文本交回助手，没有播放页内 1:09 演示。",
+      "verifyLogEn": "2026-12-02 morning (Asia/Shanghai, about 09:01–09:10): https://draftmux.raine.dev/ HTTP 200, title Draftmux: polish what your agent writes before it goes out, description Hand a PR description, issue or Slack update off from Claude Code or pi, polish it beside a live preview, and hand it back. The on-page install line is curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh; the platform line says Apple silicon, macOS 11 or later, plus Linux and Windows. Selection actions visible on the page: Alternatives, Shorten, Tighten. The footer links GitHub, changelog/, and the MIT license. https://draftmux.raine.dev/changelog/ HTTP 200; its entries were not copied into the card. README https://raw.githubusercontent.com/raine/draftmux/main/README.md HTTP 200: a forked first draft, hand edits, selection rewrites, chat with the draft's agent, GitHub / Slack / rich text / plain text preview, done, file the issue and done, open the PR, opening a local Markdown file, ⌘N for a blank Slack or email draft, editing, previews, copying, and Markdown formatting of GitHub and rich-text drafts without Claude Code or pi, drafts written by pi or Claude Code 2.1.293 or later, Apple silicon on macOS 11+, Linux x86_64 and arm64 with glibc 2.35+, x64 Windows 10 version 1803 or later, and Claude Code via the native installer rather than the npm package. LICENSE https://raw.githubusercontent.com/raine/draftmux/main/LICENSE HTTP 200, full text the MIT License, Copyright (c) 2026 Raine Virta. GitHub API https://api.github.com/repos/raine/draftmux HTTP 200: full_name raine/draftmux, license SPDX MIT, homepage https://draftmux.raine.dev, created 2026-11-10T17:41:31Z, pushed 2026-12-01T20:49:25Z, stargazers_count 138 and forks 7 at the check. https://github.com/raine/draftmux/releases/latest redirected to tag v0.8.0 and returned HTTP 200; that tag is not written as a feature version because the release notes were not read. Today's HN thread https://news.ycombinator.com/item?id=50713581 page HTTP 200 and Algolia HTTP 200: title Show HN: A GUI for polishing the text your coding agent writes, author rane, 2026-12-01T11:29:50Z, 197 points and 38 top-level comments at the check. The earlier thread https://news.ycombinator.com/item?id=50654378 page HTTP 200 and Algolia HTTP 200: title Show HN: Draftmux – Polish the text your coding agent writes before it goes out, author rane, 2026-11-26T12:02:56Z, 3 points and 0 comments at the check. publishedAt uses that earlier day so the card does not say the project first appeared today. Preview: headless Chrome at a 1200×800 window with device scale factor 1, the first screen of the official site (the editor, with a GitHub preview and Watch the demo), PNG measured 1200×800, encoded to WebP at the same size, nothing cropped, no text added. Not done: install.sh and install.ps1 not run, brew install not run, skill not installed, no draft handed off from Claude Code or pi, preview not opened as an app, text not handed back, the 1:09 demo not played.",
+      "landing": {
+        "what": "一个桌面编辑器，专门改编程助手已经起草的对外文字：PR 说明、Issue、Slack、邮件，或一份本地 Markdown。旁边是这段文字到了 GitHub、Slack、富文本或纯文本里会长什么样。作者 Raine Virta，仓库 raine/draftmux，MIT。它不替你写代码，也不代替 GitHub 或 Slack。",
+        "whatEn": "A desktop editor for the outward text a coding agent has already drafted: a PR description, an issue, Slack, email, or a local Markdown file. Beside it is a live preview of that text as GitHub, Slack, rich text, or plain text. Author Raine Virta, repo raine/draftmux, MIT. It does not write your code, and it does not replace GitHub or Slack.",
+        "steps": [
+          {
+            "title": "先读 README，再决定要不要装",
+            "titleEn": "Read the README before you install",
+            "body": "官网和 README 都写了 curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh。macOS 也可以从 GitHub Releases 下 dmg，或用 Homebrew cask。本库没有执行安装脚本，也没有下载安装包。",
+            "bodyEn": "The site and the README both show curl -fsSL https://raw.githubusercontent.com/raine/draftmux/main/install.sh | sh. On macOS you can also take the dmg from GitHub Releases or use the Homebrew cask. This library did not run the install script and did not download an installer.",
+            "links": [
+              {
+                "href": "https://draftmux.raine.dev/",
+                "label": "Draftmux 官网",
+                "labelEn": "Draftmux site"
+              },
+              {
+                "href": "https://github.com/raine/draftmux",
+                "label": "源码与 README",
+                "labelEn": "Source and README"
+              }
+            ]
+          },
+          {
+            "title": "从会话里交出草稿，对着预览改",
+            "titleEn": "Hand a draft off, then edit it beside the preview",
+            "body": "README 写先运行 draftmux skill install，再在 Claude Code 里用 /draftmux，或在 pi 里用 /skill:draftmux，把 PR 说明或别的消息交出来。改的时候可以手改、改选区，或和草稿代理聊天。没有 Claude Code 或 pi 时，编辑、预览、复制和一部分 Markdown 格式化仍然能用，但没有代理来写初稿。本库没有安装 skill，也没有交出过草稿。",
+            "bodyEn": "The README says to run draftmux skill install, then /draftmux in Claude Code or /skill:draftmux in pi, and hand off a PR description or another message. You can edit by hand, rewrite a selection, or chat with the draft's agent. Without Claude Code or pi, editing, previews, copying, and some Markdown formatting still work, but nothing writes the first draft for you. This library did not install the skill and did not hand a draft off.",
+            "links": [
+              {
+                "href": "https://github.com/raine/draftmux",
+                "label": "README 里的 Quick start",
+                "labelEn": "Quick start in the README"
+              }
+            ]
+          },
+          {
+            "title": "自己读完，再让助手发出去",
+            "titleEn": "Read it yourself, then hand it back",
+            "body": "官网的例子是对助手说 done, file the issue。README 还有 done, open the PR。这句话会让原来的助手按定稿去做事，所以先读完再讲。也可以只复制，不交回。",
+            "bodyEn": "The site's example is to tell the agent done, file the issue. The README also has done, open the PR. That asks the original agent to act on the finished text, so read it first. You can also copy it and not hand it back.",
+            "links": [
+              {
+                "href": "https://draftmux.raine.dev/",
+                "label": "官网对交回的说法",
+                "labelEn": "How the site describes handing it back"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "本库没有执行安装脚本，没有安装 skill，没有从 Claude Code 或 pi 交出过草稿，没有打开过预览，也没有把文本交回助手。",
+            "textEn": "This library did not run the install script, did not install the skill, did not hand a draft off from Claude Code or pi, did not open a preview, and did not hand text back to an agent."
+          },
+          {
+            "text": "由代理写初稿需要 pi 或 Claude Code。README 本次写的版本要求是 Claude Code 2.1.293 或更新；Claude Code 草稿要走官方原生安装，不是 npm 包。这些都是 README 的说法。",
+            "textEn": "An agent-written first draft needs pi or Claude Code. The README opened for this entry requires Claude Code 2.1.293 or later, and says Claude Code drafts need the native installer, not the npm package. Those are the README's statements."
+          }
+        ],
+        "previewCredit": "预览：无头 Chrome 以 1200×800 窗口截 Draftmux 官网首屏，原尺寸转成 WebP，没有裁切，没有加字。",
+        "previewCreditEn": "Preview: headless Chrome at a 1200×800 window, the first screen of the Draftmux site, encoded to WebP at the same size, not cropped, no text added."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12349,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-02T01:20:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 223,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12682,28 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch",
+      "https://support.claude.com/en/articles/12138966-release-notes",
+      "https://news.ycombinator.com/item?id=50720021",
+      "https://draftmux.raine.dev/",
+      "https://draftmux.raine.dev/changelog/",
+      "https://github.com/raine/draftmux",
+      "https://raw.githubusercontent.com/raine/draftmux/main/README.md",
+      "https://raw.githubusercontent.com/raine/draftmux/main/LICENSE",
+      "https://news.ycombinator.com/item?id=50713581",
+      "https://news.ycombinator.com/item?id=50654378",
+      "https://www.aboutamazon.com/amazon-ergo",
+      "https://aws.amazon.com/products/ergo/",
+      "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+      "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "https://huggingface.co/collections/Amazon-FMR/amazon-ergo",
+      "https://huggingface.co/Amazon-FMR/Ergo",
+      "https://huggingface.co/Amazon-FMR/Ergo-mxfp8",
+      "https://huggingface.co/Amazon-FMR/Ergo-bf16",
+      "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+      "https://huggingface.co/Amazon-FMR/Ergo/raw/main/LICENSE.md",
+      "https://news.ycombinator.com/item?id=50718402"
     ]
   }
 }
