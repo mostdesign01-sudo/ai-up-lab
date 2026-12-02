@@ -1,11 +1,134 @@
 {
   "meta": {
-    "updatedAt": "2026-11-18T12:20:00Z",
+    "updatedAt": "2026-12-02T01:20:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.32",
-    "count": 42
+    "version": "1.1.33",
+    "count": 43
   },
   "models": [
+    {
+      "id": "amazon-ergo",
+      "slug": "amazon-ergo",
+      "name": "Amazon Ergo",
+      "vendor": "Amazon",
+      "title": "Amazon Ergo（Amazon）",
+      "titleEn": "Amazon Ergo (Amazon)",
+      "summary": "Amazon 于 2026-12-01 发布的开放权重前沿模型，面向软件工程和代理工作流。公告（https://www.aboutamazon.com/amazon-ergo ，作者 Amazon Frontier Model Research，页内 Published: December 01, 2026）称 Ergo 是 mixture-of-experts transformer：总参数 1.1 万亿，每个 token 激活 550 亿；上下文 1M token，最大输出 128K token。许可证名称是 Amazon Ergo Open-Weights License，不是 Apache。许可证写明免费：可以运行、微调、修改、再分发，也可以做进商业产品，但须遵守可接受使用政策，并在副本中保留许可证全文。若被许可方及其关联公司经营模型即服务（第三方经 API 或托管端点使用，并控制输入或训练数据），且被许可方及其关联公司在任意连续 12 个月的合计总收入超过 2000 万美元，须先与 Amazon 另签书面协议。这一条不适用于内部使用、研究、非模型即服务的商业活动，以及把模型作为自身非模型即服务产品里的一项功能。禁止试图还原训练数据。Bedrock 价格按官方页面分开写：公告写每百万 token 输入 $1、缓存输入 $0.03、输出 $3，输出超过 400 token/秒；Bedrock 模型卡的按需价表写 Global CRIS 标准档为输入 $1.00、输出 $3.00、缓存读取 $0.03、缓存写入（保留 30 分钟）$1.25，US CRIS 标准档为输入 $1.10、输出 $3.30、缓存读取 $0.033、缓存写入 $1.375。官方称 Turbo mode 在 Trainium3SR 上达到 2200 token/秒，目前是有限预览，价格以后宣布。官方称 zero data retention，跑在 AWS Nitro 上，operator 无法访问。官方称 SGLang 和 vLLM 首日支持。模型卡写的下载大小：MXFP4 626 GB，MXFP8 1.17 TB，BF16 2.22 TB。下面这些基准都是官方自报，本库没有复跑。DeepSWE 74.2%，同表 Kimi K3.1 Pro 为 77.9，公告把 Ergo 标成该榜第 2，不是该榜第一。FrontierSWE v2 31.5%。Terminal-Bench 4.0 46.2%。FMR-Bench 上的 AI SWE 65.4%，官方称这是内部集。AutomationBench-AA 70.0，公告用记号标成独立公开榜，不是亚马逊自己跑的。公告又称，在它列出的美国开放权重模型里，所报告的七项编码基准都排第一，这是亚马逊自己的比较口径。安全方面，公告称已按 Amazon Frontier Model Safety Framework 做过评估，完整的 Frontier Model Safety Report 仍是 upcoming，模型卡写 forthcoming。本库没有见到这份报告。本库没有下载权重，没有在 Bedrock 调用，没有用 vLLM 或 SGLang 部署，也没有跑任何基准。",
+      "summaryEn": "Amazon's open-weights frontier model for software engineering and agentic workflows, announced 2026-12-01. The announcement (https://www.aboutamazon.com/amazon-ergo , by Amazon Frontier Model Research, on-page Published: December 01, 2026) calls Ergo a mixture-of-experts transformer: 1.1 trillion parameters in total, 55 billion active per token, a 1M-token context, and a 128K-token maximum output. The license name is the Amazon Ergo Open-Weights License, not Apache. The license says it is free of charge: you may run, fine-tune, modify, and redistribute it, and build it into commercial products, if you follow the acceptable use policy and keep the license text with copies. If the licensee or its affiliates run a Model as a Service business (third parties use the model through an API or hosted endpoint and control the inputs or training data) and the licensee and its affiliates together have aggregate gross revenue above US$20 million in any consecutive 12 months, they need a separate written agreement with Amazon first. That clause does not apply to internal use, research, commercial activity that is not Model as a Service, or using the model as a feature inside the licensee's own product that is not Model as a Service. Trying to reconstruct the training data is prohibited. Bedrock prices are quoted from the official pages separately: the announcement says $1 input, $0.03 cached input, and $3 output per million tokens, at over 400 output tokens per second; the Bedrock model card's on-demand table lists Global CRIS standard at $1.00 input, $3.00 output, $0.03 cache read, and $1.25 cache write (30-minute TTL), and US CRIS standard at $1.10 input, $3.30 output, $0.033 cache read, and $1.375 cache write. Amazon says Turbo mode reaches 2,200 output tokens per second on Trainium3SR, in limited preview, with pricing to be announced later. Amazon says zero data retention, on the AWS Nitro System, with zero operator access. Amazon says SGLang and vLLM support it from day one. Download sizes written on the model card: 626 GB for MXFP4, 1.17 TB for MXFP8, and 2.22 TB for BF16. The benchmarks below are official self-reports, not re-run here. DeepSWE 74.2%, with Kimi K3.1 Pro at 77.9 on the same table, and the announcement ranks Ergo second there, not first. FrontierSWE v2 31.5%. Terminal-Bench 4.0 46.2%. AI SWE on FMR-Bench 65.4%, which Amazon calls an internal set. AutomationBench-AA 70.0, marked on the announcement as an independently run public leaderboard, not Amazon's own run. The announcement also says Ergo ranks first among the U.S. open-weights models it lists, on all seven coding benchmarks it reports; that is Amazon's own comparison. On safety, the announcement says Ergo was evaluated under the Amazon Frontier Model Safety Framework, and that the full Frontier Model Safety Report is still upcoming; the model card says forthcoming. This library has not seen that report. This library did not download the weights, did not call Bedrock, did not deploy with vLLM or SGLang, and did not run any benchmark.",
+      "announcedAt": "2026-12-01",
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02T01:20:00Z",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Amazon 公告：Introducing Amazon Ergo",
+          "labelEn": "Amazon announcement: Introducing Amazon Ergo",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "by": "Amazon Frontier Model Research",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "label": "Amazon Ergo 产品页",
+          "labelEn": "Amazon Ergo product page",
+          "url": "https://aws.amazon.com/products/ergo/",
+          "by": "Amazon Web Services",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "label": "Bedrock 模型卡：Amazon Ergo-1.0",
+          "labelEn": "Bedrock model card: Amazon Ergo-1.0",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "by": "Amazon Web Services",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "label": "AWS 新功能：Amazon Ergo 已在 Amazon Bedrock 提供",
+          "labelEn": "AWS What's New: Amazon Ergo on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+          "by": "Amazon Web Services",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "label": "许可证全文：Amazon Ergo Open-Weights License",
+          "labelEn": "Full license: Amazon Ergo Open-Weights License",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+          "by": "Amazon",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face：MXFP4 权重 Amazon-FMR/Ergo",
+          "labelEn": "Hugging Face: MXFP4 weights Amazon-FMR/Ergo",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo",
+          "by": "Amazon-FMR",
+          "date": "2026-12-01"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face：MXFP8 权重",
+          "labelEn": "Hugging Face: MXFP8 weights",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo-mxfp8",
+          "by": "Amazon-FMR"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face：BF16 权重",
+          "labelEn": "Hugging Face: BF16 weights",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo-bf16",
+          "by": "Amazon-FMR"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face 合集：Amazon Ergo",
+          "labelEn": "Hugging Face collection: Amazon Ergo",
+          "url": "https://huggingface.co/collections/Amazon-FMR/amazon-ergo",
+          "by": "Amazon-FMR"
+        },
+        {
+          "kind": "community",
+          "label": "Hacker News 讨论：Amazon Ergo",
+          "labelEn": "Hacker News thread: Amazon Ergo",
+          "url": "https://news.ycombinator.com/item?id=50718402",
+          "by": "Hacker News",
+          "date": "2026-12-01"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "官方称：Ergo 是 mixture-of-experts transformer，总参数 1.1 万亿，每个 token 激活 550 亿；上下文 1M token，最大输出 128K token。Bedrock 模型卡还写输入和输出都是文本，知识截止日期为 2026 年 5 月。",
+          "textEn": "Vendor claim: Ergo is a mixture-of-experts transformer with 1.1 trillion total parameters and 55 billion active per token, a 1M-token context, and a 128K-token maximum output. The Bedrock model card also says input and output are both text, with a knowledge cutoff of May 2026."
+        },
+        {
+          "text": "官方称：许可证是 Amazon Ergo Open-Weights License，不是 Apache。可以免费运行、微调、修改、再分发并用于商业产品，但要遵守可接受使用政策并保留许可证全文。被许可方做模型即服务且其与关联公司任意连续 12 个月合计总收入超过 2000 万美元时，须另签书面协议。内部使用、研究、非模型即服务的商业活动，以及把模型嵌进自身非模型即服务产品，不受这一条限制。禁止试图还原训练数据。",
+          "textEn": "Vendor claim: the license is the Amazon Ergo Open-Weights License, not Apache. You may run, fine-tune, modify, redistribute, and use it in commercial products free of charge, if you follow the acceptable use policy and keep the license text. A licensee running Model as a Service whose aggregate gross revenue with its affiliates exceeds US$20 million in any consecutive 12 months needs a separate written agreement. Internal use, research, commercial activity that is not Model as a Service, and embedding the model in the licensee's own non-MaaS product are outside that clause. Trying to reconstruct the training data is prohibited."
+        },
+        {
+          "text": "官方称：公告上的 Bedrock 价是每百万 token 输入 $1、缓存输入 $0.03、输出 $3，输出超过 400 token/秒。模型卡价表另写 Global CRIS 标准档输入 $1.00、输出 $3.00、缓存读取 $0.03、缓存写入（30 分钟）$1.25；US CRIS 标准档输入 $1.10、输出 $3.30、缓存读取 $0.033、缓存写入 $1.375。Turbo mode 2200 token/秒为有限预览，价格以后宣布。官方称 zero data retention，跑在 AWS Nitro 上，operator 无法访问。",
+          "textEn": "Vendor claim: the announcement's Bedrock rates are $1 input, $0.03 cached input, and $3 output per million tokens, at over 400 output tokens per second. The model card's price table also lists Global CRIS standard at $1.00 input, $3.00 output, $0.03 cache read, and $1.25 cache write (30 minutes), and US CRIS standard at $1.10 input, $3.30 output, $0.033 cache read, and $1.375 cache write. Turbo mode at 2,200 tokens per second is a limited preview, with pricing to be announced later. Amazon says zero data retention, on AWS Nitro, with zero operator access."
+        },
+        {
+          "text": "官方自报，本库未复跑：DeepSWE 74.2%（同表 Kimi K3.1 Pro 77.9，公告标 Ergo 为该榜第 2）；FrontierSWE v2 31.5%；Terminal-Bench 4.0 46.2%；FMR-Bench AI SWE 65.4%（官方称内部集）；AutomationBench-AA 70.0，公告标为独立公开榜。公告称在其列出的美国开放权重模型里，七项编码基准都排第一，这是亚马逊自己的比较口径。",
+          "textEn": "Vendor self-report, not re-run here: DeepSWE 74.2% (Kimi K3.1 Pro is 77.9 on the same table, and the announcement ranks Ergo second there); FrontierSWE v2 31.5%; Terminal-Bench 4.0 46.2%; FMR-Bench AI SWE 65.4% (Amazon calls this an internal set); AutomationBench-AA 70.0, marked as an independently run public leaderboard. The announcement says Ergo ranks first among the U.S. open-weights models it lists, on all seven coding benchmarks it reports; that is Amazon's own comparison."
+        },
+        {
+          "text": "官方称：SGLang 和 vLLM 首日支持。模型卡写下载大小为 MXFP4 626 GB、MXFP8 1.17 TB、BF16 2.22 TB。安全评估按 Amazon Frontier Model Safety Framework 进行，完整安全报告官方写成尚未发布，本库没有见到。",
+          "textEn": "Vendor claim: SGLang and vLLM support it from day one. The model card lists download sizes of 626 GB for MXFP4, 1.17 TB for MXFP8, and 2.22 TB for BF16. Safety evaluation was under the Amazon Frontier Model Safety Framework; Amazon describes the full safety report as not yet published, and this library has not seen it."
+        }
+      ],
+      "qualityNote": "收录理由：亚马逊发布了一款面向软件工程和代理工作流的开放权重前沿模型，并同时给出 Bedrock 上的价格和可下载的权重。这张卡只转述公告、Bedrock 模型卡和许可证里的说法。边界：参数、价格、速度、许可证里的收入条款和各项分数都是官方说法，不是本库测出来的。公告上的单价和模型卡价表并不完全是同一行字，US 跨区域推理比公告里的 $1 / $3 略高，缓存写入另有价格，所以两条都写上。DeepSWE 上官方表把 Kimi K3.1 Pro 放在前面，这里不把 Ergo 说成该榜第一。所谓美国开放权重模型里多项编码基准第一，是亚马逊自己的比较口径。完整安全报告官方写成尚未发布，本库没有见到，也不把它当成已经读过。本库没有下载权重，没有在 Bedrock 调用，没有用 vLLM 或 SGLang 部署，没有跑任何基准。",
+      "qualityNoteEn": "Why listed: Amazon shipped an open-weights frontier model aimed at software engineering and agentic workflows, with Bedrock prices and downloadable weights. This card only restates the announcement, the Bedrock model card, and the license. Boundary: the parameter counts, prices, speeds, the revenue clause in the license, and the scores are official statements, not measurements made here. The announcement's single price line and the model card's price table are not the same row: US cross-Region inference is a bit above the announcement's $1 / $3, and cache writes have their own price, so both are written down. On DeepSWE the official table places Kimi K3.1 Pro ahead, so Ergo is not called first on that board. First place among the U.S. open-weights models Amazon lists is Amazon's own comparison. Amazon describes the full safety report as not yet published; this library has not seen it and does not treat it as read. This library did not download the weights, did not call Bedrock, did not deploy with vLLM or SGLang, and did not run any benchmark.",
+      "relatedCaseIds": [],
+      "previewImage": "/previews/amazon-ergo.webp",
+      "previewCredit": "预览：无头 Chrome 以 1200×800 窗口截 Amazon 公告页首屏，原尺寸转成 WebP，没有裁切，没有加字，也没有放分数。",
+      "previewCreditEn": "Preview: headless Chrome at a 1200×800 window, the first screen of Amazon's announcement, encoded to WebP at the same size, not cropped, no text or scores added.",
+      "featured": false,
+      "verifyLog": "2026-12-02 上午（Asia/Shanghai，约 09:01–09:10）：公告 https://www.aboutamazon.com/amazon-ergo HTTP 200，title 为 Introducing Amazon Ergo: A fast, cost-effective open-weights model，og:description 为 A fast, cost-effective frontier open-weights model for software engineering and agentic workflows，article:published_time 2026-12-01T17:45:05.191Z，页内 Written by Amazon Frontier Model Research (FMR)，Published: December 01, 2026。正文核对：1.1 trillion parameters、55 billion active per token、1M context、128K maximum output；DeepSWE Ergo 74.2、Kimi K3.1 Pro 77.9、Ergo rank #2；FrontierSWE v2 31.5%；Terminal-Bench 4.0 46.2%；FMR-Bench AI SWE Ergo 65.4；AutomationBench-AA Ergo 70.0 且标 † independently run public leaderboard；ranks first among U.S. open-weights models on all seven coding benchmarks we report；Bedrock $1 input、$0.03 cached input、$3 output、400+ tokens per second；Zero data retention，AWS Nitro System，zero operator access；SGLang or vLLM, supported from day one；Turbo mode 2,200 output tokens per second，limited preview，pricing will be announced later；Amazon Ergo Open-Weights License，free of charge，run, fine-tune, modify, and redistribute，acceptable use policy；upcoming Frontier Model Safety Report，以及按 Amazon’s Frontier Model Safety Framework 评估。没有在公告正文里找到 “Amazon's first open-weight model” 这句，所以正文不写“首个”，只写页面自己的 frontier open-weights model。产品页链接 https://aws.amazon.com/ergo 最终落到 https://aws.amazon.com/products/ergo/ HTTP 200，title 为 Open-Weight LLM - Amazon Ergo - AWS，写 A frontier open weight model for software engineering and agentic workflows。Bedrock 模型卡 https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html HTTP 200，title 为 Amazon Ergo-1.0 - Amazon Bedrock：Model launch date December 1, 2026；1.1 trillion / 55 billion；context 1M；max output 128K tokens (131,072)；knowledge cutoff May 2026；input and output modalities Text；on Bedrock over 400 output tokens per second，$1.00 / $3.00；价表 Global CRIS standard $1.00 / $3.00 / cache read $0.03 / cache write (TTL 30 mins) $1.25，US CRIS standard $1.10 / $3.30 / $0.033 / $1.375；Zero Data Retention and Zero Operator Access。AWS What's New https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/ HTTP 200，正文 Posted on: Dec 1, 2026（URL 路径是 2026/11，日期以页面 Posted on 为准）。Hugging Face 模型卡 README（https://huggingface.co/Amazon-FMR/Ergo/resolve/main/README.md HTTP 200）下载大小表：MXFP4 626 GB、MXFP8 1.17 TB、BF16 2.22 TB；Safety 一行写 Evaluated for release under Amazon's Frontier Model Safety Framework，refer to the forthcoming Ergo Frontier Model Safety Report。三个模型页与合集页均为 HTTP 200。许可证 https://huggingface.co/Amazon-FMR/Ergo/raw/main/LICENSE.md HTTP 200，标题 Amazon Ergo Open-Weights License；blob 页 https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md HTTP 200。第 3 条的 2000 万美元是 Licensee and its affiliates 的 aggregate gross revenue，不是许可方的收入。可接受使用政策日期 December 1, 2026。SGLang 文档 https://docs.sglang.io/cookbook/autoregressive/Amazon/Ergo 与 vLLM 配方 https://recipes.vllm.ai/Amazon-FMR/Ergo 仅确认 HTTP 200，没有按它们部署。HN https://news.ycombinator.com/item?id=50718402 页面 HTTP 200，Algolia HTTP 200：标题 Amazon Ergo: A fast, cost-effective open-weights model，作者 mtw14，2026-12-01T17:52:30Z，核对时 908 points、81 条顶层评论。预览：无头 Chrome，窗口 1200×800、device scale factor 1，截公告页首屏（含页顶一条订阅通知），PNG 实测 1200×800，原尺寸转 WebP，没有裁切，没有加字或分数。未做：没有下载任何权重，没有 Bedrock 调用，没有用 vLLM 或 SGLang 部署，没有跑基准，没有找到已发布的 Frontier Model Safety Report，因此没有读过它。",
+      "verifyLogEn": "2026-12-02 morning (Asia/Shanghai, about 09:01–09:10): announcement https://www.aboutamazon.com/amazon-ergo HTTP 200, title Introducing Amazon Ergo: A fast, cost-effective open-weights model, og:description A fast, cost-effective frontier open-weights model for software engineering and agentic workflows, article:published_time 2026-12-01T17:45:05.191Z, on-page Written by Amazon Frontier Model Research (FMR), Published: December 01, 2026. Wording checked: 1.1 trillion parameters, 55 billion active per token, 1M context, 128K maximum output; DeepSWE Ergo 74.2, Kimi K3.1 Pro 77.9, Ergo rank #2; FrontierSWE v2 31.5%; Terminal-Bench 4.0 46.2%; FMR-Bench AI SWE Ergo 65.4; AutomationBench-AA Ergo 70.0 marked † independently run public leaderboard; ranks first among U.S. open-weights models on all seven coding benchmarks we report; Bedrock $1 input, $0.03 cached input, $3 output, 400+ tokens per second; zero data retention, AWS Nitro System, zero operator access; SGLang or vLLM supported from day one; Turbo mode 2,200 output tokens per second, limited preview, pricing will be announced later; Amazon Ergo Open-Weights License, free of charge, run, fine-tune, modify, and redistribute, acceptable use policy; upcoming Frontier Model Safety Report, and evaluation under Amazon’s Frontier Model Safety Framework. The sentence “Amazon's first open-weight model” was not found in the announcement body, so the card does not say “first” and keeps the page's own “frontier open-weights model”. The product link https://aws.amazon.com/ergo landed on https://aws.amazon.com/products/ergo/ HTTP 200, title Open-Weight LLM - Amazon Ergo - AWS, “A frontier open weight model for software engineering and agentic workflows”. Bedrock model card https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html HTTP 200, title Amazon Ergo-1.0 - Amazon Bedrock: launch date December 1, 2026; 1.1 trillion / 55 billion; 1M context; max output 128K tokens (131,072); knowledge cutoff May 2026; text in and text out; over 400 output tokens per second on Bedrock at $1.00 / $3.00; price table Global CRIS standard $1.00 / $3.00 / cache read $0.03 / cache write (TTL 30 mins) $1.25, US CRIS standard $1.10 / $3.30 / $0.033 / $1.375; Zero Data Retention and Zero Operator Access. AWS What's New https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/ HTTP 200, body Posted on: Dec 1, 2026 (the URL path says 2026/11; the date used here is the page's Posted on). Hugging Face model-card README (https://huggingface.co/Amazon-FMR/Ergo/resolve/main/README.md HTTP 200) download-size table: MXFP4 626 GB, MXFP8 1.17 TB, BF16 2.22 TB; the Safety line says evaluated under Amazon's Frontier Model Safety Framework and refers to the forthcoming Ergo Frontier Model Safety Report. The three model pages and the collection page all returned HTTP 200. License https://huggingface.co/Amazon-FMR/Ergo/raw/main/LICENSE.md HTTP 200, title Amazon Ergo Open-Weights License; blob page https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md HTTP 200. Section 3's US$20 million is the aggregate gross revenue of the Licensee and its affiliates, not the licensor's revenue. The acceptable use policy is dated December 1, 2026. The SGLang doc https://docs.sglang.io/cookbook/autoregressive/Amazon/Ergo and the vLLM recipe https://recipes.vllm.ai/Amazon-FMR/Ergo were checked for HTTP 200 only and were not used to deploy. HN https://news.ycombinator.com/item?id=50718402 page HTTP 200 and Algolia HTTP 200: title Amazon Ergo: A fast, cost-effective open-weights model, author mtw14, 2026-12-01T17:52:30Z, 908 points and 81 top-level comments at the check. Preview: headless Chrome at a 1200×800 window with device scale factor 1, the first screen of the announcement (including the signup notice at the top), PNG measured 1200×800, encoded to WebP at the same size, nothing cropped, no text or scores added. Not done: no weights downloaded, no Bedrock call, no vLLM or SGLang deploy, no benchmark run, and no published Frontier Model Safety Report was found, so it was not read."
+    },
     {
       "id": "gpt-6-2-astra-sol",
       "slug": "gpt-6-2-astra-sol",
