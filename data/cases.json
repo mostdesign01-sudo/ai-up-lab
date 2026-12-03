@@ -1,6 +1,403 @@
 {
   "cases": [
     {
+      "id": "readywhen",
+      "slug": "readywhen",
+      "title": "readywhen：给动手做业务的小老板的个人助手，发出去之前先等你同意",
+      "titleEn": "readywhen: a personal assistant for hands-on business owners, nothing goes out until you approve",
+      "kind": "tool",
+      "hook": "给动手做业务的小老板当助手，发出去之前先等你同意。",
+      "hookEn": "A personal assistant for hands-on owners. Nothing goes out until you approve.",
+      "summary": "readywhen（https://readywhen.ai/ ）是给自己动手做业务的小老板用的个人助手，官网写常见规模是 1 到 20 人：你既管事也干活。可以打电话、发语音、发消息、发邮件，也可以在网页或 Slack 里用，FAQ 写这些入口是同一个助手。它从你已经连接的工具里抓住你答应过的事，起草回复、催办或简报，发出去之前要你同意。FAQ 写它不作为机器人加入通话，只读你已有工具里的笔记和转写，例子是 Google Meet、Granola、Fathom。FAQ 列出的连接是 Gmail、Outlook、Google Calendar、Google Meet、Google Drive、Slack、Notion、Granola、Fathom、HubSpot、Jira、Linear、ClickUp、Monday.com、Salesforce、Microsoft Teams 和 Asana；另外可以从聊天里让它使用 1,400 个以上的其他工具，但 FAQ 写这些额外工具只帮你提出的请求，不会自行把承诺加到看板上。开始可以点 Start free，或从自己的邮箱给 assistant@readywhen.ai 写第一封信，FAQ 写这封信会开账号；要读收件箱和日历时，它会寄私人连接链接。平台是 iPhone 应用加网页。FAQ 写它已经不再支持 WhatsApp。App Store 列表写只适用于 iPhone、免费、需要 iOS 16.4 或更新、年龄 16+。FAQ 的「Pricing and plans」写目前免费使用，还没有推出付费方案，开始时不需要信用卡；定制方案联系 hello@readywhen.ai。FAQ 写由 Huw Slater 与 Sançar Sahin 创办，是伦敦 Oliva Health Limited 的产品；同一天打开的 App Store 列表把开发者和销售方写成 Inky Labs Limited，两处页面没有解释这层关系。数据方面，FAQ 与原理页写托管在欧盟爱尔兰、传输和静止时加密、ISO 27001、符合 GDPR，SOC 2 Type II 还在进行，数据不用于训练模型；FAQ 点名处理方是 Anthropic，并写有零数据保留协议。适合事情都要经过自己、又没有助理可交代的小老板。本库没有用 iPhone 下载或登录，没有给 assistant@readywhen.ai 写信开账号，没有连接 Gmail、Outlook、日历或 Slack，没有批准过任何发送或日程修改，也没有收到晨间简报。",
+      "summaryEn": "readywhen (https://readywhen.ai/ ) is a personal assistant for hands-on business owners. The site describes the usual business as one to twenty people, where the owner both runs the place and does the work. You can call it, send a voice note, message it, or email it, and you can also use it on the web or in Slack; the FAQ says these are the same assistant. It catches commitments in the tools you connect, drafts the reply, the chase, or the brief, and waits for your OK before anything goes out. The FAQ says it never joins a call as a bot and only reads notes and transcripts from tools you already use, with Google Meet, Granola, and Fathom as the examples. The FAQ lists Gmail, Outlook, Google Calendar, Google Meet, Google Drive, Slack, Notion, Granola, Fathom, HubSpot, Jira, Linear, ClickUp, Monday.com, Salesforce, Microsoft Teams, and Asana, plus 1,400+ other tools you can ask it to use from chat. Those extra tools, the FAQ says, help with a request you make and do not add commitments to the board on their own. You start with Start free, or by emailing assistant@readywhen.ai from your own address; the FAQ says that first email creates the account, and that a private link arrives when you want it to read the inbox and calendar. The platforms are the iPhone app and the web. The FAQ says it no longer works on WhatsApp. The App Store listing says iPhone only, free, iOS 16.4 or later, and 16+. Under Pricing and plans, the FAQ says it is free to use for now, paid plans have not launched, and no credit card is required to start; custom setups go to hello@readywhen.ai. The FAQ says Huw Slater and Sançar Sahin founded it and that it is a product of Oliva Health Limited in London. The App Store listing opened the same day names Inky Labs Limited as the developer and the seller, and neither page explains the relationship. On data, the FAQ and the how-it-works page say hosting is in the EU, in Ireland, encrypted in transit and at rest, ISO 27001, GDPR compliant, with SOC 2 Type II underway, and that data is not used to train models. The FAQ names Anthropic as the processor under a zero data retention agreement. For an owner who everything comes back to, and who has no PA to hand work to. This library did not download or sign in on iPhone, did not email assistant@readywhen.ai to open an account, did not connect Gmail, Outlook, a calendar, or Slack, did not approve any send or calendar change, and did not receive a morning brief.",
+      "categories": [
+        "productivity",
+        "daily-digest",
+        "automation"
+      ],
+      "role": "Personal assistant",
+      "sourceUrl": "https://readywhen.ai/",
+      "secondaryUrls": [
+        "https://readywhen.ai/faq",
+        "https://readywhen.ai/faq.md",
+        "https://readywhen.ai/how-it-works",
+        "https://apps.apple.com/us/app/readywhen/id6838724885",
+        "https://www.producthunt.com/products/readywhen",
+        "https://www.producthunt.com/products/readywhen/awards",
+        "https://www.producthunt.com/leaderboard/daily/2026/12/2"
+      ],
+      "previewImage": "/previews/readywhen.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "starter",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": true,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "发邮件、发 Slack、发出日历邀请、改 Notion 或改其他已连接应用之前，FAQ 写要先在批准卡上同意。把邮件标为已读、归档或加标签，以及加一个没有客人的私人日历占位，FAQ 写明可以不经这张卡。本库没有代为连接或批准。",
+      "approvalBoundaryEn": "The FAQ says an email, a Slack message, a calendar invite, a Notion change, or a change in another connected app waits for your OK on an approval card. Marking an email read, archiving or labelling it, and adding a private calendar hold with no guests are the exceptions the FAQ names. This library did not connect an account or approve anything.",
+      "connectors": [
+        "email",
+        "gmail",
+        "outlook",
+        "google-calendar",
+        "slack",
+        "notion",
+        "linear",
+        "clickup",
+        "granola",
+        "salesforce"
+      ],
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-03T01:05:00Z",
+      "qualityNote": "收录理由：小老板的承诺散在邮件、通话、Slack 和日历里，这个助手的公开说明是把这些承诺收成一张看板和一封晨间简报，并且把发出去的动作停在你的同意上。边界：现在能下载的是 iPhone 应用，网页和 Slack 也能用；FAQ 写 WhatsApp 已经停用。Android 还没有应用，Product Hunt 上联合创始人的回复是即将推出，不能写成已经上架。价格按 FAQ 的原文：目前免费，还没有付费方案，开始不需要信用卡；不要据此推断以后会不会收费。公司主体有两套官方写法，FAQ 和官网结构化数据是 Oliva Health Limited，App Store 是 Inky Labs Limited。不自托管模型、走 Anthropic Claude 的 business API，只来自 Product Hunt 上联合创始人的回复，不是本库独立核验；FAQ 本身写的是 Anthropic 在零数据保留协议下处理，并且不用于训练。官网「90,000+ promises caught so far」是官网说法，本库没有核过这笔数。本库没有用 iPhone 下载或登录，没有给 assistant@readywhen.ai 写信开账号，没有连接 Gmail、Outlook、日历或 Slack，没有批准过任何发送或日程修改，也没有收到晨间简报。",
+      "qualityNoteEn": "Why listed: a hands-on owner's promises sit across email, calls, Slack, and the calendar, and the public description is a board plus a morning brief that holds outbound actions until you approve. Limits: the downloadable app is for iPhone, with the web app and Slack as well; the FAQ says WhatsApp no longer works. There is no Android app. A co-founder's reply on Product Hunt says Android is launching soon, which is not an app you can install. Pricing follows the FAQ: free for now, no paid plans launched, no credit card to start. That is not a prediction about later pricing. Two official names appear: Oliva Health Limited in the FAQ and in the site's structured data, and Inky Labs Limited on the App Store. Not hosting their own models, and running on Anthropic's Claude business API, is only the co-founder's reply on Product Hunt, not an independent check. The FAQ itself says Anthropic processes the data under a zero data retention agreement and that it is not used for training. The site's line “90,000+ promises caught so far” is the site's own claim and was not checked here. This library did not download or sign in on iPhone, did not email assistant@readywhen.ai to open an account, did not connect Gmail, Outlook, a calendar, or Slack, did not approve any send or calendar change, and did not receive a morning brief.",
+      "verifyLog": "2026-12-03 读取。https://readywhen.ai/ HTTP 200。title 与 og:title 为 readywhen: the personal assistant for hands-on business owners。正文有 Start free、Call it. Voice-note it. Message it. Email it. Open it on your laptop. Ask it in Slack.、Will it send things without me? No. Every reply, chase and change waits for your OK.、Who sees my emails? Nobody but you. … none of it is used to train AI.、Encrypted and hosted in the EU, in Ireland. We're ISO 27001 certified and GDPR compliant, with SOC 2 Type II underway. 首页可见文案有 “90,000+ promises caught so far.”，只作为官网说法，本库未核验。页面 JSON-LD 的 legalName 为 Oliva Health Limited。页面里的 Inky 是吉祥物章鱼的文件名和 aria-label，不是公司名。https://readywhen.ai/faq HTTP 200，https://readywhen.ai/faq.md HTTP 200，两处都写 Last updated 13 November 2026。FAQ 原文包括：hands-on business owners … one to twenty；founded by Huw Slater and Sançar Sahin, and is a product of Oliva Health Limited, based in London；never joins a call as a bot … Google Meet, Granola or Fathom；assistant@readywhen.ai 第一封信开账号，要读收件箱和日历时寄私人连接链接；Slack 私信可做与网页相同的聊天，公开频道故意更受限；不再支持 WhatsApp；iPhone app 可打电话、发语音、发消息，网页可用手机浏览器；工具列表为 Gmail, Outlook, Google Calendar, Google Meet, Google Drive, Slack, Notion, Granola, Fathom, HubSpot, Jira, Linear, ClickUp, Monday.com, Salesforce, Microsoft Teams and Asana，以及 1,400+ other tools … do not add commitments to your board on their own；Every email, Slack message, calendar invite, Notion change or change in another connected app waits for your OK，例外是 marking an email read, archiving or labelling it, and adding a private calendar hold with no guests；日历在改事件或添加有客人的事件前展示变更并等待同意，没有客人的私人事件直接添加；Our AI provider, Anthropic, processes data under a zero data retention agreement and does not train on it；hosted in the EU, in Ireland；ISO 27001 certified and GDPR compliant, and our SOC 2 Type II audit is underway；ready when is free to use for now. We haven't launched paid plans, and you don't need a credit card to start；定制联系 hello@readywhen.ai；至少 16 岁。https://readywhen.ai/how-it-works HTTP 200，重复了不加入通话、数据不用于训练、爱尔兰托管、ISO 27001、GDPR、SOC 2 Type II underway，以及 ready when is free to start. No credit card required. 对象写成 Owner-operators of small businesses, usually one to twenty people。App Store https://apps.apple.com/us/app/readywhen/id6838724885 由页面抓取读到：Only for iPhone、Free、Requires iOS 16.4 or later、Age Rating 16+、Category Productivity、Developer Inky Labs Limited、Seller INKY LABS LIMITED、Copyright © 2026 Inky Labs Limited、Size 76.8 MB。随后本环境 curl 同一 URL 得到 HTTP 429，没有用第二次请求改写上述字段。Product Hunt 产品页、奖项页和 2026-12-02 日榜由页面抓取读到；本环境 curl https://www.producthunt.com/products/readywhen 得到 HTTP 403。产品页写 This is the 4th launch，并有奖项 readywhen The senior personal assistant that works inside WhatsApp，Launched on June 22nd, 2026。奖项页写 4 launches，Launch of the Day 日期为 December 2nd, 2026、November 16th, 2026、October 19th, 2026、June 22nd, 2026。日榜 https://www.producthunt.com/leaderboard/daily/2026/12/2 在读取时把 readywhen 列在第 2，标题 Your personal assistant on your phone，页面上的分数和评论数会变，不写入读者正文。publishedAt 用这次 iPhone / 个人助手向的 Product Hunt 日 2026-12-02，因为 FAQ 已写不再支持 WhatsApp，而 6 月 22 日那次公开名称是 WhatsApp 助手；更早的 10 月 19 日和 11 月 16 日也在奖项页上，所以这不是公司第一次公开。联合创始人 Sançar 在该产品页的回复原文包括 We don't host our own models. readywhen runs on Anthropic's Claude via their business API；另一条回复写 we'll be launching on Android soon，并说多语言可以聊但英语仍然最好。这两条只作为 Product Hunt 上联合创始人的说法。启动文案写 1,000+ tools，FAQ 写 1,400+，读者正文采用 FAQ。预览：官网 og:image https://readywhen.ai/public/images/og/home.jpg HTTP 200，1200×630，已是 1200 宽，未再放大，上补 85px、下补 85px，边色取自身边缘平均 #2e322c，成 1200×800 WebP，没有裁切，没有加字。首页另有人像和名片照片，不是产品界面，没有采用。去重：main c088c54 的 data/cases.json 没有 id readywhen；GitHub 对开放 PR 搜索 readywhen、readywhen.ai 没有命中。未做：没有下载或登录 iPhone 应用，没有给 assistant@readywhen.ai 或 hello@readywhen.ai 写信，没有连接任何工具，没有打开 Trust Centre，没有批准发送或改日历，没有收到晨间简报。",
+      "verifyLogEn": "Read on 2026-12-03. https://readywhen.ai/ HTTP 200. The title and og:title are readywhen: the personal assistant for hands-on business owners. Visible copy includes Start free; Call it. Voice-note it. Message it. Email it. Open it on your laptop. Ask it in Slack.; Will it send things without me? No. Every reply, chase and change waits for your OK.; Who sees my emails? Nobody but you. … none of it is used to train AI.; and Encrypted and hosted in the EU, in Ireland. We're ISO 27001 certified and GDPR compliant, with SOC 2 Type II underway. The visible homepage line “90,000+ promises caught so far.” is recorded only as the site's claim and was not checked. The page JSON-LD legalName is Oliva Health Limited. Inky on the page is the mascot octopus filename and aria-label, not the company name. https://readywhen.ai/faq HTTP 200 and https://readywhen.ai/faq.md HTTP 200, both Last updated 13 November 2026. FAQ wording includes hands-on business owners of one to twenty; founded by Huw Slater and Sançar Sahin, a product of Oliva Health Limited, based in London; never joins a call as a bot, with Google Meet, Granola or Fathom; the first email to assistant@readywhen.ai creates the account and a private link is emailed to connect inbox and calendar; Slack DMs match the web chat while public channels are more limited; WhatsApp no longer works; the iPhone app calls, voice-notes, and messages, and the web app works in a phone browser; the tool list is Gmail, Outlook, Google Calendar, Google Meet, Google Drive, Slack, Notion, Granola, Fathom, HubSpot, Jira, Linear, ClickUp, Monday.com, Salesforce, Microsoft Teams and Asana, plus 1,400+ other tools that do not add commitments to the board on their own; every email, Slack message, calendar invite, Notion change, or change in another connected app waits for an approval card, with exceptions for marking an email read, archiving or labelling it, and adding a private calendar hold with no guests; calendar edits and events with guests wait, a private event with no guests is added straight away; Our AI provider, Anthropic, processes data under a zero data retention agreement and does not train on it; hosted in the EU, in Ireland; ISO 27001, GDPR, SOC 2 Type II audit underway; ready when is free to use for now. We haven't launched paid plans, and you don't need a credit card to start; custom setups at hello@readywhen.ai; minimum age 16. https://readywhen.ai/how-it-works HTTP 200 repeats no call bot, no training use, Ireland hosting, ISO 27001, GDPR, SOC 2 Type II underway, and ready when is free to start. No credit card required. It describes owner-operators of small businesses, usually one to twenty people. The App Store page https://apps.apple.com/us/app/readywhen/id6838724885 was read via a page fetch: Only for iPhone, Free, Requires iOS 16.4 or later, Age Rating 16+, Category Productivity, Developer Inky Labs Limited, Seller INKY LABS LIMITED, Copyright © 2026 Inky Labs Limited, Size 76.8 MB. A later curl of the same URL from this environment returned HTTP 429 and was not used to rewrite those fields. The Product Hunt product page, awards page, and 2026-12-02 daily board were read via page fetch; curl of https://www.producthunt.com/products/readywhen from this environment returned HTTP 403. The product page says this is the 4th launch and shows the award readywhen The senior personal assistant that works inside WhatsApp, Launched on June 22nd, 2026. The awards page says 4 launches, with Launch of the Day on December 2nd, 2026, November 16th, 2026, October 19th, 2026, and June 22nd, 2026. The daily board https://www.producthunt.com/leaderboard/daily/2026/12/2 listed readywhen second, titled Your personal assistant on your phone; the score and comment count on that page change and are not copied into the reader text. publishedAt uses 2026-12-02, the Product Hunt day of this iPhone / personal-assistant launch, because the FAQ already says WhatsApp no longer works while the June 22 public name was the WhatsApp assistant. October 19 and November 16 are also on the awards page, so this is not the company's first public appearance. Co-founder Sançar's reply on that product page includes We don't host our own models. readywhen runs on Anthropic's Claude via their business API. Another reply says we'll be launching on Android soon, and that chat already works in multiple languages but is still best in English. Both are recorded only as the co-founder's Product Hunt replies. The launch copy says 1,000+ tools and the FAQ says 1,400+; the reader text uses the FAQ. Preview: the site og:image https://readywhen.ai/public/images/og/home.jpg HTTP 200, 1200×630, already 1200 wide so not scaled up, padded 85px above and 85px below with the average edge colour #2e322c, to a 1200×800 WebP; nothing cropped, no text added. Homepage photos of people and a business card are not the product UI and were not used. Dedupe: id readywhen is absent from data/cases.json on main c088c54; a GitHub search of open pull requests for readywhen and readywhen.ai returned no matches. Not done: the iPhone app was not downloaded or signed in to, no email was sent to assistant@readywhen.ai or hello@readywhen.ai, no tool was connected, the Trust Centre was not opened, no send or calendar change was approved, and no morning brief was received.",
+      "landing": {
+        "what": "一个对着小老板说话的个人助手，不是通用聊天机器人，也不是 CRM。FAQ 写你用打电话、语音、消息或邮件交代事情，它从已连接的邮件、日历、通话笔记和聊天里记下承诺，早上给一封简短简报，起草回复和催办，然后停下来等你点头。原理页把它和 ChatGPT、Claude 对照的点是：那些工具等你开口，它按公开说明会自己先把今天要紧的事拿过来，而且仍然不经同意不发出。",
+        "whatEn": "A personal assistant aimed at the owner, not a general chatbot and not a CRM. The FAQ says you hand it work by call, voice note, message, or email; it notes commitments from connected mail, calendar, call notes, and chats, sends a short morning brief, drafts replies and chases, and then waits for your OK. The how-it-works page contrasts it with ChatGPT and Claude on this point: those tools wait for you to ask, while readywhen, as that page describes it, comes to you first with what matters today, and still sends nothing without approval.",
+        "steps": [
+          {
+            "title": "先读 FAQ 里的价格、审批和数据",
+            "titleEn": "Read the FAQ on price, approval, and data",
+            "body": "FAQ 写目前免费，还没有付费方案，开始不需要信用卡。发出邮件、Slack、日历邀请和已连接应用里的修改要先同意；少数可逆动作有例外，写在同一页。数据托管在爱尔兰，FAQ 点名 Anthropic 在零数据保留协议下处理。定制方案的邮箱是 hello@readywhen.ai。",
+            "bodyEn": "The FAQ says it is free for now, paid plans have not launched, and no credit card is required to start. Email, Slack, calendar invites, and changes in a connected app wait for approval; the same page names a few reversible exceptions. Data is hosted in Ireland, and the FAQ names Anthropic under a zero data retention agreement. Custom setups use hello@readywhen.ai.",
+            "links": [
+              {
+                "href": "https://readywhen.ai/faq",
+                "label": "readywhen FAQ",
+                "labelEn": "readywhen FAQ"
+              },
+              {
+                "href": "https://readywhen.ai/faq.md",
+                "label": "FAQ 的 Markdown 版",
+                "labelEn": "FAQ as Markdown"
+              }
+            ]
+          },
+          {
+            "title": "用网页或一封邮件开账号，手机走 iPhone",
+            "titleEn": "Open an account on the web or by email; the phone app is iPhone",
+            "body": "首页有 Start free。FAQ 写从你自己的邮箱给 assistant@readywhen.ai 发第一封信就会开账号。要读收件箱和日历时，它再寄私人连接链接。App Store 列表是免费的 iPhone 应用，要求 iOS 16.4，年龄 16+。现在没有 Android 应用。",
+            "bodyEn": "The homepage has Start free. The FAQ says the first email from your own address to assistant@readywhen.ai creates the account. A private link follows when you want the inbox and calendar read. The App Store listing is a free iPhone app, iOS 16.4, age 16+. There is no Android app.",
+            "links": [
+              {
+                "href": "https://readywhen.ai/",
+                "label": "readywhen 官网",
+                "labelEn": "readywhen home"
+              },
+              {
+                "href": "https://apps.apple.com/us/app/readywhen/id6838724885",
+                "label": "App Store 上的 readywhen",
+                "labelEn": "readywhen on the App Store"
+              }
+            ]
+          },
+          {
+            "title": "接上工具之后，仍然由你发出",
+            "titleEn": "After you connect tools, you still send",
+            "body": "原理页写先接上已经在用的邮箱和日历。晨间简报在接上邮件或 Slack 之后开始，FAQ 写可以在 Routines 页改时间或关掉。任何以你的名义发出的内容都停在批准卡上。本库没有走完这些步骤。",
+            "bodyEn": "The how-it-works page says to connect the email and calendar you already use. The morning brief starts once email or Slack is connected, and the FAQ says the Routines page can change the time or turn it off. Anything sent in your name waits on an approval card. This library did not complete these steps.",
+            "links": [
+              {
+                "href": "https://readywhen.ai/how-it-works",
+                "label": "原理页",
+                "labelEn": "How it works"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "公司名称没有合成一个：FAQ 和官网结构化数据写 Oliva Health Limited（伦敦），App Store 写开发者与销售方 Inky Labs Limited。本库没有找到解释两者关系的页面。",
+            "textEn": "The company name is not collapsed into one. The FAQ and the site's structured data say Oliva Health Limited in London. The App Store says the developer and seller are Inky Labs Limited. No page explaining the relationship was found."
+          },
+          {
+            "text": "没有 Android 应用。Product Hunt 上联合创始人说即将推出。FAQ 写 WhatsApp 已经停用，6 月 22 日那次 Product Hunt 的公开名称还是 WhatsApp 助手。",
+            "textEn": "There is no Android app. A co-founder said on Product Hunt that it is launching soon. The FAQ says WhatsApp no longer works; the June 22 Product Hunt name was still the WhatsApp assistant."
+          },
+          {
+            "text": "「不自托管、经 Anthropic Claude business API」只是 Product Hunt 上联合创始人的回复。FAQ 写的是 Anthropic、零数据保留、不用于训练。本库没有打开 Trust Centre 核对供应商清单。",
+            "textEn": "“We don't host our own models” and “Anthropic's Claude via their business API” are only the co-founder's Product Hunt reply. The FAQ says Anthropic, a zero data retention agreement, and no training use. The Trust Centre was not opened to check the provider list."
+          },
+          {
+            "text": "批准不是绝对的零自动：FAQ 写明标已读、归档、加标签，以及没有客人的私人日历占位，可以不经批准卡。付费方案还没有推出，不要把「目前免费」写成永久免费。",
+            "textEn": "Approval is not a claim of zero automation. The FAQ says marking read, archiving, labelling, and a private calendar hold with no guests can happen without the card. Paid plans have not launched; free for now is not a promise that it stays free."
+          },
+          {
+            "text": "本库没有下载或登录，没有写信开账号，没有连接邮箱、日历或 Slack，没有批准过发送或改日程，也没有收到晨间简报。预览是官网分享图，不是实测截图。",
+            "textEn": "This library did not download or sign in, did not open an account by email, did not connect mail, calendar, or Slack, did not approve a send or a calendar change, and did not receive a morning brief. The preview is the site's share image, not a screenshot from use."
+          }
+        ],
+        "previewCredit": "预览：readywhen 官网的官方分享图，等比放入 3:2 后上下补边，未裁切，没有加字。不是本库实测截图。",
+        "previewCreditEn": "Preview: readywhen's official share image, placed in a 3:2 frame and padded top and bottom, not cropped, no text added. Not a screenshot from use here."
+      }
+    },
+    {
+      "id": "hobcrew",
+      "slug": "hobcrew",
+      "title": "HobCrew：现成的 AI 小队处理日常事务，早晨邮件摘要由你决定发不发",
+      "titleEn": "HobCrew: a ready-made AI crew for everyday tasks, and you decide which morning email drafts go out",
+      "kind": "tool",
+      "hook": "现成的AI小队看早晨邮件，回复草稿等你决定发不发。",
+      "hookEn": "A ready-made AI crew drafts morning replies and waits for you to send them.",
+      "summary": "HobCrew（https://hobcrew.com/ ）把现成的 AI「crew / Hob」用来做日常事务。官网页首屏例子是早晨邮件摘要：Hob 从已连接的收件箱取信，告诉你到期和待回复的邮件，并起草回复，由你决定发不发。指南和 Product Hunt 上作者 Daniel 的说明还写可以把邮件转给 Inbox Hob。客户端方面，官网下载行是 Android（Google Play）和 Mac（GitHub 上的 .dmg）。应用仓库 README 还写了 iPhone 和 iPad，但该 README 的安装步骤只链到 Google Play，本库没有看到单独的 App Store 链接。登录屏可以选 “Try the demo, no server needed”。指南写演示用预制回复，应用 README 写 replies are canned、每次打开重新开始，并且留在本机。不要把演示当成真实助手的效果。建 crew 在网站上用邮箱验证码。指南写：若有创建权限，先看到所选规模的月费再付款；若需要邀请，可以登记兴趣。官网写 HobCrew AI 目前不可用，要让 Hob 工作就在 crew 设置里连接自己的 AI。指南写可连接自己的 key 或 ChatGPT 订阅；若 HobCrew AI 对你可用，积分可以在同一账号的各个 crew 之间共用。条款把 crew 月费写成经 Stripe 按月预付，订阅自动续到你删除 crew 为止，付款前在付款页看到最终月费，页面没有公布一个固定金额。HobCrew AI 在条款里是另一笔一次性银行卡充值，不随订阅自动续费。官网写文件和聊天存在德国、每个 crew 自己的空间；删除或结束后，条款写导出保留 30 天供下载。指南写 Hob 要做事时会在聊天里等你批准。Product Hunt 上 Daniel Rataj 说，定时的早晨摘要在服务器上生成，手机离线也会生成，重新联网后在聊天里看到。可以装 HobCrew Box 到自己的 Linux 服务器，仓库写它跑的是 Nous Research 的 Hermes Agent，并且写明不是 Nous Research 制作或背书的。适合想要现成分工、而不是从零搭 agent 的人。本库没有安装 Android 或 Mac 应用，没有把官方无账号演示当成实测，没有注册或付费建 crew，没有连接收件箱或自己的模型密钥，没有跑过定时任务，也没有批准过 Hob 的操作。",
+      "summaryEn": "HobCrew (https://hobcrew.com/ ) is a ready-made AI crew of Hobs for everyday tasks. The homepage example is a morning email summary: a Hob fetches messages from a connected inbox, tells you what is due and what needs a reply, drafts replies, and leaves the send decision to you. The guides and Daniel's note on Product Hunt also say you can forward mail to an Inbox Hob. The site's download row is Android on Google Play and a Mac .dmg on GitHub. The app repository README also names iPhone and iPad, but its install steps link only to Google Play, and no separate App Store link was found. The sign-in screen offers “Try the demo, no server needed”. The guides say the demo uses prepared replies; the app README says the replies are canned, the demo starts fresh each time you open it, and it stays on the device. Do not treat the demo as a real assistant. A crew is created on the site with an email code. The guides say that if you can create a crew you see the monthly price for the size you pick before paying, and that you can register interest if you need an invitation. The site says HobCrew AI is currently unavailable, and that Hobs need your own AI connected in crew settings. The guides say you can connect your own key or a ChatGPT subscription, and that if HobCrew AI is available to you the credit is shared across crews on the account. The terms describe the crew fee as paid monthly in advance through Stripe, renewing until you delete the crew, with the final monthly price shown on the payment page. No fixed amount is published on the pages read here. HobCrew AI, in the terms, is a separate one-time card top-up and does not renew with the subscription. The site says files and chats are stored in Germany in each crew's own space; after deletion or the end of the crew, the terms say the export is kept for 30 days. The guides say a Hob that needs to act waits for approval in the chat. On Product Hunt, Daniel Rataj says the scheduled morning summary is built on the server even if the phone is offline, and appears in the chat once you are online again. HobCrew Box can be installed on your own Linux server. That repository says it runs Nous Research's Hermes Agent and that it is not made or endorsed by Nous Research. For someone who wants a ready-made split of work rather than assembling an agent from scratch. This library did not install the Android or Mac app, did not treat the official no-account demo as a test, did not register or pay for a crew, did not connect an inbox or a model key, did not run a scheduled job, and did not approve a Hob action.",
+      "categories": [
+        "productivity",
+        "daily-digest",
+        "automation",
+        "multi-agent"
+      ],
+      "role": "AI crew",
+      "sourceUrl": "https://hobcrew.com/",
+      "secondaryUrls": [
+        "https://hobcrew.com/guides",
+        "https://hobcrew.com/podminky",
+        "https://www.producthunt.com/products/hobcrew",
+        "https://www.producthunt.com/products/hobcrew/launches",
+        "https://play.google.com/store/apps/details?id=com.hobcrew.app",
+        "https://github.com/hobcrew-com/hobcrew-app",
+        "https://github.com/hobcrew-com/hobcrew-box"
+      ],
+      "previewImage": "/previews/hobcrew.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": true,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "指南写 Hob 要执行的操作要在聊天里看过再批准。演示里的预制回复不是真实操作。本库没有批准过任何 Hob 动作，也没有代为付款或连接密钥。",
+      "approvalBoundaryEn": "The guides say to read what a Hob wants to do and approve it in the chat. Prepared replies in the demo are not a real action. This library did not approve a Hob action, pay, or connect a key.",
+      "connectors": [
+        "email"
+      ],
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-03T01:05:00Z",
+      "qualityNote": "收录理由：它把早晨收件箱和几个分工的 Hob 做成现成流程，定时任务按作者在 Product Hunt 的说法跑在服务器上，手机不在线也会生成摘要，发出仍要你在聊天里决定。边界：官网写 HobCrew AI 目前不可用，现在要接自己的 key 或 ChatGPT 订阅。月费金额官网不公布，只说付款前显示；条款写经 Stripe 按月预付，删掉 crew 才停止续费。HobCrew AI 若可用，是另一次性充值，不随订阅续费，条款还写用量经 OpenRouter 扣减并有加价，具体费率页面没有给出数字。演示是预制回复。应用 README 写了 iPhone 和 iPad，官网下载行和 Google Play 是 Android 与 Mac，本库没有找到 App Store 产品页。Google Play 的数据安全表是开发者自己勾的：不与第三方共享，可能收集个人信息和消息，并写数据未加密；官网写文件和聊天存在德国每个 crew 自己的空间。两处并列，本库没有核对传输。Box 仓库写明不是 Nous Research 的产品。本库没有安装 Android 或 Mac 应用，没有把无账号演示当成实测，没有注册或付费建 crew，没有连接收件箱或模型密钥，没有跑过定时任务，也没有批准过 Hob 的操作。",
+      "qualityNoteEn": "Why listed: it packages a morning inbox and a few specialized Hobs as a ready-made flow. The author says on Product Hunt that the scheduled summary is built on the server even if the phone is offline, and sending still waits for you in the chat. Limits: the site says HobCrew AI is currently unavailable, so the path it describes now is your own key or a ChatGPT subscription. No monthly amount is published; the page says you see the price before paying. The terms say Stripe, monthly in advance, renewing until the crew is deleted. HobCrew AI, if available, is a separate one-time top-up that does not renew with the subscription. The terms also say usage goes through OpenRouter with a markup, and no rate figure was on the page. The demo is prepared replies. The app README names iPhone and iPad; the site download row and Google Play are Android and Mac, and no App Store product page was found. The Google Play data-safety form is the developer's own declaration: no data shared with third parties, personal info and messages may be collected, and data is not encrypted. The site says files and chats live in Germany in each crew's own space. Both statements are left side by side and the transport was not checked. The Box repository says it is not a Nous Research product. This library did not install the Android or Mac app, did not treat the no-account demo as a test, did not register or pay for a crew, did not connect an inbox or a model key, did not run a scheduled job, and did not approve a Hob action.",
+      "verifyLog": "2026-12-03 读取。https://hobcrew.com/ 在 Accept-Language: en 下 HTTP 200，html lang=en，title 为 HobCrew | AI helpers for everyday tasks。首屏写 Hob fetches new messages from your connected inbox，早晨告诉你到期和待回复，起草回复由你决定发不发。下载行是 Android Google Play（https://play.google.com/store/apps/details?id=com.hobcrew.app）和 Mac .dmg（https://github.com/hobcrew-com/hobcrew-app/releases/latest）。演示文案是 Try the demo, no server needed，prepared / sample replies，不需要账号。文件和聊天：We store your files and chat history with your Hobs in your crew’s own space in Germany。HobCrew AI：Top up your HobCrew AI credit with a one-time payment separate from your crew subscription. We select the model in the EU for you。同一页又写 HobCrew AI is currently unavailable. To get your Hobs working, connect your own AI in your crew settings。付款前会看到月费。结束后 30 天可下载。HobCrew Box：可装在自己的服务器，源码在 https://github.com/hobcrew-com/hobcrew-box ，安装说明 https://github.com/hobcrew-com/hobcrew-box/blob/master/docs/installation.md 。未带语言头时同一 URL 返回捷克语页面，事实对应，条目以英文页为准。https://hobcrew.com/guides HTTP 200。创建 crew：邮箱和六位验证码；有创建权限则选规模并在付款前看到月费；需要邀请则可登记兴趣。AI：connect your own key or ChatGPT subscription；若 HobCrew AI 对你可用，同一积分跨 crew。演示：prepared replies，每次打开重新开始。批准：A Hob is waiting for approval … approve it in the chat。删 crew 后 30 天可下载。联系邮箱 info@hobcrew.com。https://hobcrew.com/podminky HTTP 200，英文条款，页首写 The Czech version is binding; this English text is a translation for information。运营者 Daniel Rataj，IČO 71818871，注册地址 U měšťanského pivovaru 1127/11, Holešovice, 170 00 Praha 7，未登记 VAT。第 5 节：付款前在付款页看到所选 crew 的最终月费；经 Stripe（Stripe Payments Europe, Limited）按月预付，订阅自动续到客户删除 crew。第 7 节：crew 结束后把 Hob 数据导出到欧盟的 Hetzner Object Storage，保留 30 天。第 8 节：HobCrew AI 积分是一次性银行卡支付，不随订阅续费；经 OpenRouter（OpenRouter, Inc., USA）扣减，按运营者汇率换成捷克克朗并加服务加价；积分用尽后停止接受新请求，可再买或改接自己的模型。没有读到具体月费或加价数字，所以正文不写金额。Google Play 页 HTTP 200：开发者 Daniel Rataj，支持邮箱 info@hobcrew.com，Updated on Dec 2, 2026，Everyone，可无账号试 demo，需要批准时会通知。数据安全表原文包括 No data shared with third parties、This app may collect these data types Personal info, Messages and 2 others、Data isn’t encrypted。这是商店表格上的开发者声明。What’s new 写远程连接现在要求 HTTPS，批准前可以读完整命令。开发者联系栏另有 greatjoomlacom@gmail.com 和 Praha 7 地址。https://github.com/hobcrew-com/hobcrew-app 的 API：创建 2026-11-20T17:58:42Z，pushed_at 2026-12-02T18:22:59Z，default branch master，license key other / SPDX NOASSERTION，star 数为 0。README 写 Android, iPhone, iPad and Mac，安装第 1 步只链 Google Play；演示 replies are canned，每次打开重新开始，留在本机；iPhone 和 iPad 上离开应用约 30 秒后的回复要再打开才通知；Hobs run on Hermes Agent，README 写该项目为 Nous Research 的 MIT 许可证，本库没有另开那份许可证文件。LICENSE.md 为 Functional Source License, Version 1.1, ALv2 Future License（FSL-1.1-ALv2），Copyright 2026 Daniel Rataj；Competing Use 不在许可用途内；满两周年可按 Apache 2.0 使用。https://github.com/hobcrew-com/hobcrew-box API：创建 2026-11-11T11:22:37Z，pushed_at 2026-12-02T09:36:48Z，star 数为 0，license 同样是 other / NOASSERTION。README 写 Hermes Agent on your own server，Linux x86_64、systemd、root、域名或 sslip.io、4 GB 内存、40 GB 磁盘；not made, endorsed or supported by Nous Research；安装结束可填自己的 OpenAI、Anthropic 或 OpenRouter key。两份 LICENSE.md 逐字节相同。Product Hunt 产品页由页面抓取读到（本环境 curl Product Hunt 为 HTTP 403）：Choose your AI model and decide where to run Hermes Agent。Daniel Rataj 回复 Mostafa：Inbox Hob 在服务器上按预定时间做早晨摘要，手机离线也会生成，若设为发到聊天，重新联网后打开应用能看到。另一条 HobCrew 回复写可用 ChatGPT 订阅或 OpenRouter 等 API key，并写 HobCrew is built on Hermes Agent。发布列表页 https://www.producthunt.com/products/hobcrew/launches 写 Launched on December 2nd, 2026。publishedAt 用这一天；仓库创建更早，但那不是产品发布说明。预览：应用 README 引用的官方截图 https://raw.githubusercontent.com/hobcrew-com/hobcrew-app/master/docs/screenshots/hobs.png HTTP 200，553×1200，等比缩到 369×800，左补 415px、右补 416px，边色 #f4f7f2，成 1200×800 WebP，没有裁切，没有加字。画面上的句子是这张截图自带的示例。官网分享图 hobcrew-share.jpg 是 1200×630 的插图，不是应用界面，没有采用。去重：main c088c54 的 cases.json 没有 id hobcrew；开放 PR 搜索 HobCrew、hobcrew.com 没有命中。未做：没有安装 Android、Mac、iPhone 或 iPad 应用，没有点开演示并当作实测，没有注册、付款或删除 crew，没有连接收件箱或模型密钥，没有运行 Box 安装脚本，没有跑定时任务，没有批准操作。",
+      "verifyLogEn": "Read on 2026-12-03. https://hobcrew.com/ with Accept-Language: en returned HTTP 200, html lang=en, title HobCrew | AI helpers for everyday tasks. The first screen says a Hob fetches new messages from the connected inbox, shows what is due and what needs a reply, drafts replies, and you decide what to send. The download row is Android on Google Play (https://play.google.com/store/apps/details?id=com.hobcrew.app) and a Mac .dmg (https://github.com/hobcrew-com/hobcrew-app/releases/latest). Demo copy is Try the demo, no server needed, with prepared or sample replies, and no account. Files and chats: We store your files and chat history with your Hobs in your crew’s own space in Germany. HobCrew AI: Top up your HobCrew AI credit with a one-time payment separate from your crew subscription. We select the model in the EU for you. The same page also says HobCrew AI is currently unavailable. To get your Hobs working, connect your own AI in your crew settings. The monthly price is shown before payment. After the crew ends there are 30 days to download. HobCrew Box can be installed on your own server; source at https://github.com/hobcrew-com/hobcrew-box and the install doc at https://github.com/hobcrew-com/hobcrew-box/blob/master/docs/installation.md . The same URL without a language header returned a Czech page with the corresponding facts; this entry follows the English page. https://hobcrew.com/guides HTTP 200. Creating a crew uses an email and a six-digit code; with creation access you pick a size and see the monthly price before paying; if you need an invitation you can register interest. AI: connect your own key or ChatGPT subscription; if HobCrew AI is available to you the same credit spans crews. The demo uses prepared replies and starts fresh each open. Approval: A Hob is waiting for approval … approve it in the chat. 30 days to download after deleting a crew. Contact info@hobcrew.com. https://hobcrew.com/podminky HTTP 200, English terms, opening line The Czech version is binding; this English text is a translation for information. Operator Daniel Rataj, IČO 71818871, registered office U měšťanského pivovaru 1127/11, Holešovice, 170 00 Praha 7, not registered for VAT. Section 5: the final monthly price for the selected crew is shown on the payment page before paying; paid monthly in advance through Stripe (Stripe Payments Europe, Limited); the subscription renews until the customer deletes the crew. Section 7: after the crew ends, Hob data is exported to Hetzner Object Storage in the EU and kept 30 days. Section 8: HobCrew AI credit is a one-time card payment and does not renew with the subscription; usage through OpenRouter (OpenRouter, Inc., USA) is deducted, converted to Czech crowns at the operator’s rate, with a service markup; when credit runs out it stops accepting new requests and the customer can buy more or connect their own model. No monthly amount or markup figure was read, so none is written. The Google Play page HTTP 200: developer Daniel Rataj, support email info@hobcrew.com, Updated on Dec 2, 2026, Everyone, a demo without an account, and a notice when approval is needed. The data-safety text includes No data shared with third parties, This app may collect these data types Personal info, Messages and 2 others, and Data isn’t encrypted. That is the developer’s store declaration. What’s new says remote connections now require HTTPS and that you can read the full command before approving. The developer contact block also shows greatjoomlacom@gmail.com and a Praha 7 address. The GitHub API for https://github.com/hobcrew-com/hobcrew-app : created 2026-11-20T17:58:42Z, pushed_at 2026-12-02T18:22:59Z, default branch master, license key other / SPDX NOASSERTION, star count 0. The README says Android, iPhone, iPad and Mac, and install step 1 links only Google Play. The demo replies are canned, start fresh each open, and stay on the device. On iPhone and iPad, a reply more than about 30 seconds after you leave the app notifies you only when you open it again. The README says Hobs run on Hermes Agent and that Nous Research ships it under the MIT license; that license file was not opened separately. LICENSE.md is the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2), Copyright 2026 Daniel Rataj; a Competing Use is outside the permitted purpose; on the second anniversary it may be used under Apache 2.0. The API for https://github.com/hobcrew-com/hobcrew-box : created 2026-11-11T11:22:37Z, pushed_at 2026-12-02T09:36:48Z, star count 0, license likewise other / NOASSERTION. The README says Hermes Agent on your own server, Linux x86_64, systemd, root, a domain or sslip.io, 4 GB of RAM, 40 GB of disk, and that it is not made, endorsed or supported by Nous Research. At the end of install you can enter your own OpenAI, Anthropic, or OpenRouter key. The two LICENSE.md files are byte-identical. The Product Hunt product page was read via page fetch (curl of Product Hunt from this environment returned HTTP 403): Choose your AI model and decide where to run Hermes Agent. Daniel Rataj’s reply to Mostafa says the Inbox Hob builds the morning summary on the server at the scheduled time even if the phone is offline, and if it is set to post in chat it is there when you open the app online again. Another HobCrew reply says you can sign in with a ChatGPT subscription or connect an API key from a provider like OpenRouter, and that HobCrew is built on Hermes Agent. The launches page https://www.producthunt.com/products/hobcrew/launches says Launched on December 2nd, 2026. publishedAt uses that day. The repositories were created earlier, which is not a product announcement. Preview: the official screenshot linked from the app README, https://raw.githubusercontent.com/hobcrew-com/hobcrew-app/master/docs/screenshots/hobs.png HTTP 200, 553×1200, scaled to 369×800 and padded 415px on the left and 416px on the right with edge colour #f4f7f2, to a 1200×800 WebP; nothing cropped, no text added. The lines on screen belong to that screenshot. The site share image hobcrew-share.jpg is a 1200×630 illustration, not the app, and was not used. Dedupe: id hobcrew is absent from cases.json on main c088c54; a search of open pull requests for HobCrew and hobcrew.com returned no matches. Not done: the Android, Mac, iPhone, and iPad apps were not installed, the demo was not opened and treated as a test, no crew was registered, paid for, or deleted, no inbox or model key was connected, the Box install script was not run, no scheduled job was run, and no action was approved.",
+      "landing": {
+        "what": "一套现成的 Hob 小队，加上 Android 或 Mac 上的聊天应用。官网用早晨邮件当例子：从已连接的收件箱里挑出到期和待回复的，起草短回复，你决定发不发。也可以给不同的 Hob 分不同的活。底层按它自己的 GitHub 和 Product Hunt 说明是 Hermes Agent，可以由 HobCrew 托管，或用 HobCrew Box 装到自己的 Linux 服务器。",
+        "whatEn": "A ready-made crew of Hobs, plus a chat app for Android or Mac. The site uses morning email as the example: from a connected inbox it picks out what is due and what needs a reply, drafts a short reply, and you decide whether to send. You can also give different Hobs different parts of a job. Underneath, its own GitHub and Product Hunt copy say Hermes Agent, either on a server HobCrew runs or on your own Linux server with HobCrew Box.",
+        "steps": [
+          {
+            "title": "先看指南和条款，不要猜月费",
+            "titleEn": "Read the guides and the terms before guessing a price",
+            "body": "网站用邮箱验证码建账号。有创建权限时，付款页会显示所选规模的月费，条款写这笔费用经 Stripe 按月预付，一直续到你删除 crew。页面没有写死一个金额。英文条款注明捷克语版本才是有约束力的文本。",
+            "bodyEn": "The site creates an account with an email code. If you can create a crew, the payment page shows the monthly price for the size you picked. The terms say that fee is paid monthly in advance through Stripe and renews until you delete the crew. No fixed amount is printed on the pages. The English terms say the Czech version is the binding text.",
+            "links": [
+              {
+                "href": "https://hobcrew.com/guides",
+                "label": "HobCrew 使用指南",
+                "labelEn": "HobCrew guides"
+              },
+              {
+                "href": "https://hobcrew.com/podminky",
+                "label": "服务条款（英文译本）",
+                "labelEn": "Terms of service (English translation)"
+              }
+            ]
+          },
+          {
+            "title": "下载应用时，把演示和真实 crew 分开",
+            "titleEn": "When you download the app, keep the demo apart from a real crew",
+            "body": "官网提供 Android 的 Google Play 和 Mac 的 GitHub .dmg。登录屏的 “Try the demo, no server needed” 使用预制回复，每次打开重新开始。真实 crew 要用网站上的二维码或登录信息连接。应用 README 还提到 iPhone 和 iPad，本库没有找到对应的商店链接。",
+            "bodyEn": "The site offers Android on Google Play and a Mac .dmg on GitHub. “Try the demo, no server needed” on the sign-in screen uses prepared replies and starts fresh each time you open it. A real crew connects with the QR code or the sign-in details from the site. The app README also mentions iPhone and iPad; no matching store link was found.",
+            "links": [
+              {
+                "href": "https://play.google.com/store/apps/details?id=com.hobcrew.app",
+                "label": "Google Play 上的 HobCrew",
+                "labelEn": "HobCrew on Google Play"
+              },
+              {
+                "href": "https://github.com/hobcrew-com/hobcrew-app",
+                "label": "hobcrew-app 仓库",
+                "labelEn": "hobcrew-app repository"
+              }
+            ]
+          },
+          {
+            "title": "让 Hob 工作：接上你自己的 AI，批准后再执行",
+            "titleEn": "To make a Hob work, connect your own AI and approve before it acts",
+            "body": "官网写 HobCrew AI 目前不可用。指南写连接自己的 key 或 ChatGPT 订阅。早晨摘要和转发到 Inbox Hob 都是它公开描述的用法。聊天里出现等待批准时，先读它要做的事。Product Hunt 上 Daniel 说摘要在服务器上生成，手机离线也会准备好。本库没有做这些连接。",
+            "bodyEn": "The site says HobCrew AI is currently unavailable. The guides say to connect your own key or a ChatGPT subscription. The morning summary and forwarding mail to an Inbox Hob are the uses it describes in public. When the chat says a Hob is waiting for approval, read the action first. On Product Hunt, Daniel says the summary is prepared on the server even if the phone is offline. This library did not make these connections.",
+            "links": [
+              {
+                "href": "https://hobcrew.com/",
+                "label": "HobCrew 官网",
+                "labelEn": "HobCrew home"
+              },
+              {
+                "href": "https://www.producthunt.com/products/hobcrew/launches",
+                "label": "Product Hunt 发布页",
+                "labelEn": "Product Hunt launches"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "不要编造月费。条款只写付款前显示最终月费，经 Stripe 按月预付，删除 crew 才停止自动续费。HobCrew AI 积分是另一笔一次性充值，不随订阅续费；官网同时写这项目前不可用。",
+            "textEn": "Do not invent a monthly price. The terms only say the final monthly price is shown before you pay, charged monthly in advance through Stripe, and the renewal stops when you delete the crew. HobCrew AI credit is a separate one-time top-up and does not renew with the subscription. The site also says that option is currently unavailable."
+          },
+          {
+            "text": "演示用预制回复，每次打开重新开始。不能把它写成连上了你的收件箱或模型。",
+            "textEn": "The demo uses prepared replies and starts fresh each time you open it. It is not a connection to your inbox or to a model."
+          },
+          {
+            "text": "官网写文件和聊天在德国、每个 crew 自己的空间。Google Play 的数据安全表另写可能收集个人信息和消息，并且数据未加密。这是开发者在商店里的声明，本库没有核对实际传输。",
+            "textEn": "The site says files and chats are in Germany, in each crew's own space. The Google Play data-safety form separately says personal info and messages may be collected and that data is not encrypted. That is the developer's store declaration. The actual transport was not checked."
+          },
+          {
+            "text": "应用和 Box 的许可证是 FSL-1.1-ALv2，不是一份无限制的 MIT。Box 说明写明它不是 Nous Research 制作、背书或支持的。英文条款注明捷克语文本才有约束力。",
+            "textEn": "The app and Box licenses are FSL-1.1-ALv2, not an unrestricted MIT grant. The Box readme says it is not made, endorsed, or supported by Nous Research. The English terms say the Czech text is binding."
+          },
+          {
+            "text": "本库没有安装应用，没有把演示当成实测，没有注册或付款，没有连接收件箱或密钥，没有跑定时任务，也没有批准过操作。预览是仓库里的官方界面图，不是本库截的。",
+            "textEn": "This library did not install the app, did not treat the demo as a test, did not register or pay, did not connect an inbox or a key, did not run a scheduled job, and did not approve an action. The preview is the official interface image from the repository, not a capture made here."
+          }
+        ],
+        "previewCredit": "预览：HobCrew 应用仓库 README 里的官方界面图，等比缩小后左右补边成 3:2，未裁切，没有加字。画面上的句子是截图自带的示例，不是本库实测。",
+        "previewCreditEn": "Preview: the official interface image from the HobCrew app repository README, scaled down and padded on the sides to 3:2, not cropped, no text added. The lines on screen belong to that image, not to a test here."
+      }
+    },
+    {
+      "id": "hexby",
+      "slug": "hexby",
+      "title": "Hexby：把现有代码库变成设计画布，在真实界面上改完再交给编程助手",
+      "titleEn": "Hexby: turn an existing codebase into a design canvas, then hand the real UI to the coding agent you already use",
+      "kind": "tool",
+      "hook": "把现有代码库铺成设计画布，改完再交给你的编程助手。",
+      "hookEn": "Turn a codebase into a design canvas, then hand the change to your coding agent.",
+      "summary": "Hexby（https://hexby.ai/ ）是一块放在现有代码库上的可视化设计画布，不是个人邮件或日程助手。官网写：把代码库连进来，在真实 UI 上设计、批注、对比方案，再交给你已经在用的 AI 编程助手改代码，并可以走评审和 pull request。文档写支持的项目是 React、Next.js 13 或更新、Angular 17 或更新、Vue、Nuxt，以及 React Native（含 Expo）。可以连 GitHub、GitLab、Bitbucket，或打开本机一个含 package.json 的应用目录。快速开始写：Chat、批注修复和 Explore 需要在项目设置里连接编程助手；Hexby 使用该助手的命令行应用，就算编辑器里已经用过，仍可能要另装。助手的计划和用量限制仍走那个助手自己的账户。价格页写 beta 期间免费，不用放卡片，没有席位上限；Hexby 不另卖模型用量，Claude Code、Codex、Cursor、Gemini、Copilot 或其他账户上原有的额度和账单保持不变。价格页也写，beta 结束前会先说明，若以后有 Hexby 的付费方案，会和 AI 供应商的账单分开。下载页有 macOS（Apple Silicon，macOS 13 或更新）和 Windows x64（Windows 10 或更新）的安装包；64-bit Linux 标着 Coming Soon，页面没有 Linux 安装包链接。发布说明里的 v0.2.0（10 月 19 日）标题是 Introducing Hexby；v0.4 的窗口是 11 月 27 日到 12 月 2 日，其中 v0.4.0 加入 React Native 和 Expo。Product Hunt 日榜把它放在 2026-12-01。适合已经有前端代码、想在真实界面上改设计再交给现有编程助手的人。本库没有下载或安装 Hexby，没有打开或连接任何代码库，没有连接编程助手，没有在画布上做 Design、批注或 Explore，也没有用它提交评审或开 pull request。",
+      "summaryEn": "Hexby (https://hexby.ai/ ) is a visual design canvas on top of an existing codebase, not a personal mail or calendar assistant. The site says you connect the codebase, design, annotate, and compare directions on the real UI, then hand the change to an AI coding agent you already use, with a path through review and a pull request. The docs say supported projects are React, Next.js 13 or later, Angular 17 or later, Vue, Nuxt, and React Native including Expo. You can connect GitHub, GitLab, or Bitbucket, or open a local app folder that contains package.json. The quickstart says Chat, annotation fixes, and Explore need a coding agent connected in project setup. Hexby uses that agent's command-line app, which may still need a separate install even if you already use the agent in an editor. The agent's plan and usage limits stay on that agent's own account. The pricing page says Hexby is free during the beta, with no card to put down and no seat limit. Hexby does not sell model usage. Tokens and credits stay on the Claude Code, Codex, Cursor, Gemini, Copilot, or other account you already have. The same page says they will say so before anything is charged when the beta ends, and that a paid Hexby plan, if one arrives, will be a separate line from the AI provider bill. The download page has installers for macOS (Apple Silicon, macOS 13 or later) and Windows x64 (Windows 10 or later). 64-bit Linux is marked Coming Soon, and the page has no Linux installer link. In the release notes, v0.2.0 on October 19 is titled Introducing Hexby. The v0.4 window is November 27 through December 2, and v0.4.0 adds React Native and Expo. The Product Hunt daily board places it on 2026-12-01. For someone who already has a frontend codebase and wants to change the design on the real UI before handing it to the coding agent they already use. This library did not download or install Hexby, did not open or connect a codebase, did not connect a coding agent, did not use Design, annotate, or Explore on the canvas, and did not submit a review or open a pull request with it.",
+      "categories": [
+        "design",
+        "engineering",
+        "coding"
+      ],
+      "role": "Design canvas",
+      "sourceUrl": "https://hexby.ai/",
+      "secondaryUrls": [
+        "https://hexby.ai/docs/",
+        "https://hexby.ai/pricing/",
+        "https://hexby.ai/download/",
+        "https://hexby.ai/docs/ai-assistant/",
+        "https://hexby.ai/releases/",
+        "https://www.producthunt.com/products/hexby-ai",
+        "https://www.producthunt.com/leaderboard/daily/2026/12/1"
+      ],
+      "previewImage": "/previews/hexby.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "助手改文件前可能在聊天里请求许可，文档写要先看再允许。把改动送去设计评审或让 Hexby 开 pull request，是另一步，要你自己发出。本库没有代为连接助手或开 PR。",
+      "approvalBoundaryEn": "Before the agent edits files it may ask permission in the chat, and the docs say to review that request before allowing it. Sending a design review, or letting Hexby open a pull request, is a further step you send yourself. This library did not connect an agent or open a PR.",
+      "connectors": [
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "GitHub Copilot",
+        "github"
+      ],
+      "publishedAt": "2026-10-19",
+      "updatedAt": "2026-12-03T01:05:00Z",
+      "qualityNote": "收录理由：设计稿和代码经常是两套东西。Hexby 的公开说明是直接把现有前端画成画布，在真实界面上改、对比方案，再交给你已经付费的编程助手写回代码，并沿用原来的评审和 PR。边界：它不是邮件或日程助手。beta 期间按价格页免费、不绑卡、不限席位，模型费仍走你自己的 Claude Code、Codex、Cursor、Gemini、Copilot 或其他账户；页面写以后若收费会事先说明，不要写成已经有价目。Linux 在下载页标着即将推出，现在的安装包是 Apple Silicon 的 macOS 13+ 和 Windows x64。助手要另装命令行，编辑器里用过也不代替。Explore 在你让助手实现之前不改项目源码；Design 和助手的修改会写进项目文件。发布说明从 10 月 19 日的 Introducing Hexby 写起，12 月 1 日的 Product Hunt 不是第一天。本库没有下载或安装，没有打开或连接代码库，没有连接编程助手，没有在画布上做 Design、批注或 Explore，也没有用它提交评审或开 pull request。",
+      "qualityNoteEn": "Why listed: design files and the codebase are often two separate things. Hexby's public description is a canvas of the frontend you already have, where you edit and compare on the real UI, then hand the change to the coding agent you already pay for, and keep the review and PR path you already use. Limits: it is not a mail or calendar assistant. During beta the pricing page says free, no card, and no seat limit. Model charges stay on your own Claude Code, Codex, Cursor, Gemini, Copilot, or other account. The page says any later charge will be announced first, so this entry does not invent a price. Linux is marked coming soon on the download page. The installers present now are macOS 13 or later on Apple Silicon, and Windows x64. The agent CLI is a separate install; using the agent in an editor does not replace it. Explore leaves project source unchanged until you ask the agent to implement a direction. Design edits and the agent's edits are written into project files. The release notes start with Introducing Hexby on October 19, so the December 1 Product Hunt day is not the first day. This library did not download or install it, did not open or connect a codebase, did not connect a coding agent, did not use Design, annotate, or Explore on the canvas, and did not submit a review or open a pull request with it.",
+      "verifyLog": "2026-12-03 读取。https://hexby.ai/ HTTP 200。首屏写 Design directly in your codebase. Collaborate with your agents & team. 以及 Hexby makes your AI coding agents better at design, right inside your codebase. 可打开的来源包括 GitHub、GitLab、Bitbucket、本地文件夹，页面也点名 Lovable、Bolt、v0、Replit、Base44、Rocket。助手名单在首页包括 Claude Code、Codex、Cursor、Gemini、Copilot、OpenCode、Cline、Qwen Code，以及 Kilo Code、Grok Build、goose、Kimi、Factory Droid、Auggie、Devin、Antigravity。首页写 Hexby talks to each agent through its command-line app, which may need a separate install，并且 Hexby doesn’t sell model usage。框架问答写 React、Next.js 13 or later、Angular 17 or later、Vue、Nuxt、React Native including Expo。https://hexby.ai/docs/ HTTP 200，快速开始五步：下载并打开项目、找到要改的界面、做一处小改、核对预览和代码、可选地分享评审。支持项目与首页一致。本地项目选含 package.json 的应用目录。Chat、annotation fixes、Explore 需要连接编程助手，使用命令行应用，编辑器里用过仍可能要另装，计划与用量限制仍按该助手的账户。GitHub access is needed only if you want Hexby to create a pull request later. Explore 在你让助手实现之前不改项目源码。Design 的支持项会写回代码。Ship → Submit for design review：创建评审本身不邀请人，发出前要有 brief。https://hexby.ai/docs/ai-assistant/ HTTP 200。连接步骤：选助手，若未安装则按其说明装 CLI；登录用浏览器或 API key，登录 Hexby 不等于登录助手；Hexby 通过 Agent Client Protocol 与助手说话，Claude Code 和 Codex 会装适配器；另经 MCP 给助手只读检查、预览和指南的工具，这些工具不编辑项目文件。文件修改和命令来自助手自己的工具，按其设置可能先请求许可。账单、条款、保留和训练由助手供应商负责，Hexby 不经连接的助手收取 AI 费用。支持名单与首页那 16 个名字一致（Gemini 在文档里写成 Gemini CLI，Copilot 写成 GitHub Copilot）。https://hexby.ai/pricing/ HTTP 200。标题 Free during beta。FAQ：Nothing. The product is free while we build it with our users. There is no card to put down and no seat limit. Do I pay Hexby for AI usage? No. Usage is billed through your existing agent or provider account. Does that mean unlimited AI? No. What happens when the beta ends? We will say so before anything is charged. … a paid Hexby plan, if and when it arrives, will be a separate line from your AI provider bill. https://hexby.ai/download/ HTTP 200。macOS：Apple Silicon, macOS 13+，链接 https://download.hexby.ai/download/Hexby-mac-arm64.dmg 。Windows：x64, Windows 10+，链接 https://download.hexby.ai/download/Hexby-windows-x64.exe 。Linux：64-bit Linux，紧接着 Coming Soon，页面没有 Linux 安装包链接。页头 meta description 写 for macOS, Windows and Linux，和按钮状态不一致，正文以按钮为准，不把 Linux 写成可下载。评审者可以只在浏览器里打开链接，只有作者需要安装。https://hexby.ai/releases/ HTTP 200。v0.2.0 Oct 19，标题 Introducing Hexby。v0.3.0 Nov 10 加入 Design mode、Vue、Nuxt、Angular。v0.4 窗口 Nov 27 – Dec 2, 2026；v0.4.0 Nov 27 写 React Native and Expo、从零建项目；v0.4.2 Dec 2 为 bug fixes。publishedAt 用 2026-10-19，因为这是发布说明里 Introducing Hexby 的日期，不用 12 月 1 日把已经写出的版本说成当天才公开。Product Hunt https://www.producthunt.com/products/hexby-ai 由页面抓取读到（curl Product Hunt 为 HTTP 403），标题 Design directly in your codebase with your agents & team，标 Free。日榜 https://www.producthunt.com/leaderboard/daily/2026/12/1 在读取时把它列在第 6。分数和评论数会变，不写入读者正文。预览：官网产品图 https://hexby.ai/shots/pages-view.png HTTP 200，1440×860，等比缩到 1200×717，上补 41px、下补 42px，边色 #1b1a1d，成 1200×800 WebP，没有裁切，没有加字。og:image 是 1200×630 的分享图，没有采用。去重：main c088c54 的 cases.json 没有 id hexby；开放 PR 搜索 Hexby、hexby.ai 没有命中。未做：没有下载 dmg 或 exe，没有安装，没有打开或连接代码库，没有连接任何编程助手，没有做 Design、批注或 Explore，没有提交评审或开 PR。",
+      "verifyLogEn": "Read on 2026-12-03. https://hexby.ai/ HTTP 200. The first screen says Design directly in your codebase. Collaborate with your agents & team. and Hexby makes your AI coding agents better at design, right inside your codebase. Sources you can open include GitHub, GitLab, Bitbucket, and a local folder; the page also names Lovable, Bolt, v0, Replit, Base44, and Rocket. The agent list on the homepage includes Claude Code, Codex, Cursor, Gemini, Copilot, OpenCode, Cline, Qwen Code, plus Kilo Code, Grok Build, goose, Kimi, Factory Droid, Auggie, Devin, and Antigravity. The homepage says Hexby talks to each agent through its command-line app, which may need a separate install, and Hexby doesn’t sell model usage. The framework answer says React, Next.js 13 or later, Angular 17 or later, Vue, Nuxt, and React Native including Expo. https://hexby.ai/docs/ HTTP 200. The quickstart has five steps: download and open a project, find the UI to change, make one small change, check the preview and the code, and optionally share a review. Supported projects match the homepage. A local project is the app folder that contains package.json. Chat, annotation fixes, and Explore need a connected coding agent, using the command-line app, which may still need a separate install if you already use it in an editor. The agent's plan and usage limits still apply. GitHub access is needed only if you want Hexby to create a pull request later. Explore leaves project source unchanged until you ask the agent to implement a direction. Supported Design edits are saved to code. Ship → Submit for design review: creating the review does not invite anyone, and a brief is required before sending. https://hexby.ai/docs/ai-assistant/ HTTP 200. Connect by choosing an agent and installing its CLI if Hexby says it is missing. Sign-in is in a browser or with an API key, and signing in to Hexby does not sign you in to the agent. Hexby talks to the agent over the Agent Client Protocol, and sets up an adapter for Claude Code and Codex. It also gives the agent MCP tools to inspect, use the live preview, and load guides. Those tools do not edit project files. File edits and commands come from the agent's own tools, which may ask permission first depending on its settings. Billing, terms, retention, and training stay with the agent provider. Hexby does not charge for AI usage through connected agents. The supported list matches the 16 names on the homepage (the doc says Gemini CLI and GitHub Copilot). https://hexby.ai/pricing/ HTTP 200. The title is Free during beta. The FAQ says Nothing. The product is free while we build it with our users. There is no card to put down and no seat limit. Do I pay Hexby for AI usage? No. Usage is billed through your existing agent or provider account. Does that mean unlimited AI? No. What happens when the beta ends? We will say so before anything is charged. A paid Hexby plan, if and when it arrives, will be a separate line from your AI provider bill. https://hexby.ai/download/ HTTP 200. macOS: Apple Silicon, macOS 13+, link https://download.hexby.ai/download/Hexby-mac-arm64.dmg . Windows: x64, Windows 10+, link https://download.hexby.ai/download/Hexby-windows-x64.exe . Linux: 64-bit Linux, then Coming Soon, with no Linux installer link on the page. The meta description says for macOS, Windows and Linux, which does not match the buttons. The reader text follows the buttons and does not call Linux downloadable. Reviewers open a link in a browser. Only the author installs Hexby. https://hexby.ai/releases/ HTTP 200. v0.2.0 on Oct 19 is titled Introducing Hexby. v0.3.0 on Nov 10 adds Design mode, Vue, Nuxt, and Angular. The v0.4 window is Nov 27 – Dec 2, 2026. v0.4.0 on Nov 27 says React Native and Expo and starting a project from scratch. v0.4.2 on Dec 2 is bug fixes. publishedAt uses 2026-10-19 because that is the Introducing Hexby date in the release notes, rather than treating the December 1 Product Hunt day as the first public day of a version the notes already list. Product Hunt https://www.producthunt.com/products/hexby-ai was read via page fetch (curl of Product Hunt from this environment returned HTTP 403). The title is Design directly in your codebase with your agents & team, marked Free. The daily board https://www.producthunt.com/leaderboard/daily/2026/12/1 listed it sixth when read. Scores and comment counts change and are not copied into the reader text. Preview: the official product image https://hexby.ai/shots/pages-view.png HTTP 200, 1440×860, scaled to 1200×717 and padded 41px above and 42px below with edge colour #1b1a1d, to a 1200×800 WebP; nothing cropped, no text added. The og:image is a 1200×630 share image and was not used. Dedupe: id hexby is absent from cases.json on main c088c54; a search of open pull requests for Hexby and hexby.ai returned no matches. Not done: the dmg and exe were not downloaded, the app was not installed, no codebase was opened or connected, no coding agent was connected, Design, annotate, and Explore were not used, and no review or pull request was submitted.",
+      "landing": {
+        "what": "一个桌面应用，把你已经有的前端项目画成可以点选的画布。你在真实组件上调整、批注或先比较几个方向，然后由你自己账户里的编程助手改代码。它不提供另一套模型订阅。评审可以发成链接，队友用浏览器看；要进仓库时，文档写可以走你原来的 pull request。",
+        "whatEn": "A desktop app that draws the frontend project you already have as a canvas you can click. You adjust, annotate, or compare a few directions on the real components, and then the coding agent on your own account edits the code. It does not add another model subscription. A review can be sent as a link teammates open in a browser. When the work should reach the repository, the docs say it can go through the pull request you already use.",
+        "steps": [
+          {
+            "title": "先看 beta 价格，分清两张账单",
+            "titleEn": "Read the beta pricing and keep the two bills apart",
+            "body": "价格页写 beta 期间产品免费，不放卡片，不限席位。AI 用量走你已经有的 Claude Code、Codex、Cursor、Gemini、Copilot 或其他账户，Hexby 不收这笔。页面写 beta 结束前会先说明，没有给出以后的价格。",
+            "bodyEn": "The pricing page says the product is free during beta, with no card and no seat limit. AI usage stays on the Claude Code, Codex, Cursor, Gemini, Copilot, or other account you already have. Hexby does not charge that bill. The page says it will announce the end of the beta before anything is charged, and it gives no later price.",
+            "links": [
+              {
+                "href": "https://hexby.ai/pricing/",
+                "label": "Hexby 价格页",
+                "labelEn": "Hexby pricing"
+              }
+            ]
+          },
+          {
+            "title": "按下载页安装，Linux 先不要当成已有安装包",
+            "titleEn": "Install from the download page, and do not treat Linux as an installer yet",
+            "body": "下载页给出 macOS（Apple Silicon，macOS 13 或更新）和 Windows x64（Windows 10 或更新）。64-bit Linux 标着 Coming Soon。装好后登录，连一个支持的仓库或本机含 package.json 的目录。",
+            "bodyEn": "The download page gives macOS on Apple Silicon, macOS 13 or later, and Windows x64, Windows 10 or later. 64-bit Linux is marked Coming Soon. After install, sign in and connect a supported repository or a local folder that contains package.json.",
+            "links": [
+              {
+                "href": "https://hexby.ai/download/",
+                "label": "Hexby 下载页",
+                "labelEn": "Hexby download"
+              },
+              {
+                "href": "https://hexby.ai/docs/",
+                "label": "快速开始",
+                "labelEn": "Quickstart"
+              }
+            ]
+          },
+          {
+            "title": "连上你自己的编程助手，再决定要不要开 PR",
+            "titleEn": "Connect your own coding agent, then decide whether to open a PR",
+            "body": "文档写 Chat、批注修复和 Explore 都要连接助手的命令行，编辑器里用过仍可能要另装。助手的许可请求在聊天里出现。设计评审要另一步发出。只有在你要 Hexby 创建 pull request 时才需要 GitHub 权限。本库没有安装，也没有连接。",
+            "bodyEn": "The docs say Chat, annotation fixes, and Explore all need the agent's command-line app, which may be a separate install even if you use the agent in an editor. Permission requests show up in the chat. Sending a design review is a further step. GitHub access is needed only if you want Hexby to create a pull request. This library did not install it or connect an agent.",
+            "links": [
+              {
+                "href": "https://hexby.ai/docs/ai-assistant/",
+                "label": "AI 助手说明",
+                "labelEn": "AI assistant docs"
+              },
+              {
+                "href": "https://hexby.ai/releases/",
+                "label": "发布说明",
+                "labelEn": "Release notes"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "这是设计工具，不是个人邮件或日程助手。它不代替 Figma 文件的历史，官网的说法是代码库本身成为画布。",
+            "textEn": "This is a design tool, not a personal mail or calendar assistant. It does not replace the history of a Figma file. The site's claim is that the codebase itself becomes the canvas."
+          },
+          {
+            "text": "不要把 beta 免费写成永久免费，也不要编造结束之后的价格。模型限额和是否用于训练，文档写明由你的助手供应商决定，不由 Hexby 的账单决定。",
+            "textEn": "Do not turn free during beta into free forever, and do not invent a price for after the beta. The docs say model limits and training are decided by your agent provider, not by a Hexby bill."
+          },
+          {
+            "text": "下载页的 Linux 是 Coming Soon。meta description 里虽然写了 Linux，页面没有安装包链接。",
+            "textEn": "Linux on the download page is Coming Soon. The meta description mentions Linux, and the page has no installer link for it."
+          },
+          {
+            "text": "助手会把修改写进你本机的项目文件。Explore 在你点实现之前不改源码。开评审和开 pull request 是你发出的动作。",
+            "textEn": "The agent writes edits into the project files on your machine. Explore does not change source until you ask it to implement a direction. Sending a review and opening a pull request are actions you send."
+          },
+          {
+            "text": "发布说明从 2026-10-19 的 Introducing Hexby 写起。12 月 1 日是 Product Hunt 的日期，不是这个产品第一次出现在自己的发布说明里。本库没有下载、安装、连接代码库或助手，也没有做设计或开 PR。预览是官网产品图，不是本库截的。",
+            "textEn": "The release notes start with Introducing Hexby on 2026-10-19. December 1 is the Product Hunt date, not the first day the product appears in its own release notes. This library did not download, install, connect a codebase or an agent, design, or open a PR. The preview is the site's product image, not a capture made here."
+          }
+        ],
+        "previewCredit": "预览：Hexby 官网的产品界面图，等比缩小后上下补边成 3:2，未裁切，没有加字。不是本库实测截图。",
+        "previewCreditEn": "Preview: a product image from the Hexby site, scaled down and padded top and bottom to 3:2, not cropped, no text added. Not a screenshot from use here."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12531,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-03T01:05:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 224,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12864,38 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://readywhen.ai/",
+      "https://readywhen.ai/faq",
+      "https://readywhen.ai/faq.md",
+      "https://readywhen.ai/how-it-works",
+      "https://readywhen.ai/public/images/og/home.jpg",
+      "https://apps.apple.com/us/app/readywhen/id6838724885",
+      "https://www.producthunt.com/products/readywhen",
+      "https://www.producthunt.com/products/readywhen/awards",
+      "https://www.producthunt.com/leaderboard/daily/2026/12/2",
+      "https://hobcrew.com/",
+      "https://hobcrew.com/guides",
+      "https://hobcrew.com/podminky",
+      "https://www.producthunt.com/products/hobcrew",
+      "https://www.producthunt.com/products/hobcrew/launches",
+      "https://play.google.com/store/apps/details?id=com.hobcrew.app",
+      "https://github.com/hobcrew-com/hobcrew-app",
+      "https://github.com/hobcrew-com/hobcrew-box",
+      "https://raw.githubusercontent.com/hobcrew-com/hobcrew-app/master/README.md",
+      "https://raw.githubusercontent.com/hobcrew-com/hobcrew-app/master/LICENSE.md",
+      "https://raw.githubusercontent.com/hobcrew-com/hobcrew-box/master/LICENSE.md",
+      "https://raw.githubusercontent.com/hobcrew-com/hobcrew-box/master/README.md",
+      "https://raw.githubusercontent.com/hobcrew-com/hobcrew-app/master/docs/screenshots/hobs.png",
+      "https://hexby.ai/",
+      "https://hexby.ai/docs/",
+      "https://hexby.ai/pricing/",
+      "https://hexby.ai/download/",
+      "https://hexby.ai/docs/ai-assistant/",
+      "https://hexby.ai/releases/",
+      "https://hexby.ai/shots/pages-view.png",
+      "https://www.producthunt.com/products/hexby-ai",
+      "https://www.producthunt.com/leaderboard/daily/2026/12/1"
     ]
   }
 }
