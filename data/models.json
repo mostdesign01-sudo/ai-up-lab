@@ -1,11 +1,77 @@
 {
   "meta": {
-    "updatedAt": "2026-11-18T12:20:00Z",
+    "updatedAt": "2026-12-04T01:14:25Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.32",
-    "count": 42
+    "version": "1.1.33",
+    "count": 43
   },
   "models": [
+    {
+      "id": "flux-3-1-image",
+      "slug": "flux-3-1-image",
+      "name": "FLUX 3.1 Image",
+      "vendor": "Black Forest Labs",
+      "title": "FLUX 3.1 Image：可生成也可改图，速度和排名按厂商说法",
+      "titleEn": "FLUX 3.1 Image: generate and edit, with speed and rank as the vendor states them",
+      "summary": "Black Forest Labs 在 2026-12-03 的博文（https://bfl.ai/blog/flux-3-1 ）介绍 FLUX 3.1 Image。标题句是 FLUX 3.1 Image is the fastest frontier image model in the world，这是厂商的原话，不是本库的结论。博文写它能生成也能编辑，从 1 MP 用 3 秒到 16 MP 不到 15 秒。博文还写第三方 Elo 排名相对 FLUX 3 Image 上升 14 位，并高于 Nano Banana 2.1；这是厂商转述的第三方排名，本库没有复测。两种模式、功能相同：fast 在 1 MP 每张 $0.015，quality 在 1 MP 每张 $0.030，输入图含在两个价格里。这两个单价是博文上的数字；同日打开的 API 价目页没有列出 3.1 这两种模式的美元价格。博文的新能力包括蒙版编辑、精确修改、用十六进制指定颜色，以及用边界框指定位置。页上的例子包括把椅面改成亮黄色、把背景建筑改成 #0f0787。文档概览（https://docs.bfl.ai/flux_3_1/flux31_image_overview ）写可生成和编辑最高 4K，有绘制的蒙版、最多 10 张参考图、用于布局和局部修改的边界框，以及名为 grounding 的联网参照。文档快速开始的接口是 https://api.bfl.ai/v1/flux-3.1-image 。文档页顶的开放权重横幅写的是 FLUX 3 Image Klein，不是 3.1。博文的深度定制一段写公司可以授权 FLUX 权重，在自己的数据、知识产权、产品或视觉风格上微调，并有驻场工程师支持；这是授权定制，不是说 3.1 的权重已经公开。博文写当天可在 Image Studio 和 BFL API 使用。同板的 flux-3-image-klein 是 2026-10-15 的开放权重型号，和这张卡不是同一个模型。本库没有调用 API，没有生成或编辑图片。",
+      "summaryEn": "Black Forest Labs introduced FLUX 3.1 Image in the 2026-12-03 post at https://bfl.ai/blog/flux-3-1 . The headline sentence is “FLUX 3.1 Image is the fastest frontier image model in the world.” That is the vendor’s wording, not a conclusion of this library. The post says it generates and edits, from 1 MP in 3 seconds to 16 MP in under 15 seconds. It also says third-party Elo rankings move it up 14 places from FLUX 3 Image and above Nano Banana 2.1. That is the vendor reporting a third-party ranking, and this library did not re-run it. Two modes share the same features: fast is $0.015 per image at 1 MP, quality is $0.030 per image at 1 MP, and input images are included in both prices. Those unit prices are the numbers on the blog. The API pricing page opened the same day did not list these two 3.1 mode prices. New items on the post include mask-based editing, precise edits, hex colors, and bounding boxes for placement. Examples on the page include making a chair seat bright yellow and changing a background building to #0f0787. The docs overview (https://docs.bfl.ai/flux_3_1/flux31_image_overview ) says generation and editing up to 4K, painted masks, up to 10 reference images, bounding boxes for layout and local edits, and web references called grounding. The docs quickstart posts to https://api.bfl.ai/v1/flux-3.1-image . The open-weights banner at the top of the docs is about FLUX 3 Image Klein, not 3.1. The post’s deep-customization section says companies can license FLUX weights and fine-tune them on their own data, IP, products, or visual style, with forward-deployed engineers. That is a license for customization, not a statement that the 3.1 weights are public. The post says it is available the same day in Image Studio and through the BFL API. The board’s flux-3-image-klein card is the open-weight model announced 2026-10-15, and it is not this model. This library did not call the API and did not generate or edit an image.",
+      "announcedAt": "2026-12-03",
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-04T01:14:25Z",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Black Forest Labs 博文：Introducing FLUX 3.1 Image",
+          "labelEn": "Black Forest Labs blog: Introducing FLUX 3.1 Image",
+          "url": "https://bfl.ai/blog/flux-3-1",
+          "by": "Black Forest Labs",
+          "date": "2026-12-03"
+        },
+        {
+          "kind": "official",
+          "label": "文档：FLUX 3.1 Image 概览",
+          "labelEn": "Docs: FLUX 3.1 Image overview",
+          "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+          "by": "Black Forest Labs",
+          "date": "2026-12-03"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "官方标题句：FLUX 3.1 Image is the fastest frontier image model in the world。博文写能生成也能编辑，1 MP 用 3 秒，16 MP 不到 15 秒。这是厂商说法。",
+          "textEn": "Official headline: FLUX 3.1 Image is the fastest frontier image model in the world. The post says it generates and edits, 1 MP in 3 seconds and 16 MP in under 15 seconds. That is the vendor’s claim."
+        },
+        {
+          "text": "厂商转述第三方 Elo：相对 FLUX 3 Image 上升 14 位，并高于 Nano Banana 2.1。本库没有把这当作自己的基准。",
+          "textEn": "The vendor cites third-party Elo rankings: up 14 places from FLUX 3 Image, and above Nano Banana 2.1. This library does not treat that as its own benchmark."
+        },
+        {
+          "text": "博文的两种模式：fast 为 1 MP 每张 $0.015，quality 为 1 MP 每张 $0.030，输入图含在价格里。价目页这次没有列出这两个 3.1 单价。",
+          "textEn": "The post’s two modes: fast is $0.015 per image at 1 MP, quality is $0.030 per image at 1 MP, and input images are included. The pricing page opened here did not list those two 3.1 prices."
+        },
+        {
+          "text": "博文的新编辑：蒙版、精确修改、十六进制颜色、边界框。文档另写最高 4K、最多 10 张参考图，以及 grounding。",
+          "textEn": "New editing on the post: masks, precise edits, hex colors, and bounding boxes. The docs also say up to 4K, up to 10 reference images, and grounding."
+        },
+        {
+          "text": "博文写公司可以授权权重做定制微调。文档页的开放权重横幅指的是 FLUX 3 Image Klein。本条不把 3.1 写成公开权重。",
+          "textEn": "The post says companies can license the weights for custom fine-tuning. The open-weights banner on the docs points at FLUX 3 Image Klein. This card does not call 3.1 public weights."
+        }
+      ],
+      "qualityNote": "速度、Elo 名次和两种模式的单价都是博文里的厂商说法，Elo 还是厂商转述的第三方排名，本库没有复测，也没有出图。单价以博文为准；同一次打开的 API 价目页没有这些 3.1 模式价格。开放权重说的是同板的 Klein，不是 3.1。博文里的授权微调是商业定制，不是权重已经公开。Image Studio 只按博文的「当天可用」一句记下，没有在那边生成图片。本库没有调用 API，没有生成或编辑任何图片。",
+      "qualityNoteEn": "The speed, the Elo rank, and the two mode prices are the vendor’s statements on the blog. The Elo line is the vendor citing a third-party ranking. This library did not re-run it and did not generate an image. The unit prices follow the blog; the API pricing page opened at the same time did not list these 3.1 mode prices. The open-weights line is about Klein on this board, not 3.1. Licensed fine-tuning in the post is a commercial customization offer, not a statement that the weights are public. Image Studio is recorded only as the blog’s “available today” sentence; nothing was generated there. This library did not call the API and did not generate or edit an image.",
+      "verifyLog": "2026-12-04：https://bfl.ai/blog/flux-3-1 HTTP 200，页眉 December 3, 2026。标题句 FLUX 3.1 Image is the fastest frontier image model in the world。Generate and edit images in 3 seconds。1 MP in 3 seconds to 16 MP in under 15 seconds。third-party Elo rankings, up 14 places from FLUX 3 Image and above Nano Banana 2.1。fast $0.015 per image at 1 MP；quality $0.030 per image at 1 MP；Input images are included in both prices。蒙版、hex、bounding boxes 的例子仍在页上，包括 Make the seat bright yellow 和 #0f0787。深度定制：companies can license FLUX weights and fine-tune them。Availability：available today in Image Studio and through the BFL API。https://docs.bfl.ai/flux_3_1/flux31_image_overview HTTP 200。概览写 up to 4K、painted masks、up to 10 reference images、bounding boxes、grounding。快速开始 POST https://api.bfl.ai/v1/flux-3.1-image 。页顶横幅：FLUX 3 Image Klein, designed for image editing. Fast and customizable with open weights。https://docs.bfl.ai/quick_start/pricing HTTP 200，可见章节有 FLUX 3 Image 与 FLUX 3 Image Klein 按分辨率计价，抓到的正文里没有 3.1 的 $0.015 / $0.030。https://flux-tools.bfl.ai/image-studio 本环境 GET 为 HTTP 429，没有读到页面正文，因此不放进来源链接。预览用博文头图 https://bfl.ai/blog/flux-3-1/hero-collage.webp （HTTP 200，2400×1600，已是 3:2），等比缩到 1200×800 WebP，没有裁切。未调用 API，未生成或编辑图片，未下载权重。",
+      "verifyLogEn": "2026-12-04: https://bfl.ai/blog/flux-3-1 HTTP 200, header December 3, 2026. Headline: FLUX 3.1 Image is the fastest frontier image model in the world. Generate and edit images in 3 seconds. 1 MP in 3 seconds to 16 MP in under 15 seconds. Third-party Elo rankings, up 14 places from FLUX 3 Image and above Nano Banana 2.1. fast $0.015 per image at 1 MP; quality $0.030 per image at 1 MP; input images included in both prices. Mask, hex, and bounding-box examples are still on the page, including Make the seat bright yellow and #0f0787. Deep customization: companies can license FLUX weights and fine-tune them. Availability: available today in Image Studio and through the BFL API. https://docs.bfl.ai/flux_3_1/flux31_image_overview HTTP 200. The overview says up to 4K, painted masks, up to 10 reference images, bounding boxes, and grounding. The quickstart POSTs to https://api.bfl.ai/v1/flux-3.1-image . The banner at the top says FLUX 3 Image Klein, designed for image editing, fast and customizable with open weights. https://docs.bfl.ai/quick_start/pricing HTTP 200. Visible sections price FLUX 3 Image and FLUX 3 Image Klein by resolution; the fetched text does not list 3.1 at $0.015 / $0.030. A GET of https://flux-tools.bfl.ai/image-studio from this environment returned HTTP 429, so the page body was not read and the URL is not a source link. The preview uses the blog hero https://bfl.ai/blog/flux-3-1/hero-collage.webp (HTTP 200, 2400×1600, already 3:2), scaled to a 1200×800 WebP, not cropped. The API was not called, no image was generated or edited, and no weights were downloaded.",
+      "relatedCaseIds": [],
+      "relatedModelIds": [
+        "flux-3-image-klein"
+      ],
+      "previewImage": "/previews/flux-3-1-image.webp",
+      "previewCredit": "官方博文头图拼贴，原图已是 3:2，等比缩到 1200×800，没有裁切。",
+      "previewCreditEn": "Official blog hero collage, already 3:2, scaled to 1200×800, not cropped.",
+      "featured": false,
+      "stars": 3
+    },
     {
       "id": "gpt-6-2-astra-sol",
       "slug": "gpt-6-2-astra-sol",
@@ -1216,7 +1282,10 @@
       "previewImage": "/previews/flux-3-image-klein.webp",
       "previewCredit": "预览：实拍 bfl.ai 官方模型页首屏",
       "previewCreditEn": "Preview: capture of the official model page on bfl.ai, above the fold",
-      "featured": false
+      "featured": false,
+      "relatedModelIds": [
+        "flux-3-1-image"
+      ]
     },
     {
       "id": "thx-01",

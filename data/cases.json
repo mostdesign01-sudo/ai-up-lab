@@ -1,6 +1,355 @@
 {
   "cases": [
     {
+      "id": "claude-personal-finance",
+      "slug": "claude-personal-finance",
+      "title": "Claude Personal Finance：连上账户，用日常的话问自己的钱",
+      "titleEn": "Claude Personal Finance: connect accounts and ask about your money in plain language",
+      "kind": "tool",
+      "hook": "连上银行账户，用日常的话问余额和花到哪。",
+      "hookEn": "Connect accounts and ask about balances and spending in plain language.",
+      "summary": "Claude 的 Personal Finance 让你连上自己的银行、信用卡、贷款和投资账户，用日常的话问余额和开销。官方文章（https://claude.com/resources/articles/introducing-personal-finance-in-claude ，页面日期 November 5, 2026）写：答案来自你连上的账户的余额和交易；访问是只读的，不能转账、管理或投资；没有广告或赞助推荐，Claude 也不提供自己的信用卡、贷款或储蓄账户。文章写测试版本周起在美国的 Pro、Max、Ultra 上逐步开放。帮助中心（https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude ）写得更具体：仅美国，Pro、Max、Ultra；网页、Claude Desktop、iOS 和 Android 上可见；Free、Team、Enterprise 没有；正在逐步开放，侧栏里可能还看不到。连接走 Plaid，由你自己登录银行，Claude 不索取、也看不到银行密码。你选中的账户，Claude 能看到银行名、账户名、类型和末四位、余额和信用额度，以及最多 24 个月（文章写作 up to two years）的交易。帮助中心还写：贷款和信用卡可以读到利率、账单余额、还款日和是否逾期等；投资和退休账户可以读到交易以及持仓的名称、数量、价格、价值和成本。若银行把完整账号写进账户名或交易说明，Claude 可能在那里看到；Plaid 本身只给末几位，通常是四位。最多连 16 家银行。Personal Finance 枢纽里的对话，官方写不用于训练模型；枢纽以外仍按你的隐私设置。解开连接后 Claude 不再读取，帮助中心还写可以在 my.plaid.com 断开。文章里的例子包括 “Where did my money go this month?”、按类别看开销、发薪前还剩多少、重复扣款、解释 APR，以及周支出图、到期日历和你自己选数字的看板。帮助中心另举了 “Where did my money go last month?” 和 “Which subscriptions am I paying for?”。官方写它不是用来给投资建议的，Claude 会出错，重要数字要跟银行核对；帮助中心补充余额可能晚一两天，同一账户若用两次登录连上可能被算两次。适合想在一个地方用白话看自己账的人。本库没有连接任何银行或卡，没有登录 Claude 或 Anthropic，没有使用 Plaid，也没有向它提问。",
+      "summaryEn": "Personal Finance in Claude lets you connect your own bank, card, loan, and investment accounts and ask about balances and spending in everyday language. The official article (https://claude.com/resources/articles/introducing-personal-finance-in-claude , page date November 5, 2026) says answers come from the balances and transactions of accounts you connect; access is read-only and cannot move, manage, or invest money; there are no ads or sponsored recommendations, and Claude does not offer its own credit cards, loans, or savings accounts. The article says the beta starts rolling out this week on Pro, Max, and Ultra in the US. The Help Center (https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude ) is more specific: US only, on Pro, Max, and Ultra; visible on the web, Claude Desktop, iOS, and Android; not on Free, Team, or Enterprise; rolling out gradually, so it may not be in the sidebar yet. Connection goes through Plaid. You sign in to the bank yourself, and Claude does not ask for or see the bank password. For the accounts you choose, Claude can see the bank name, account name, type, and last four digits, balances and credit limits, and up to 24 months of transactions (the article says up to two years). The Help Center also says it can read loan and card details such as interest rates, statement balances, due dates, and whether a payment is overdue, and for investment and retirement accounts the transactions plus each holding’s name, quantity, price, value, and cost. If a bank writes a full account number into an account name or a transaction description, Claude may see it there; Plaid itself gives only the last few digits, usually four. You can link up to 16 banks. Chats in the Personal Finance hub are not used to train models, the vendor says; anything shared outside the hub follows your privacy settings. Unlinking stops access, and the Help Center also says you can disconnect Claude at my.plaid.com. Examples on the article include “Where did my money go this month?”, spending by category, what is left before payday, duplicate charges, an APR explanation, and a weekly spending chart, a calendar of what is due, or a dashboard of numbers you choose. The Help Center adds “Where did my money go last month?” and “Which subscriptions am I paying for?”. The vendor says it is not designed to give investment advice, Claude can make mistakes, and important figures should be checked with the bank. The Help Center adds that balances can be a day or two old, and an account linked through two logins may be counted twice. For someone who wants one place to ask about their own accounts in plain language. This library did not connect any bank or card, did not sign in to Claude or Anthropic, did not use Plaid, and did not ask it a question.",
+      "categories": [
+        "finance"
+      ],
+      "role": "Personal finance",
+      "sourceUrl": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "secondaryUrls": [
+        "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude",
+        "https://www.anthropic.com/legal/privacy",
+        "https://my.plaid.com"
+      ],
+      "previewImage": "/previews/claude-personal-finance.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "stars": 3,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "连接银行、信用卡、贷款或投资账户，或在 Plaid 里登录银行之前，需要你自己批准。本库没有代为连接，没有登录 Claude，也没有使用 Plaid。",
+      "approvalBoundaryEn": "Connecting a bank, card, loan, or investment account, or signing in to a bank through Plaid, needs your own approval. This library did not connect an account, did not sign in to Claude, and did not use Plaid.",
+      "connectors": [
+        "Plaid",
+        "Claude"
+      ],
+      "publishedAt": "2026-11-05",
+      "updatedAt": "2026-12-04T01:14:25Z",
+      "qualityNote": "收录理由：把多个账户的只读数据放在一处，用日常的话问余额和开销，不用逐个打开银行应用。边界以官方文章和帮助中心为准：美国境内 Pro、Max、Ultra 的测试版，网页、桌面和手机可见，Free、Team、Enterprise 没有，侧栏可能还没出现。只能读，不能转账、管理或投资，也不是用来给投资建议的。登录发生在 Plaid，Claude 看不到银行密码。帮助中心写最多 16 家银行、交易最多 24 个月；完整账号若被银行写进名称或说明，可能被看到。枢纽里的对话官方写不用于训练；解开后停止读取。余额可能晚一两天，数字要自己跟银行对。文章页可见日期是 November 5, 2026，正文仍写测试版本周开放，本条没有把这句话改成另一周。本库没有连接任何账户，没有登录 Claude 或 Anthropic，没有使用 Plaid，也没有提问。",
+      "qualityNoteEn": "Why listed: read-only data from several accounts in one place, so you can ask about balances and spending in everyday language instead of opening each banking app. Limits follow the official article and Help Center: a US beta on Pro, Max, and Ultra, on the web, desktop, and mobile; not on Free, Team, or Enterprise; it may not be in the sidebar yet. Read-only: it cannot move, manage, or invest money, and it is not designed to give investment advice. Sign-in happens at Plaid, and Claude does not see the bank password. The Help Center says up to 16 banks and up to 24 months of transactions; a full account number can be visible if the bank writes it into a name or description. Hub chats are not used for training, the vendor says; unlinking stops access. Balances can lag by a day or two, and important figures need a check against the bank. The article page shows November 5, 2026, and the body still says the beta starts rolling out this week; this entry does not redate that sentence. This library did not connect any account, did not sign in to Claude or Anthropic, did not use Plaid, and did not ask a question.",
+      "verifyLog": "2026-12-04：文章 https://claude.com/resources/articles/introducing-personal-finance-in-claude HTTP 200。可见侧栏日期 November 5, 2026；meta article:published_time 与 JSON-LD BlogPosting datePublished 均为 2026-11-05。正文仍写 Personal Finance starts rolling out in beta this week, on the Pro, Max, and Ultra plans in the US；只读；不能 move, manage, or invest；no ads or sponsored recommendations；不提供自己的信用卡、贷款或储蓄账户；Plaid，你自己登录银行，Claude doesn't ask for or see your bank password；银行名、账户名、类型、末四位、余额和信用额度、up to two years of transactions；枢纽对话 aren't used to train our models；unlink 后不再看到数据。页内例子含 Where did my money go this month?、类别、发薪前剩余、重复扣款、APR，以及 weekly spending chart / calendar of what's due / dashboard。文章里的美元数字是页面上的举例，没有写入正文。帮助中心链接在文章里是 https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude ，跟随重定向后为 https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude ，HTTP 200，标题 Use Personal Finance in Claude。帮助中心写 US only；Pro、Max、Ultra；web、Desktop、iOS、Android；不是 Free、Team、Enterprise；gradually，might not see it yet；只能读；Plaid；最多 16 家银行；24 months of transactions；贷款、信用卡、投资和退休账户的可读字段；完整账号可能出现在名称或说明里；枢纽对话不用于训练；my.plaid.com 可断开（该地址 HTTP 200，本库没有登录）；余额可能晚一两天；两次登录可能算两次；isn't designed to give investment advice。HN https://news.ycombinator.com/item?id=50754549 页面 HTTP 200；Algolia https://hn.algolia.com/api/v1/items/50754549 HTTP 200，标题 Personal Finance in Claude，points 30，created_at 2026-12-04T00:23:05.000Z，author alwillis，直接子评论 19。点数只记在这里。预览为 headless Chrome 打开文章页的视口截图，1200×800 WebP，没有拉伸。未登录 Claude，未连接 Plaid，未向任何银行提交凭证。",
+      "verifyLogEn": "2026-12-04: article https://claude.com/resources/articles/introducing-personal-finance-in-claude HTTP 200. Visible sidebar date November 5, 2026; meta article:published_time and JSON-LD BlogPosting datePublished are both 2026-11-05. The body still says the beta starts rolling out this week on Pro, Max, and Ultra in the US; read-only; cannot move, manage, or invest; no ads or sponsored recommendations; no credit cards, loans, or savings accounts of its own; Plaid, you sign in to the bank, Claude does not ask for or see the bank password; bank name, account name, type, last four, balances and credit limits, up to two years of transactions; hub chats are not used to train models; unlinking stops access. On-page examples include Where did my money go this month?, categories, what is left before payday, duplicate charges, APR, and a weekly chart, due calendar, or dashboard. Dollar figures on the page are that illustration and are not in the entry body. The article links https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude , which redirects to https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude , HTTP 200, title Use Personal Finance in Claude. The Help Center says US only; Pro, Max, and Ultra; web, Desktop, iOS, and Android; not Free, Team, or Enterprise; gradual, you might not see it yet; read-only; Plaid; up to 16 banks; 24 months of transactions; readable loan, card, investment, and retirement fields; a full account number may appear in a name or description; hub chats are not used for training; disconnect at my.plaid.com (that URL HTTP 200; not signed in); balances can be a day or two old; two logins may double-count; not designed to give investment advice. HN https://news.ycombinator.com/item?id=50754549 page HTTP 200; Algolia https://hn.algolia.com/api/v1/items/50754549 HTTP 200, title Personal Finance in Claude, 30 points, created_at 2026-12-04T00:23:05.000Z, author alwillis, 19 direct children. The point count stays here. Preview is a headless Chrome viewport screenshot of the article, a 1200×800 WebP, not stretched. Did not sign in to Claude, did not connect Plaid, and did not submit bank credentials.",
+      "landing": {
+        "what": "Claude 里的一个只读理财入口。你通过 Plaid 自己登录银行，把选中的账户交给 Claude 读，然后用白话问这个月钱去哪了、发薪前还剩多少、有没有重复扣款。它不是转账工具，也不是 Claude 自己的信用卡或储蓄产品。文章页写着 November 5, 2026；帮助中心补充了贷款和投资账户也能连，以及美国以外、Free、Team、Enterprise 不在这次范围内。",
+        "whatEn": "A read-only money section inside Claude. You sign in to your bank yourself through Plaid, choose which accounts Claude may read, and ask in plain language where the money went this month, what is left before payday, or whether a charge hit twice. It is not a transfer tool, and it is not a Claude credit card or savings account. The article page is dated November 5, 2026. The Help Center adds that loan and investment accounts can be linked, and that this rollout is not for outside the US or for Free, Team, or Enterprise.",
+        "steps": [
+          {
+            "title": "先读官方文章里的范围",
+            "titleEn": "Read the scope on the official article",
+            "body": "文章说明它回答的是你连上的账户，只读，不能动钱，也没有广告或 Claude 自己的信贷产品。页面日期是 November 5, 2026，正文写测试版在美国的 Pro、Max、Ultra 上开放。本库没有登录。",
+            "bodyEn": "The article says answers come from accounts you connect, access is read-only, it cannot move money, and there are no ads or Claude-branded credit products. The page date is November 5, 2026, and the body says the beta is on Pro, Max, and Ultra in the US. This library did not sign in.",
+            "links": [
+              {
+                "href": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+                "label": "官方文章：Introducing Personal Finance in Claude",
+                "labelEn": "Official article: Introducing Personal Finance in Claude"
+              }
+            ]
+          },
+          {
+            "title": "再读帮助中心的设置和能看到什么",
+            "titleEn": "Then read the Help Center on setup and access",
+            "body": "帮助中心写了侧栏里打开 Personal Finance、用 Plaid 连账户、最多 16 家银行、可读字段，以及如何解开。它也写了不在 Free、Team、Enterprise，而且你可能还看不到入口。本库没有按这些步骤连接账户。",
+            "bodyEn": "The Help Center describes opening Personal Finance in the sidebar, linking accounts with Plaid, the 16-bank limit, what can be read, and how to unlink. It also says the feature is not on Free, Team, or Enterprise, and that you might not see it yet. This library did not follow those steps or connect an account.",
+            "links": [
+              {
+                "href": "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude",
+                "label": "帮助中心：Use Personal Finance in Claude",
+                "labelEn": "Help Center: Use Personal Finance in Claude"
+              },
+              {
+                "href": "https://www.anthropic.com/legal/privacy",
+                "label": "Anthropic 隐私政策",
+                "labelEn": "Anthropic privacy policy"
+              }
+            ]
+          },
+          {
+            "title": "真要连接时，在 Plaid 里自己登录银行",
+            "titleEn": "If you do connect, sign in to the bank yourself at Plaid",
+            "body": "官方写 Claude 不向你要银行密码。断开可以在 Claude 里解开，帮助中心也指向 my.plaid.com。连接会把余额、额度和最多约两年的交易交给 Claude 读。本库没有打开 Plaid 的登录，也没有提交任何银行凭证。",
+            "bodyEn": "The vendor says Claude does not ask you for the bank password. You can unlink inside Claude, and the Help Center also points to my.plaid.com. Connecting gives Claude balances, limits, and up to about two years of transactions to read. This library did not open a Plaid sign-in and did not submit any bank credentials.",
+            "links": [
+              {
+                "href": "https://my.plaid.com",
+                "label": "Plaid：断开已连接的应用（my.plaid.com）",
+                "labelEn": "Plaid: disconnect a connected app (my.plaid.com)"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "本库没有连接银行或卡，没有登录 Claude 或 Anthropic，没有使用 Plaid，也没有把任何账本交给它。",
+            "textEn": "This library did not connect a bank or card, did not sign in to Claude or Anthropic, did not use Plaid, and did not hand it any ledger."
+          },
+          {
+            "text": "帮助中心写仅美国的 Pro、Max、Ultra 测试版，Free、Team、Enterprise 没有，并且可能还没出现在你的侧栏。不要把它写成其他国家或其他方案已经可用。",
+            "textEn": "The Help Center says a US beta on Pro, Max, and Ultra only, not Free, Team, or Enterprise, and that it may not be in your sidebar yet. Do not read this as availability in other countries or on other plans."
+          },
+          {
+            "text": "只能读。不能转账、管理或投资，也不是投资建议。Claude 会出错，余额可能晚一两天，重要数字要跟银行自己的应用或对账单核对。",
+            "textEn": "Read-only. It cannot move, manage, or invest money, and it is not investment advice. Claude can be wrong, balances can lag by a day or two, and important figures should be checked in the bank’s own app or statements."
+          },
+          {
+            "text": "可读范围包括末四位、余额、额度和最多 24 个月交易；贷款和投资账户还有利率、还款和持仓。银行若把完整账号写进名称或说明，Claude 可能看到。分享出去的对话链接和 artifact 可能带上这些数字。",
+            "textEn": "What it can read includes the last four digits, balances, limits, and up to 24 months of transactions, plus rates, payments, and holdings on loan and investment accounts. A full account number can show up if the bank writes it into a name or description. A shared chat link or artifact can include those figures."
+          }
+        ],
+        "previewCredit": "官方文章页首屏，视口 1200×800（3:2），没有拉伸。",
+        "previewCreditEn": "Top of the official article page, viewport 1200×800 (3:2), not stretched."
+      }
+    },
+    {
+      "id": "lm-studio-bionic",
+      "slug": "lm-studio-bionic",
+      "title": "LM Studio Bionic：给开放模型用的独立 agent 应用，可接 Gmail、日历和网盘",
+      "titleEn": "LM Studio Bionic: a separate agent app for open models, with Gmail, Calendar, and Drive",
+      "kind": "tool",
+      "hook": "开放模型的 agent 应用，可接 Gmail、日历和网盘。",
+      "hookEn": "An agent app for open models that connects Gmail, Calendar, and Drive.",
+      "summary": "Bionic 是 LM Studio 之外的另一个应用。文档（https://lmstudio.ai/docs/bionic ）称它是为开放模型做的 AI agent，用来做真实工作，包括编程、研究和处理文档与文件。一次会话可以用三种模型：本机模型、LM Studio Secure Cloud 上的前沿开放模型（厂商称 Zero Data Retention），或经 LM Link 使用另一台设备上的远程模型。它不是「只是一个本地聊天窗口」，下载页虽然写了 Natively local，文档同时写了云和 LM Link。2026-12-03 的 1.2.4 更新日志（https://lmstudio.ai/changelog/bionic-v1.2.4 ）列出 Gmail、Google Drive 和 Google Calendar 连接器；同一条还写了界面翻译，其中包含 Gmail drafts 的译文字符串，这不是在说邮件只能存草稿，日志也没有写 send。同一天 LM Studio 的帖子写：现在可以把 Gmail、Google Calendar 和 Google Drive 接到 Bionic，让 agent 帮忙管理收件箱、订会议、找文件；敏感工作用本地模型，需要更多算力时用他们的云模型。该帖的回复写每个会话有确认对话框。9to5Mac 同日的报道把更具体的例子算在 LM Studio 头上：起草并发送 Gmail、查日历空档后订会议并发邀请、在 Drive 里查找、编辑、整理和分享；并写路径是 Bionic 设置里的 Connectors，由用户登录要连接的 Google 账号，以及官方且经过审计的 Google OAuth、连接器不经 LM Studio 的服务器。这些「发送、编辑、分享、设置路径、OAuth、不经其服务器」没有出现在这次打开的更新日志或 Bionic 欢迎页上，只按 9to5Mac 的转述记。文档导航里没有单独的连接器章节。下载页是 https://lmstudio.ai/download 。本库没有下载或安装 Bionic，没有登录，没有完成 Google 授权，没有发信，也没有创建日历事件。",
+      "summaryEn": "Bionic is a separate app from LM Studio. The docs (https://lmstudio.ai/docs/bionic ) call it the AI agent designed for open models, for real work including coding, research, and documents and files. A session can use three kinds of models: a local model, a frontier open model in LM Studio Secure Cloud (the vendor says Zero Data Retention), or a remote model on another device through LM Link. It is not “just a local chat window.” The download page says natively local, while the docs also describe cloud and LM Link. The 1.2.4 changelog of 2026-12-03 (https://lmstudio.ai/changelog/bionic-v1.2.4 ) lists Gmail, Google Drive, and Google Calendar connectors. The same note mentions UI translations, including strings for Gmail drafts; that is not a statement that mail can only be drafted, and the changelog does not say send. LM Studio’s post the same day says you can connect Gmail, Google Calendar, and Google Drive to Bionic and have agents help manage your inbox, book meetings, and find files; use local models for the most sensitive workloads and their cloud models when you need more power. A reply on that post says you get confirmation dialogs per session. 9to5Mac’s same-day article attributes more specific examples to LM Studio: draft and send from Gmail, check calendar availability then book a meeting and send the invite, and find, edit, organize, and share files in Drive. It also describes the path as Connectors in Bionic settings, where you sign in to the Google accounts you want, plus an official audited Google OAuth integration and connectors that do not route data through LM Studio’s servers. Those details — send, edit, share, the settings path, OAuth, and not routing through their servers — were not on the changelog or the Bionic welcome page opened here, and are recorded only as 9to5Mac’s account. The docs nav has no separate connectors section. The download page is https://lmstudio.ai/download . This library did not download or install Bionic, did not sign in, did not complete Google authorization, did not send mail, and did not create a calendar event.",
+      "categories": [
+        "engineering",
+        "coding",
+        "automation"
+      ],
+      "role": "Open-model agent",
+      "sourceUrl": "https://lmstudio.ai/changelog/bionic-v1.2.4",
+      "secondaryUrls": [
+        "https://lmstudio.ai/docs/bionic",
+        "https://lmstudio.ai/download",
+        "https://x.com/lmstudio/status/2128517961203818618",
+        "https://x.com/lmstudio/status/2128561599631819113",
+        "https://9to5mac.com/2026/12/03/lm-studio-brings-gmail-google-calendar-and-drive-integration-to-its-agentic-ai-app/"
+      ],
+      "previewImage": "/previews/lm-studio-bionic.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "stars": 3,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "安装 Bionic、连接 Google 账号，或让它发信、订会议、改动网盘文件之前，需要你自己批准。本库没有安装，没有登录，没有完成 Google 授权，没有发信或创建日程。",
+      "approvalBoundaryEn": "Installing Bionic, connecting a Google account, or letting it send mail, book a meeting, or change Drive files needs your own approval. This library did not install it, did not sign in, did not complete Google authorization, and did not send mail or create an event.",
+      "connectors": [
+        "Gmail",
+        "Google Calendar",
+        "Google Drive",
+        "LM Link"
+      ],
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-04T01:14:25Z",
+      "qualityNote": "收录理由：这是给开放模型做代理工作的独立应用，1.2.4 起可以连接 Gmail、Google 日历和 Google 云端硬盘。产品说明以文档为准：编程、研究、文档和文件；会话可以是本机、厂商所称的 Secure Cloud（Zero Data Retention），或经 LM Link 的远程模型。连接器以更新日志和 LM Studio 当天的帖子为准：管理收件箱、订会议、找文件，以及每个会话的确认对话框。日志里的 Gmail drafts 是翻译条目，不是「只能存草稿」，也没有写成发送。9to5Mac 另写了发送邮件、发出邀请、编辑和分享文件、设置里的 Connectors、OAuth，以及数据不经过 LM Studio 服务器；这些没有在这次打开的日志和欢迎页上看到，不当成文档原句。没有写价格、配额或地区限制，因为这几页没有给出这些数字。本库没有下载或安装，没有登录，没有完成 Google 授权，没有发信，也没有创建日历事件。",
+      "qualityNoteEn": "Why listed: a separate app for agent work with open models, and 1.2.4 adds Gmail, Google Calendar, and Google Drive connectors. The product description follows the docs: coding, research, and documents and files; a session can be local, LM Studio Secure Cloud (the vendor says Zero Data Retention), or remote through LM Link. The connectors follow the changelog and LM Studio’s post that day: manage the inbox, book meetings, find files, and confirmation dialogs per session. Gmail drafts in the changelog is a translation item, not “drafts only,” and the changelog does not say send. 9to5Mac additionally describes sending mail, sending invites, editing and sharing files, Connectors in settings, OAuth, and data not passing through LM Studio’s servers. Those lines were not on the changelog or welcome page opened here, and are not treated as sentences from the docs. No price, quota, or region is stated, because these pages did not give those figures. This library did not download or install it, did not sign in, did not complete Google authorization, did not send mail, and did not create a calendar event.",
+      "verifyLog": "2026-12-04：https://lmstudio.ai/changelog/bionic-v1.2.4 HTTP 200，页上日期 December 3, 2026。条目首条为 Gmail, Google Drive, and Google Calendar connectors。另有 Additional translations for file transfers, Gmail drafts, image navigation, and runtime settings，以及 Remote model, runtime, and local API server management over LM Link。没有 send 这个词。https://lmstudio.ai/docs/bionic HTTP 200。正文：Introducing Bionic, the AI agent designed for open models；the AI agent for getting real work done with open models, including coding, research, and complex work with documents and files；会话三种：Frontier open models running in LM Studio Secure Cloud with Zero Data Retention、Local models、Remote models through LM Link；Bionic is a new, separate app from LM Studio。该页导航没有 connectors 章节。探测 https://lmstudio.ai/docs/bionic/connectors 、/agent/connectors、/google、/integrations 均为 HTTP 404，未写入链接。https://lmstudio.ai/download HTTP 200，有 Download Bionic for Linux，文案 An agent made for open models. Natively local. Built for creativity, work, and code。同页 LM Studio 安装包版本写 0.4.29，与 Bionic 1.2.4 不是同一个版本号，正文不把 0.4.29 当成 Bionic 的版本。官方帖 https://x.com/lmstudio/status/2128517961203818618 ，作者 @lmstudio，created_at 2026-12-03T15:53:22.000Z，全文：You can now connect your Gmail, Google Calendar, and Google Drive to Bionic! Get your agents to help you manage your inbox, book meetings, and find files. Use local models for your most sensitive workloads, and our cloud models when you need more power. 回复 https://x.com/lmstudio/status/2128561599631819113 ，2026-12-03T18:46:46.000Z：You get confirmation dialogs per-session。9to5Mac https://9to5mac.com/2026/12/03/lm-studio-brings-gmail-google-calendar-and-drive-integration-to-its-agentic-ai-app/ HTTP 200，作者 Marcus Mendes，Dec 3 2026。文中把 Draft and send emails、books the meeting and sends the invite、edit, organize, and share 写成 from LM Studio，并写 Settings > Connectors、official and audited Google OAuth、connectors don’t route data through the company’s servers。这些句子只记为该文的转述。预览为 headless Chrome 打开文档页的视口截图，1200×800 WebP，没有拉伸。未下载安装包，未登录，未做 Google OAuth，未发信，未创建日程。",
+      "verifyLogEn": "2026-12-04: https://lmstudio.ai/changelog/bionic-v1.2.4 HTTP 200, page date December 3, 2026. The first bullet is Gmail, Google Drive, and Google Calendar connectors. Another bullet is additional translations for file transfers, Gmail drafts, image navigation, and runtime settings, plus remote model, runtime, and local API server management over LM Link. The word send is not there. https://lmstudio.ai/docs/bionic HTTP 200. Body: Introducing Bionic, the AI agent designed for open models; the AI agent for getting real work done with open models, including coding, research, and complex work with documents and files; three session options: frontier open models in LM Studio Secure Cloud with Zero Data Retention, local models, and remote models through LM Link; Bionic is a new, separate app from LM Studio. That page’s nav has no connectors section. Probes of https://lmstudio.ai/docs/bionic/connectors , /agent/connectors, /google, and /integrations were HTTP 404 and are not linked. https://lmstudio.ai/download HTTP 200, with Download Bionic for Linux and the line An agent made for open models. Natively local. Built for creativity, work, and code. The same page lists LM Studio installers as 0.4.29, which is not Bionic’s 1.2.4, so 0.4.29 is not used as Bionic’s version. Official post https://x.com/lmstudio/status/2128517961203818618 by @lmstudio, created_at 2026-12-03T15:53:22.000Z. Text: You can now connect your Gmail, Google Calendar, and Google Drive to Bionic. Get your agents to help you manage your inbox, book meetings, and find files. Use local models for your most sensitive workloads, and our cloud models when you need more power. Reply https://x.com/lmstudio/status/2128561599631819113 at 2026-12-03T18:46:46.000Z: You get confirmation dialogs per-session. 9to5Mac https://9to5mac.com/2026/12/03/lm-studio-brings-gmail-google-calendar-and-drive-integration-to-its-agentic-ai-app/ HTTP 200, Marcus Mendes, Dec 3 2026. It attributes draft and send, book the meeting and send the invite, and edit, organize, and share to LM Studio, and describes Settings > Connectors, an official audited Google OAuth integration, and connectors that do not route data through the company’s servers. Those sentences are recorded only as that article’s account. Preview is a headless Chrome viewport screenshot of the docs page, a 1200×800 WebP, not stretched. The installer was not downloaded, no sign-in, no Google OAuth, no mail sent, no event created.",
+      "landing": {
+        "what": "LM Studio 旁边的另一个应用，文档把它定义为面向开放模型的 agent，而不是普通聊天壳。1.2.4 才把 Gmail、Google 日历和 Google 云端硬盘加进来。官方帖子用的动词是管理收件箱、订会议、找文件，并说敏感任务用本地模型。发送邮件、发出邀请和改分享文件，只出现在 9to5Mac 对 LM Studio 的转述里。",
+        "whatEn": "A second app next to LM Studio. The docs define it as an agent for open models, not a plain chat shell. Version 1.2.4 is what adds Gmail, Google Calendar, and Google Drive. The vendor’s own post uses the verbs manage the inbox, book meetings, and find files, and says sensitive work stays on local models. Sending mail, sending an invite, and editing or sharing files appear only in 9to5Mac’s account of what LM Studio said.",
+        "steps": [
+          {
+            "title": "先看文档里它是什么",
+            "titleEn": "Read what the docs say it is",
+            "body": "文档写它是独立应用，一次会话可以选本机、Secure Cloud 或 LM Link。编程、研究和文档都在范围内。本库没有安装。",
+            "bodyEn": "The docs say it is a separate app, and a session can use a local model, Secure Cloud, or LM Link. Coding, research, and documents are in scope. This library did not install it.",
+            "links": [
+              {
+                "href": "https://lmstudio.ai/docs/bionic",
+                "label": "Bionic 文档",
+                "labelEn": "Bionic docs"
+              }
+            ]
+          },
+          {
+            "title": "再看 1.2.4 和官方帖子怎么写连接器",
+            "titleEn": "Then read how 1.2.4 and the official post describe the connectors",
+            "body": "更新日志列出三个 Google 连接器。官方帖子写管理收件箱、订会议、找文件，回复写每个会话有确认对话框。9to5Mac 的发送和设置路径是报道，不是这两页上的句子。",
+            "bodyEn": "The changelog lists the three Google connectors. The official post says manage the inbox, book meetings, and find files, and a reply says confirmation dialogs per session. 9to5Mac’s send wording and settings path are the article’s, not sentences on those two pages.",
+            "links": [
+              {
+                "href": "https://lmstudio.ai/changelog/bionic-v1.2.4",
+                "label": "Bionic 1.2.4 更新日志",
+                "labelEn": "Bionic 1.2.4 changelog"
+              },
+              {
+                "href": "https://x.com/lmstudio/status/2128517961203818618",
+                "label": "LM Studio 的连接器帖",
+                "labelEn": "LM Studio’s connector post"
+              }
+            ]
+          },
+          {
+            "title": "要从下载页安装，并自己完成 Google 登录",
+            "titleEn": "Install from the download page and sign in to Google yourself",
+            "body": "下载页提供 Bionic。连接 Google 账号、发信或订会议都要你自己做。本库没有下载安装包，没有登录，没有完成授权。",
+            "bodyEn": "The download page offers Bionic. Connecting a Google account, sending mail, or booking a meeting is yours to do. This library did not download the installer, did not sign in, and did not complete authorization.",
+            "links": [
+              {
+                "href": "https://lmstudio.ai/download",
+                "label": "LM Studio 下载页（含 Bionic）",
+                "labelEn": "LM Studio download page (includes Bionic)"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "本库没有下载或安装 Bionic，没有登录，没有完成 Google 授权，没有发信，也没有创建日历事件。",
+            "textEn": "This library did not download or install Bionic, did not sign in, did not complete Google authorization, did not send mail, and did not create a calendar event."
+          },
+          {
+            "text": "更新日志和官方帖没有写 send。起草并发送、发出邀请、编辑和分享文件、Settings 里的 Connectors、OAuth 以及数据不经 LM Studio 服务器，来自 9to5Mac 的转述。",
+            "textEn": "The changelog and the official post do not say send. Draft-and-send, sending the invite, editing and sharing files, Connectors in Settings, OAuth, and data not passing through LM Studio’s servers come from 9to5Mac’s account."
+          },
+          {
+            "text": "文档把 Secure Cloud 的 Zero Data Retention 写成厂商说法。下载页的 Natively local 不表示它只有本地模型。这几页没有价格、配额或地区，本条也不写。",
+            "textEn": "The docs’ Zero Data Retention line for Secure Cloud is the vendor’s claim. Natively local on the download page does not mean the app is local-only. These pages state no price, quota, or region, and neither does this entry."
+          }
+        ],
+        "previewCredit": "官方 Bionic 文档页首屏，视口 1200×800（3:2），没有拉伸。",
+        "previewCreditEn": "Top of the official Bionic docs page, viewport 1200×800 (3:2), not stretched."
+      }
+    },
+    {
+      "id": "chatgpt-dots",
+      "slug": "chatgpt-dots",
+      "title": "ChatGPT Dots：能接下持续事务的主动个人助理",
+      "titleEn": "ChatGPT Dots: proactive assistants that can take on ongoing work",
+      "kind": "tool",
+      "hook": "能持续办事的主动个人助理，Plus 等方案现已更广可用。",
+      "hookEn": "A proactive assistant for ongoing tasks, now on Plus and wider plans.",
+      "summary": "Dots 是 ChatGPT 里的主动个人助理，可以接下持续的事务，而不是只回答一轮。它们不是 2026-12-02 才第一次出现：当天的官方帖（https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ ）写 Since introducing dots in September，链接到更早的介绍（https://openai.com/index/introducing-dots/ ）。这篇帖子讲的是可用范围扩大：全球的 Plus、Pro、Business Standard 和 Business Premium 都能用；ChatGPT Enterprise 默认开启；欧洲经济区、英国和瑞士也纳入。产品页（https://chatgpt.com/dots/ ）写 Plus、Pro、Business 和 Enterprise。帮助中心（https://help.openai.com/en/articles/20001530-getting-started-with-your-dot ）加了限制：Plus 和 Pro 面向 18 岁及以上、在支持的地区，包括欧洲经济区、英国和瑞士；Business Standard 和 Premium 还要看工作区是否符合；Standard 席位在业务工作区里可以建一个个人 dot；Enterprise、Edu 和 Healthcare 的合格工作区一般可用，帮助中心写 2026-11-18 之前是管理员开启的预览，从那天起默认可用、管理员可以退出；数据或推理驻留在阿联酋的工作区不可用。帖子里的例子都是官方举例，不是本库试出来的：盯着账单涨价、降价后在你批准才去要退款或价差、找房子、排班冲突、跨邮件 / Slack / Teams / 会议记录的跟进、每个工作日早上根据日历和近期消息做简报并先起草一件事。帖子还写了手机上的更新：可以把常用功能钉在标签栏，More 里看其余功能；dot 的云电脑登录网站更顺；经你批准可以用个人 1Password 或 ChatGPT 密码管理器里保存的登录；ChatGPT Wallet 由 American Express、Chase、Mastercard 和 Visa 合作，每笔购买要你批准，卡号对 dot 和商家都不可见，Wallet 面向美国的 Plus 和 Pro。可以在 ChatGPT 或 Slack 里找到它，在 ChatGPT 或 Apple CarPlay 里打电话，符合条件的 Pro 可以用 iMessage 或 RCS 发短信。自己的邮箱地址帖子写的是即将推出，会议里帮忙也还在做，不是已经上线。可以连接 Google、Microsoft 或 iCloud 的邮件和日历，以及 Google Drive。帮助中心写可以在桌面版把 dot 连到 Slack，也可以连个人邮箱；启动时还不能给它一个独立邮箱。帖子没有写 Plus 的月费，本条也不写。它写 Dots 包含在 Plus、Pro 和 Business 里，并暂时提高了用量；Enterprise 在 2027-01-13 之前不另收费，2027-01-14 起开始计费；dot 开到 ChatGPT Work 或 Codex 里的线程仍按原有用量和费率。帮助中心同样写 Plus 已包含 dot，每日上限暂时提高、以后可能下调。本库没有登录 ChatGPT，没有创建或配置 dot，没有连接 Gmail、Google、Microsoft 或 iCloud，也没有批准任何发信、订位、付款或登录。",
+      "summaryEn": "Dots are proactive personal assistants in ChatGPT that can take on ongoing work, not only a single reply. They did not appear for the first time on 2026-12-02. That day’s post (https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ ) says “Since introducing dots in September” and links the earlier introduction (https://openai.com/index/introducing-dots/ ). The post is about wider availability: globally on Plus, Pro, Business Standard, and Business Premium; on by default for ChatGPT Enterprise; and expanded to the EEA, the UK, and Switzerland. The product page (https://chatgpt.com/dots/ ) says Plus, Pro, Business, and Enterprise. The Help Center (https://help.openai.com/en/articles/20001530-getting-started-with-your-dot ) adds limits: Plus and Pro are for people 18 and older in supported regions, including the EEA, the UK, and Switzerland; Business Standard and Premium also depend on workspace eligibility; a Standard seat can create one personal dot in the business workspace; eligible Enterprise, Edu, and Healthcare workspaces generally have them. The Help Center says that through 2026-11-18 access was an admin-enabled preview, and from that date dots are on by default unless an admin opts out. Workspaces with UAE data or inference residency do not have them. Examples in the post are official examples, not tests run here: watching a bill go up, asking for a refund or price match only after you approve, apartment hunting, scheduling conflicts, follow-ups across email, Slack, Teams, and meeting notes, and a weekday morning brief from the calendar and recent messages that can start one draft. The post also describes a mobile update: pin favorite features to the tab bar and use the More tab for the rest; smoother sign-in on the dot’s cloud computer; with your approval, a login saved in a personal 1Password vault or ChatGPT’s Password Manager; ChatGPT Wallet, built with American Express, Chase, Mastercard, and Visa, where you approve every purchase and the card details stay hidden from both the dot and the business. Wallet is for Plus and Pro in the US. You can reach a dot in ChatGPT or Slack, call it in ChatGPT or through Apple CarPlay, and text it via iMessage or RCS if you are an eligible Pro user. Its own email address is described as coming soon, and help inside meetings is still being worked on, not shipped. You can connect email and calendar from Google, Microsoft, or iCloud, and add Google Drive. The Help Center says you can connect the dot to Slack from ChatGPT on desktop and connect a personal email account; at launch it cannot have its own standalone email address. The post does not state a Plus monthly price, and neither does this entry. It says dots are included with Plus, Pro, and Business, with temporarily extended usage. Enterprise has no additional charge through 2027-01-13, and billing begins on 2027-01-14. Threads a dot starts in ChatGPT Work or Codex still count toward existing allowances and rates. The Help Center likewise says Plus includes the dot, with a temporarily higher daily limit that may come down later. This library did not sign in to ChatGPT, did not create or configure a dot, did not connect Gmail, Google, Microsoft, or iCloud, and did not approve any mail, booking, payment, or sign-in.",
+      "categories": [
+        "daily-digest",
+        "automation"
+      ],
+      "role": "Personal assistant",
+      "sourceUrl": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "secondaryUrls": [
+        "https://chatgpt.com/dots/",
+        "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+        "https://openai.com/index/introducing-dots/",
+        "https://openai.com/security-and-privacy/dots-privacy/"
+      ],
+      "previewImage": "/previews/chatgpt-dots.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "stars": 3,
+      "hasMultiAgent": false,
+      "hasRoutine": true,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "需要已有的 ChatGPT 方案。连接邮箱、日历、网盘，或让它发信、订位、付款、登录网站之前，需要你自己批准。本库没有登录，没有创建 dot，没有连接账号，也没有批准任何动作。",
+      "approvalBoundaryEn": "You need an existing ChatGPT plan. Connecting mail, calendar, or files, or letting it send mail, book, pay, or sign in to a site, needs your own approval. This library did not sign in, did not create a dot, did not connect an account, and did not approve any action.",
+      "connectors": [
+        "Google",
+        "Microsoft",
+        "iCloud",
+        "Google Drive",
+        "Slack",
+        "Microsoft Teams",
+        "1Password"
+      ],
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-04T01:14:25Z",
+      "qualityNote": "收录理由：这是能接下持续事务的个人助理，12 月 2 日的帖子把它扩到 Plus，并写明 Pro、Business Standard、Business Premium，Enterprise 默认开启，以及欧洲经济区、英国和瑞士。不是当天首次发布，帖子自己写九月已经介绍过。例子（账单、批准后的退款、找房、排班、跨邮件和 Slack / Teams 的跟进、工作日早报）都是官方举例。帮助中心另外写了 18 岁、支持的地区、席位和工作区条件，以及阿联酋数据或推理驻留的工作区不可用；Enterprise 默认开启的时间，帮助中心写成 11 月 18 日起除非管理员退出。帖子没有 Plus 月费，本条不编。Wallet 按帖子写只在美国的 Plus 和 Pro。独立邮箱和会议中的协助，帖子写的是还没推出。本库没有登录 ChatGPT，没有创建或配置 dot，没有连接 Gmail、Google、Microsoft 或 iCloud，也没有批准发信、订位、付款或登录网站。",
+      "qualityNoteEn": "Why listed: a personal assistant that can take on ongoing work. The December 2 post extends it to Plus and names Pro, Business Standard, and Business Premium, with Enterprise on by default, plus the EEA, the UK, and Switzerland. It is not a first launch that day; the post says dots were introduced in September. The examples (bills, a refund only after approval, apartment hunting, scheduling, follow-ups across email and Slack or Teams, a weekday morning brief) are official examples. The Help Center adds 18 and older, supported regions, seat and workspace conditions, and no availability for workspaces with UAE data or inference residency. It dates the Enterprise default to November 18 unless an admin opts out. The post states no Plus monthly price, and none is invented here. Wallet, as the post describes it, is Plus and Pro in the US. A standalone email address and help during meetings are described as not shipped yet. This library did not sign in to ChatGPT, did not create or configure a dot, did not connect Gmail, Google, Microsoft, or iCloud, and did not approve mail, a booking, a payment, or a site login.",
+      "verifyLog": "2026-12-04：https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ HTTP 200，页眉日期 December 2, 2026。正文：Now with ChatGPT Plus；globally on Plus, Pro, Business Standard, and Business Premium；enabled by default on ChatGPT Enterprise；expanded to the EEA, the UK, and Switzerland；Since introducing dots in September，链接 https://openai.com/index/introducing-dots/ （HTTP 200，未把九月的功能表重写进本条）。官方例子包括账单上涨、降价后的退款或价差（ask me before starting a request）、找房、排班、跨 email / Slack / Teams / meeting notes 的跟进、Every weekday morning 的日历和近期消息简报。另写手机标签栏和 More、云电脑登录更顺、1Password 或 ChatGPT Password Manager、ChatGPT Wallet（American Express, Chase, Mastercard, Visa；你批准每笔；卡号对 dot 和商家不可见；Plus and Pro in the U.S.）。触达：ChatGPT 或 Slack，ChatGPT 或 Apple CarPlay 通话，符合条件的 Pro 用 iMessage 或 RCS。Soon, your dot will have its own email address。会议协助写 we’re also working on。连接：email and calendar from Google, Microsoft, or iCloud，以及 Google Drive。Enterprise：no additional charge through January 13, 2027，billing begins on January 14。脚注写 Work 和 Codex 线程仍按原有用量。https://chatgpt.com/dots/ HTTP 200，写 Available for Plus, Pro, Business, and Enterprise plans。https://help.openai.com/en/articles/20001530-getting-started-with-your-dot HTTP 200。帮助中心写 18 and older、supported regions including EEA, UK, and Switzerland；Business Standard and Premium subject to workspace eligibility；Standard seat one personal dot；Enterprise, Edu, and Healthcare generally available；admin preview through November 18, 2026，Starting November 18, 2026 on by default unless the admin opts out；not available for UAE data or inference residency；Plus includes the dot，temporarily raised daily limit that may go down；Enterprise no fee through January 13, 2027，billing January 14, 2027；桌面可连 Slack 和个人邮箱；at launch 不能有独立邮箱；设置入口写 Open chatgpt.com/dots in a desktop browser。https://openai.com/security-and-privacy/dots-privacy/ HTTP 200，帖子把它标成 dots Privacy Center，本条没有复述该页正文。预览用官方分享图（Contentful SEO card，1600×900），上下补边成 1200×800 WebP，没有裁切、没有拉伸。直接打开公告页的截图停在验证页，没有采用。未登录 ChatGPT，未创建 dot，未连接任何账号，未批准动作。",
+      "verifyLogEn": "2026-12-04: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ HTTP 200, header date December 2, 2026. Body: now with ChatGPT Plus; globally on Plus, Pro, Business Standard, and Business Premium; enabled by default on ChatGPT Enterprise; expanded to the EEA, the UK, and Switzerland; Since introducing dots in September, linking https://openai.com/index/introducing-dots/ (HTTP 200; that September feature list was not rewritten into this entry). Official examples include a rising bill, a refund or price match after you approve, apartment hunting, scheduling, follow-ups across email, Slack, Teams, and meeting notes, and an every-weekday-morning brief from the calendar and recent messages. Also a mobile tab bar and More tab, smoother sign-in on the cloud computer, 1Password or ChatGPT Password Manager, and ChatGPT Wallet (American Express, Chase, Mastercard, and Visa; you approve each purchase; card details stay hidden from the dot and the business; Plus and Pro in the US). Reach: ChatGPT or Slack, a call in ChatGPT or Apple CarPlay, and iMessage or RCS for eligible Pro users. Soon, your dot will have its own email address. In-meeting help is described as still being worked on. Connections: email and calendar from Google, Microsoft, or iCloud, plus Google Drive. Enterprise: no additional charge through January 13, 2027, billing begins January 14. The footnote says Work and Codex threads still use existing allowances. https://chatgpt.com/dots/ HTTP 200, Available for Plus, Pro, Business, and Enterprise plans. https://help.openai.com/en/articles/20001530-getting-started-with-your-dot HTTP 200. The Help Center says 18 and older, supported regions including the EEA, the UK, and Switzerland; Business Standard and Premium subject to workspace eligibility; one personal dot on a Standard seat; Enterprise, Edu, and Healthcare generally available; admin preview through November 18, 2026, and from November 18, 2026 on by default unless an admin opts out; not available for UAE data or inference residency; Plus includes the dot with a temporarily raised daily limit that may go down; Enterprise no fee through January 13, 2027, billing January 14, 2027; Slack and a personal email can be connected on desktop; at launch it cannot have a standalone email address; setup says open chatgpt.com/dots in a desktop browser. https://openai.com/security-and-privacy/dots-privacy/ HTTP 200. The post calls it the dots Privacy Center; this entry does not retell that page. The preview uses the official share image (Contentful SEO card, 1600×900), padded top and bottom to a 1200×800 WebP, not cropped and not stretched. A direct screenshot of the announcement stopped on a verification page and was not used. Did not sign in to ChatGPT, did not create a dot, did not connect an account, and did not approve an action.",
+      "landing": {
+        "what": "ChatGPT 里可以长期盯着一件事的助理。12 月 2 日的变化是 Plus 和更多方案、以及欧洲经济区、英国、瑞士能用，不是产品第一次发布。官方例子包括工作日早上的日程简报、跨邮件和聊天工具的跟进，以及要你点头才去办的退款。帮助中心把年龄、地区和工作区条件写得比公告更窄。",
+        "whatEn": "An assistant inside ChatGPT that can keep watching one job. The December 2 change is Plus and wider plans, plus the EEA, the UK, and Switzerland, not the first release. Official examples include a weekday morning brief, follow-ups across mail and chat tools, and a refund that waits for your approval. The Help Center draws the age, region, and workspace limits more tightly than the announcement.",
+        "steps": [
+          {
+            "title": "先读 12 月 2 日的范围，而不是把它当成首发",
+            "titleEn": "Read the December 2 scope, not a first launch",
+            "body": "帖子写 Plus、Pro、Business Standard、Business Premium，Enterprise 默认开启，并扩大到欧洲经济区、英国和瑞士。它同时写九月已经介绍过 Dots。本库没有登录。",
+            "bodyEn": "The post names Plus, Pro, Business Standard, and Business Premium, Enterprise on by default, and the expansion to the EEA, the UK, and Switzerland. It also says dots were introduced in September. This library did not sign in.",
+            "links": [
+              {
+                "href": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+                "label": "官方帖：Bringing dots to more people",
+                "labelEn": "Official post: Bringing dots to more people"
+              },
+              {
+                "href": "https://openai.com/index/introducing-dots/",
+                "label": "更早的介绍：Introducing dots",
+                "labelEn": "Earlier introduction: Introducing dots"
+              }
+            ]
+          },
+          {
+            "title": "用帮助中心核对谁能开、怎么开始",
+            "titleEn": "Check who can turn one on in the Help Center",
+            "body": "帮助中心写 18 岁及以上、支持的地区、工作区条件，以及在桌面浏览器打开 chatgpt.com/dots 开始设置。它也写了暂时提高的用量上限以后可能下调。本库没有创建 dot。",
+            "bodyEn": "The Help Center says 18 and older, supported regions, and workspace conditions, and says to open chatgpt.com/dots in a desktop browser to start setup. It also says the temporarily higher usage limit may come down later. This library did not create a dot.",
+            "links": [
+              {
+                "href": "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+                "label": "帮助中心：Getting started with your dot",
+                "labelEn": "Help Center: Getting started with your dot"
+              },
+              {
+                "href": "https://chatgpt.com/dots/",
+                "label": "ChatGPT Dots 产品页",
+                "labelEn": "ChatGPT Dots product page"
+              }
+            ]
+          },
+          {
+            "title": "连接账号和对外动作都留在你自己批准",
+            "titleEn": "Leave account connections and outward actions for your own approval",
+            "body": "帖子写可以连接 Google、Microsoft 或 iCloud 的邮件和日历，以及 Google Drive；发信、付款和网站登录要你批准。隐私说明在 Dots Privacy Center。本库没有连接任何账号，也没有批准任何动作。",
+            "bodyEn": "The post says you can connect email and calendar from Google, Microsoft, or iCloud, plus Google Drive. Sending mail, paying, and signing in to a site wait for your approval. Privacy notes are in the Dots Privacy Center. This library did not connect an account and did not approve an action.",
+            "links": [
+              {
+                "href": "https://openai.com/security-and-privacy/dots-privacy/",
+                "label": "Dots Privacy Center",
+                "labelEn": "Dots Privacy Center"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "本库没有登录 ChatGPT，没有创建或配置 dot，没有连接 Gmail、Google、Microsoft 或 iCloud，也没有批准发信、订位、付款或登录网站。",
+            "textEn": "This library did not sign in to ChatGPT, did not create or configure a dot, did not connect Gmail, Google, Microsoft, or iCloud, and did not approve mail, a booking, a payment, or a site login."
+          },
+          {
+            "text": "不要写成 12 月 2 日首次发布。帮助中心的 18 岁、支持地区、席位和工作区条件，以及阿联酋驻留不可用，比帖子里的 globally 更窄。",
+            "textEn": "Do not describe December 2 as the first launch. The Help Center’s age, supported-region, seat, and workspace conditions, and the UAE residency exclusion, are narrower than the post’s “globally.”"
+          },
+          {
+            "text": "帖子没有 Plus 的价格，本条不编。Wallet 按帖子写只在美国的 Plus 和 Pro。独立邮箱和会议中的协助还没推出。账单、退款、找房和早报都是官方举例。",
+            "textEn": "The post states no Plus price, and none is invented here. Wallet, as the post describes it, is Plus and Pro in the US. A standalone email address and in-meeting help are not shipped. Bills, refunds, apartment hunting, and the morning brief are official examples."
+          }
+        ],
+        "previewCredit": "官方公告分享图，原为 16:9，上下补边成 3:2，没有裁切、没有拉伸。",
+        "previewCreditEn": "Official announcement share image, originally 16:9, padded top and bottom to 3:2, not cropped and not stretched."
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12483,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-04T01:14:25Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 224,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12816,31 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude",
+      "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude",
+      "https://www.anthropic.com/legal/privacy",
+      "https://my.plaid.com",
+      "https://news.ycombinator.com/item?id=50754549",
+      "https://hn.algolia.com/api/v1/items/50754549",
+      "https://lmstudio.ai/changelog/bionic-v1.2.4",
+      "https://lmstudio.ai/docs/bionic",
+      "https://lmstudio.ai/download",
+      "https://lmstudio.ai/docs/bionic/connectors",
+      "https://x.com/lmstudio/status/2128517961203818618",
+      "https://x.com/lmstudio/status/2128561599631819113",
+      "https://9to5mac.com/2026/12/03/lm-studio-brings-gmail-google-calendar-and-drive-integration-to-its-agentic-ai-app/",
+      "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "https://chatgpt.com/dots/",
+      "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot",
+      "https://openai.com/index/introducing-dots/",
+      "https://openai.com/security-and-privacy/dots-privacy/",
+      "https://bfl.ai/blog/flux-3-1",
+      "https://bfl.ai/blog/flux-3-1/hero-collage.webp",
+      "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+      "https://docs.bfl.ai/quick_start/pricing",
+      "https://flux-tools.bfl.ai/image-studio"
     ]
   }
 }
