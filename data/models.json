@@ -1,11 +1,122 @@
 {
   "meta": {
-    "updatedAt": "2026-11-18T12:20:00Z",
+    "updatedAt": "2026-12-04T12:40:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.32",
-    "count": 42
+    "version": "1.1.33",
+    "count": 43
   },
   "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "slug": "qwen4-35b-a3b",
+      "name": "Qwen4-35B-A3B",
+      "vendor": "Alibaba Qwen",
+      "title": "Qwen4-35B-A3B：Qwen4 系列首个开放权重",
+      "titleEn": "Qwen4-35B-A3B: the first open weights in the Qwen4 series",
+      "summary": "Qwen4-35B-A3B 是阿里巴巴通义千问在 2026-12-04 放出的开放权重模型。英文公告帖（@Alibaba_Qwen，2026-12-04T02:06:17Z）写它以 Apache 2.0 开放权重，是原生多模态 MoE，35B total、3B activated，原生 100 万 token 上下文，并称优于稠密的 Qwen3.8-27B、以大约三分之一的体量对齐 Qwen3.8-Flash-Next。同一条线索的跟帖写 API 已在 Qwen Cloud 上线，模型名是 qwen4-35b-a3b。中文微博（千问大模型，新浪详情页标 26-12-04 10:19，认证为官方）称这是 Qwen4 系列首个开源模型，正文写每次推理只激活 3B，量化后单卡能跑，一张显卡就能跑量化版；对比口径是部分能力可媲美千亿参数的 Qwen3.8-Flash，并超过 Qwen3.8-27B 与 Inkling2 Mini。这和英文帖的 Flash-Next、约三分之一体量不是同一句，两边都留着。Hugging Face 模型卡把参数写成 35B with 3B activated，另加 20B n-gram embedding 和 2B MTP；上下文 1,048,576；40 层，256 个专家，激活 8 个路由专家加 1 个共享专家；输入可以是文本、图像、视频，输出是文本；权重是后训练的 Transformers 格式，许可证文件是 Apache License 2.0。Hugging Face 博文（December 4, 2026）另写成约 35B 主参数、每 token 约 3.8B 激活，外加约 20.5B 的 Per-Layer N-gram Embedding，并写作约 56B total。Qwen Cloud 文档和模型页则写 35 billion total、每步大约 3 billion activated。这几套数字并列，没有折成一个官方参数量。模型卡把 Qwen4-Max 称为该系列旗舰；主库没有 Qwen4-Max 这张卡，本条不指向它，也不是 Max。文档价格按地区分列：新加坡 International 为输入 0.06 / 输出 0.36 美元每百万 token，北京以及标成 Global 的法兰克福、香港、东京、弗吉尼亚是输入 0.057 / 输出 0.339；半价 batch 那句写在北京档下，能力表写 Batch 只在北京可用。博文列出的权重形态有 BF16、FP8、OMLX、GGUF，推理努力档是 xhigh / high / low / off，未给时默认 high。榜单图和文中的 Terminal Bench、Work360、ChartoGraphy 等是厂商或文中点名的第三方引用，不是本库实测。「量化后单卡可跑」只按微博原文记，本库没有量化，也没有上机。",
+      "summaryEn": "Qwen4-35B-A3B is the open-weight model Alibaba Qwen released on 2026-12-04. The English post from @Alibaba_Qwen (2026-12-04T02:06:17Z) says it is open-weight under Apache 2.0, a native multimodal MoE with 35B total and 3B activated, a 1M-token native context, and that it outperforms dense Qwen3.8-27B and matches Qwen3.8-Flash-Next at about one-third the size. A reply on the same thread says the API is live on Qwen Cloud under the name qwen4-35b-a3b. The Chinese Weibo post (Qwen account, Sina detail page stamped 26-12-04 10:19 and labeled an official verification) calls it the first open-source model in the Qwen4 series, says each inference activates only 3B, and says a quantized build runs on one GPU; its comparison is that some abilities match the hundred-billion-parameter Qwen3.8-Flash and beat Qwen3.8-27B and Inkling2 Mini. That is not the same sentence as the English post's Flash-Next and one-third-size line, so both stay. The Hugging Face model card writes the size as 35B with 3B activated, plus 20B n-gram embedding and 2B MTP; context 1,048,576; 40 layers, 256 experts, 8 routed plus 1 shared active; text, image, and video in, text out; post-trained Transformers weights; the license file is Apache License 2.0. The Hugging Face blog (December 4, 2026) instead says about 35B main parameters, about 3.8B active per token, plus about 20.5B of per-layer n-gram embeddings, and about 56B total. The Qwen Cloud docs and model page say 35 billion total and about 3 billion activated per step. Those wordings sit side by side and are not folded into one official count. The card calls Qwen4-Max the flagship of the series; main has no Qwen4-Max card, this entry does not point at one, and this model is not Max. Docs prices stay split by region: Singapore International is $0.06 input / $0.36 output per million tokens; Beijing and the Global tables for Frankfurt, Hong Kong, Tokyo, and Virginia are $0.057 / $0.339; the half-price batch sentence sits under Beijing, and the capability table says batch is available only in Beijing. The blog lists BF16, FP8, OMLX, and GGUF checkpoints, and reasoning_effort values xhigh / high / low / off, defaulting to high when unset. The chart and the named Terminal Bench, Work360, and ChartoGraphy figures are vendor figures or third parties the text names, not measured here. “Runs on one GPU after quantization” is kept as the Weibo sentence; this library did not quantize it and did not run it.",
+      "announcedAt": "2026-12-04",
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-04T12:40:00Z",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Qwen 英文公告帖：Qwen4-35B-A3B 开放权重",
+          "labelEn": "Qwen English announcement: Qwen4-35B-A3B open weights",
+          "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+          "by": "@Alibaba_Qwen",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "Qwen 跟帖：API 已在 Qwen Cloud 上线",
+          "labelEn": "Qwen reply: the API is live on Qwen Cloud",
+          "url": "https://x.com/Alibaba_Qwen/status/2128675557479256090",
+          "by": "@Alibaba_Qwen",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face 模型卡：Qwen/Qwen4-35B-A3B",
+          "labelEn": "Hugging Face model card: Qwen/Qwen4-35B-A3B",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "by": "Qwen Team",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face 博文：Welcome Qwen 4",
+          "labelEn": "Hugging Face blog: Welcome Qwen 4",
+          "url": "https://huggingface.co/blog/qwen4",
+          "by": "Hugging Face, with the Qwen Team",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "Qwen Cloud 文档：qwen4-35b-a3b",
+          "labelEn": "Qwen Cloud docs: qwen4-35b-a3b",
+          "url": "https://docs.qwencloud.com/models/qwen4-35b-a3b",
+          "by": "Qwen Cloud",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "Qwen Cloud 模型页：qwen4-35b-a3b",
+          "labelEn": "Qwen Cloud model page: qwen4-35b-a3b",
+          "url": "https://www.qwencloud.com/models/qwen4-35b-a3b",
+          "by": "Qwen Cloud",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "魔搭 ModelScope：Qwen/Qwen4-35B-A3B",
+          "labelEn": "ModelScope: Qwen/Qwen4-35B-A3B",
+          "url": "https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B",
+          "by": "Qwen",
+          "date": "2026-12-04"
+        },
+        {
+          "kind": "official",
+          "label": "千问大模型微博（新浪详情页，2026-12-04 10:19）",
+          "labelEn": "Qwen Weibo post (Sina detail page, 2026-12-04 10:19)",
+          "url": "https://www.sina.cn/weibo/detail/5372346743653604.html",
+          "by": "千问大模型",
+          "date": "2026-12-04"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "参数量按来源并列，不合并：英文帖写 35B total、3B activated；模型卡写 35B with 3B activated，另加 20B n-gram embedding 和 2B MTP；博文写约 35B 主参数、每 token 约 3.8B 激活、约 20.5B PLE、约 56B total；Qwen Cloud 文档和模型页写 35 billion total、每步大约 3 billion activated。微博正文写每次推理只激活 3B，没有再写一套总参。",
+          "textEn": "Parameter counts stay side by side: the English post says 35B total and 3B activated; the model card says 35B with 3B activated, plus 20B n-gram embedding and 2B MTP; the blog says about 35B main parameters, about 3.8B active per token, about 20.5B PLE, and about 56B total; the Qwen Cloud docs and model page say 35 billion total and about 3 billion activated per step. The Weibo body says each inference activates only 3B and does not restate another total."
+        },
+        {
+          "text": "模型卡：因果语言模型加视觉编码器，后训练，40 层，隐藏维 2048，专家 256 个、激活 8 个路由加 1 个共享，上下文 1,048,576。输入文本、图像、视频，输出文本。许可证文件为 Apache License 2.0。博文写 Day-0 支持 transformers、llama.cpp / Llama App、vLLM、SGLang、MLX、TRL、Inference Providers 与 Endpoints；检查点有 BF16、FP8、OMLX、GGUF；reasoning_effort 为 xhigh / high / low / off，未提供时默认 high。",
+          "textEn": "Model card: a causal language model with a vision encoder, post-trained, 40 layers, hidden size 2048, 256 experts with 8 routed plus 1 shared active, context 1,048,576. Text, image, and video in; text out. The license file is Apache License 2.0. The blog lists day-0 support in transformers, llama.cpp / Llama App, vLLM, SGLang, MLX, TRL, Inference Providers, and Endpoints; checkpoints BF16, FP8, OMLX, and GGUF; reasoning_effort xhigh / high / low / off, default high when unset."
+        },
+        {
+          "text": "Qwen Cloud 文档价格按地区原样分列。新加坡、Deployment scope: International：输入 0.06、输出 0.36、缓存命中输入 0.003、显式缓存创建（5 分钟）0.075、显式缓存创建（1 小时）0.12、显式缓存命中 0.003，单位美元 / 每百万 token。北京：输入 0.057、输出 0.339、缓存命中输入 0.003、显式缓存创建（5 分钟）0.071、显式缓存创建（1 小时）0.113、显式缓存命中 0.003，并写 Batch calls are billed at half price。法兰克福、香港、东京、弗吉尼亚都标 Deployment scope: Global，六项与北京相同，没有那句半价。控制台模型页有一张未标地区的表，数字与新加坡 International 相同。",
+          "textEn": "Qwen Cloud doc prices stay split by region. Singapore, Deployment scope: International: input 0.06, output 0.36, cache-hit input 0.003, explicit cache creation (5m) 0.075, explicit cache creation (1h) 0.12, explicit cache hit 0.003, USD per million tokens. Beijing: input 0.057, output 0.339, cache-hit input 0.003, explicit cache creation (5m) 0.071, explicit cache creation (1h) 0.113, explicit cache hit 0.003, plus the sentence Batch calls are billed at half price. Frankfurt, Hong Kong, Tokyo, and Virginia are each labeled Deployment scope: Global, with the same six prices as Beijing and without that half-price sentence. The console model page shows one unlabeled table whose numbers match Singapore International."
+        },
+        {
+          "text": "文档上下文：窗口 1,000,000；非思考输入最长 991K、输出最长 128K；思考输入最长 983K、输出最长 256K；思维链最长 256K。同一次请求里输入和输出不能同时顶满。能力表：流式、Function Calling、结构化输出、网页搜索、深度思考、显式与隐式缓存均为 Supported；Batch inference 与 Batch Chat 只在北京可用；微调 Supported。控制台页的上下文上限与文档相同，并显示 TPM 5000000，文档里新加坡和北京两档只写月消费决定 TPM 档，没有写出这个数字。",
+          "textEn": "Docs context: window 1,000,000; non-thinking max input 991K and max output 128K; thinking max input 983K and max output 256K; max chain-of-thought 256K. Input and output cannot both hit their maxima in one request. Capability table: streaming, function calling, structured output, web search, deep thinking, and explicit plus implicit cache are Supported; batch inference and Batch Chat are available only in Beijing; fine-tuning is Supported. The console page matches those context caps and shows TPM 5000000, while the docs tabs for Singapore and Beijing only say monthly spend sets the TPM tier and do not print that number."
+        },
+        {
+          "text": "官方对比都是厂商表述：英文帖称优于稠密 Qwen3.8-27B，并以约三分之一体量对齐 Qwen3.8-Flash-Next；微博称部分能力可媲美千亿参数 Qwen3.8-Flash，并超过 Qwen3.8-27B 与 Inkling2 Mini。模型卡把 Qwen4-Max 写成系列旗舰。量化后单卡可跑、一张显卡跑量化版，只出现在微博正文；英文帖正文没有这句。本库没有下载权重，没有量化，没有调用 API，也没有复跑任何基准。",
+          "textEn": "The comparisons are vendor statements: the English post says it outperforms dense Qwen3.8-27B and matches Qwen3.8-Flash-Next at about one-third the size; the Weibo post says some abilities match hundred-billion-parameter Qwen3.8-Flash and beat Qwen3.8-27B and Inkling2 Mini. The model card calls Qwen4-Max the series flagship. “Runs on one GPU after quantization” appears in the Weibo body; the English post's text does not say it. This library did not download the weights, did not quantize them, did not call the API, and did not re-run any benchmark."
+        }
+      ],
+      "qualityNote": "收录理由：Qwen4 系列第一次把权重公开出来，公告在今早日更之后，主库和仍打开的收录草稿里都没有这条开放权重模型。边界：参数量至少有英文帖、模型卡、博文、Qwen Cloud 四套写法，本条并列保留，没有折成一个数。价格按文档地区分列，控制台那张未标地区的表单独注明。相对 Qwen3.8-27B、Flash-Next、微博里的 Qwen3.8-Flash，都是厂商表述。量化后单卡可跑只记微博原文，本库没有量化、没有上机。Qwen4-Max 是模型卡里的旗舰说法，主库没有那张卡，本条不指向它。基准分不进卡片结论。",
+      "qualityNoteEn": "Why listed: this is the first time the Qwen4 series has published weights, the announcement came after this morning's catalog, and neither main nor the still-open catalog drafts have this open-weight model. Boundary: the English post, the model card, the blog, and Qwen Cloud each state the size differently, and those wordings stay side by side instead of one blended figure. Prices stay split by the doc regions, and the console's unlabeled table is named separately. Comparisons with Qwen3.8-27B, Flash-Next, and the Weibo line about Qwen3.8-Flash are vendor statements. One-GPU-after-quantization is only the Weibo sentence; this library did not quantize or run the model. Qwen4-Max is the flagship named on the card; main has no such card, and this entry does not point at one. Benchmark scores are not a conclusion of the card.",
+      "verifyLog": "2026-12-04 晚间（Asia/Taipei，约 20:00–20:40）：只相对 origin/main c088c54（Merge #172）收录。main 上 models 42 / 1.1.32，没有 qwen4。打开的 #162 是 Qwen4-Max（id qwen4-max），未合并，本条不添加、不互链、不叠它的版本。打开的 #196（日更，draft，catalog-hold）没有这条，版本也不叠上去。英文帖 https://x.com/Alibaba_Qwen/status/2128672205282435077 经 X 接口取回：作者 @Alibaba_Qwen（name Qwen，verified），created_at 2026-12-04T02:06:17.000Z，正文为 Qwen4-35B-A3B is open-weight under Apache 2.0… A native multimodal MoE model (35B total, 3B activated), 1M-token native context. Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size。唯一媒体是照片 media_key 3_2128672129533276160，接口标 4096×2731；下载 name=orig 为 4096×2731 JPEG，画面是基准柱状图（DeepSWE v1.1、Terminal Bench 4.1、FrontierCode-AA 2.0、NL2Repo、Work360、APEX Agents v1.1、AA-Briefcase v1.1、AutomationBench-AA、HealthBench Professional、GPQA、Chartography、VideoIndex），柱上数字没有逐格抄进卡片。帖文没有 Hugging Face 或 ModelScope 链接，也没有「量化后单卡」这句。跟帖 https://x.com/Alibaba_Qwen/status/2128675557479256090 created_at 2026-12-04T02:19:36.000Z，正文 API is now live on @qwen_cloud! Try it，展开链接 status 200，unwound_url https://www.qwencloud.com/models/qwen4-35b-a3b ，卡片摘要写 35 billion parameters, approximately 3 billion activated per step, 1 million tokens。Hugging Face 模型页与 raw README、LICENSE、api/models 均为打开后可读。API：id Qwen/Qwen4-35B-A3B，createdAt 2026-12-03T02:45:46.000Z，lastModified 2026-12-04T04:11:15.000Z，license apache-2.0，pipeline_tag image-text-to-text，private false，gated false，likes 2957，downloads 字段 12（只记接口返回值）。LICENSE 开头是 Apache License Version 2.0, January 2004。README 参数句：Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP；Context Length: 1,048,576 natively；层数 40、专家 256、激活 8 Routed + 1 Shared。README 把 Qwen4-Max 链接到 qwen.ai/blog?id=qwen4-max，并称为 flagship；本条不把那个未在 main 上的 id 写入 relatedModelIds。基准图脚注：Terminal Bench 4.1、FrontierCode-AA 2.0、AA-Briefcase v1.1、AutomationBench-AA 引自 Artificial Analysis；APEX-Agents v1.1 引自 Mercor；Work360 为 Qwen 自建；ChartoGraphy 写 min_pixels 4096×32×32。博文 https://huggingface.co/blog/qwen4 HTTP 200，Published December 4, 2026，封面 https://huggingface.co/blog/assets/qwen4/thumbnail.png HTTP 200、2400×1296。博文原句：~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total)；Apache-2.0；1M token；Day-0：transformers、llama.cpp、Llama App、vLLM、SGLang、MLX、Inference Providers、Inference Endpoints，另有 TRL；检查点 BF16、FP8、OMLX、GGUF；reasoning_effort xhigh / high / low / off，未提供时默认 high；处理器示例 huggingface/Qwen4-35B-A3B-processor。该处理器仓库与 ggml-org/Qwen4-35B-A3B-GGUF 的页面 HEAD 均为 200，没有下载权重。文档 https://docs.qwencloud.com/models/qwen4-35b-a3b HTTP 200。页面 RSC：35 billion total parameters, approximately 3 billion activated per step；能力表 Input Text, Image, Video / Output Text，Streaming、Function Calling、Structured output、Web search、Deep thinking、Explicit cache, implicit cache 均为 Supported；Batch inference and Batch Chat are available only in Beijing；Model fine-tuning Supported。上下文 1,000,000 / 991K / 128K / 983K / 256K / 256K，并写 The input and output cannot both reach their maximum lengths in the same request。价格：新加坡 International 0.06 / 0.36 / 0.003 / 0.075 / 0.12 / 0.003；北京 0.057 / 0.339 / 0.003 / 0.071 / 0.113 / 0.003，且 Batch calls are billed at half price 挂在北京这一档的子节点上；法兰克福、香港、东京、弗吉尼亚各表标 Global，六项与北京相同，没有半价句。费率：新加坡与北京只写 Your monthly QwenCloud spend determines your TPM rate limit tier；法兰克福、香港、东京、弗吉尼亚为 TPM 5,000,000、RPM 30,000，并写 AutoTPM is not enabled。页首写 This page only shows the original pricing for model API calls, excluding any limited-time promotions。控制台 https://www.qwencloud.com/models/qwen4-35b-a3b HTTP 200，可见正文与文档的 35 billion / about 3 billion 一致，未标地区的价格表为 0.06 / 0.36 / 0.003 / 0.075 / 0.12 / 0.003，上下文与文档相同，并显示 TPM 5000000；示例 base_url 为 ap-southeast-1.maas.qwencloudapi.com，model qwen4-35b-a3b。未调用该 API。ModelScope https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B 与 api/v1/models/Qwen/Qwen4-35B-A3B 均为 HTTP 200。API：Name Qwen4-35B-A3B，License apache-2.0，CreatedTime 2026-12-03T02:27:32Z，LastUpdatedTime 2026-12-04T04:11:39Z，Downloads 5906，Stars 90，Tasks image-text-to-text，组织 FullName 千问，IsPublished 1。StorageSize 113675731750 字节只记仓库体积，不当成参数量。接口没有 56.8B 这类字段，本条不写。README 与模型卡同源。微博：weibo.com/7983316472/5372346743653604 与 m.weibo.cn/detail/5372346743653604 这次分别是跳到访客登录和 404；正文取自 GET 200 的 https://www.sina.cn/weibo/detail/5372346743653604.html（同一地址 HEAD 为 204 Method is illegal）。页内：千问大模型，26-12-04 10:19，微博认证：千问大模型官方。正文原句包括：今天，我们正式发布 Qwen4 系列首个开源模型：Qwen4-35B-A3B；每次推理仅激活3B；量化后单卡能跑；一张显卡，就能跑量化版模型；部分能力可媲美千亿参数 Qwen3.8-Flash；超过 … Qwen3.8-27B；权重已在魔搭社区和 Hugging Face 开源，Apache 2.0。页面标题「35B 参数却只激活 3B」是新浪标题，没有写进微博正文引用。MiniMax-M4 页 https://www.minimax.io/blog/m4 HTTP 200，仍写 Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights. We hope to complete this within the next few weeks。权重未公开，继续跳过。预览：博文封面 PNG 2400×1296，四角像素 #EBF2FF，等比缩到 1200×648，上下各补 76px 同色成 1200×800 WebP；没有裁主体，没有加字。未做：没有登录 Qwen Cloud，没有申请密钥，没有调用 API，没有下载权重分片，没有在本地或托管环境跑模型，没有量化，没有复现任何基准。",
+      "verifyLogEn": "2026-12-04 evening (Asia/Taipei, about 20:00–20:40): catalogued only against origin/main c088c54 (Merge #172). main has 42 models at 1.1.32 and no qwen4. Open #162 is Qwen4-Max (id qwen4-max), still unmerged; this entry does not add it, link it, or stack its version. Open #196 (morning catalog, draft, catalog-hold) does not contain this model, and versions are not stacked on it. English post https://x.com/Alibaba_Qwen/status/2128672205282435077 via the X API: author @Alibaba_Qwen (name Qwen, verified), created_at 2026-12-04T02:06:17.000Z, text Qwen4-35B-A3B is open-weight under Apache 2.0… A native multimodal MoE model (35B total, 3B activated), 1M-token native context. Outperforms dense Qwen3.8-27B, and matches Qwen3.8-Flash-Next at ~1/3 the size. The only media is photo media_key 3_2128672129533276160, reported as 4096×2731; name=orig downloaded as a 4096×2731 JPEG. The picture is a benchmark bar chart (DeepSWE v1.1, Terminal Bench 4.1, FrontierCode-AA 2.0, NL2Repo, Work360, APEX Agents v1.1, AA-Briefcase v1.1, AutomationBench-AA, HealthBench Professional, GPQA, Chartography, VideoIndex). Bar numbers were not copied cell by cell onto the card. The post text has no Hugging Face or ModelScope link and no one-GPU-after-quantization sentence. Reply https://x.com/Alibaba_Qwen/status/2128675557479256090 created_at 2026-12-04T02:19:36.000Z, text API is now live on @qwen_cloud! Try it; the expanded link status was 200, unwound_url https://www.qwencloud.com/models/qwen4-35b-a3b , card description 35 billion parameters, approximately 3 billion activated per step, 1 million tokens. The Hugging Face model page, raw README, LICENSE, and api/models were readable. API: id Qwen/Qwen4-35B-A3B, createdAt 2026-12-03T02:45:46.000Z, lastModified 2026-12-04T04:11:15.000Z, license apache-2.0, pipeline_tag image-text-to-text, private false, gated false, likes 2957, downloads field 12 (recorded as returned). LICENSE opens with Apache License Version 2.0, January 2004. README size line: Number of Parameters: 35B with 3B activated, plus 20B n-gram embedding and 2B MTP; Context Length: 1,048,576 natively; 40 layers, 256 experts, 8 routed + 1 shared active. The README links Qwen4-Max at qwen.ai/blog?id=qwen4-max and calls it the flagship; this entry does not put an id that is absent from main into relatedModelIds. Chart footnotes: Terminal Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase v1.1, and AutomationBench-AA cited from Artificial Analysis; APEX-Agents v1.1 from Mercor; Work360 is Qwen's own; ChartoGraphy says min_pixels 4096×32×32. Blog https://huggingface.co/blog/qwen4 HTTP 200, Published December 4, 2026, cover https://huggingface.co/blog/assets/qwen4/thumbnail.png HTTP 200, 2400×1296. Blog sentence: ~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total); Apache-2.0; 1M token; day-0 transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, Inference Endpoints, plus TRL; checkpoints BF16, FP8, OMLX, GGUF; reasoning_effort xhigh / high / low / off, default high when unset; processor example huggingface/Qwen4-35B-A3B-processor. HEAD of that processor repo and of ggml-org/Qwen4-35B-A3B-GGUF were both 200. Weights were not downloaded. Docs https://docs.qwencloud.com/models/qwen4-35b-a3b HTTP 200. Page RSC: 35 billion total parameters, approximately 3 billion activated per step. Capability table: input Text, Image, Video / output Text; Streaming, Function Calling, Structured output, Web search, Deep thinking, and Explicit cache, implicit cache are Supported; Batch inference and Batch Chat are available only in Beijing; Model fine-tuning Supported. Context 1,000,000 / 991K / 128K / 983K / 256K / 256K, plus The input and output cannot both reach their maximum lengths in the same request. Prices: Singapore International 0.06 / 0.36 / 0.003 / 0.075 / 0.12 / 0.003; Beijing 0.057 / 0.339 / 0.003 / 0.071 / 0.113 / 0.003, with Batch calls are billed at half price as a child of the Beijing block; Frankfurt, Hong Kong, Tokyo, and Virginia each labeled Global, same six prices as Beijing, no half-price sentence. Rate limits: Singapore and Beijing only say Your monthly QwenCloud spend determines your TPM rate limit tier; Frankfurt, Hong Kong, Tokyo, and Virginia list TPM 5,000,000 and RPM 30,000 and say AutoTPM is not enabled. The page says This page only shows the original pricing for model API calls, excluding any limited-time promotions. Console https://www.qwencloud.com/models/qwen4-35b-a3b HTTP 200. Visible copy matches the docs' 35 billion / about 3 billion. Its unlabeled price table is 0.06 / 0.36 / 0.003 / 0.075 / 0.12 / 0.003. Context caps match the docs, and the page shows TPM 5000000. The sample base_url is ap-southeast-1.maas.qwencloudapi.com and the model id is qwen4-35b-a3b. That API was not called. ModelScope https://www.modelscope.cn/models/Qwen/Qwen4-35B-A3B and api/v1/models/Qwen/Qwen4-35B-A3B were both HTTP 200. API: Name Qwen4-35B-A3B, License apache-2.0, CreatedTime 2026-12-03T02:27:32Z, LastUpdatedTime 2026-12-04T04:11:39Z, Downloads 5906, Stars 90, task image-text-to-text, organization FullName 千问, IsPublished 1. StorageSize 113675731750 bytes is repo bytes, not a parameter count. The API had no 56.8B-style field, so none is written. Its README matches the model card. Weibo: weibo.com/7983316472/5372346743653604 and m.weibo.cn/detail/5372346743653604 were a visitor-login redirect and a 404 this pass. The body was read from GET 200 of https://www.sina.cn/weibo/detail/5372346743653604.html (HEAD of the same URL was 204 Method is illegal). On the page: 千问大模型, 26-12-04 10:19, 微博认证：千问大模型官方. Body sentences include: 今天，我们正式发布 Qwen4 系列首个开源模型：Qwen4-35B-A3B; 每次推理仅激活3B; 量化后单卡能跑; 一张显卡，就能跑量化版模型; 部分能力可媲美千亿参数 Qwen3.8-Flash; beats Qwen3.8-27B; weights on ModelScope and Hugging Face under Apache 2.0. The page title 35B 参数却只激活 3B is the Sina title and is not quoted as the Weibo body. MiniMax-M4 at https://www.minimax.io/blog/m4 HTTP 200 still says Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights. We hope to complete this within the next few weeks. Weights are not public, so it stays skipped. Preview: blog cover PNG 2400×1296, corner pixel #EBF2FF, scaled to 1200×648 and padded 76px top and bottom in that color to a 1200×800 WebP. The subject was not cropped and no text was added. Not done: no Qwen Cloud sign-in, no API key, no API call, no weight shards downloaded, the model was not run locally or on a host, it was not quantized, and no benchmark was reproduced.",
+      "relatedCaseIds": [],
+      "relatedModelIds": [],
+      "previewImage": "/previews/qwen4-35b-a3b.webp",
+      "previewCredit": "预览：Hugging Face 博文 Welcome Qwen 4 的官方封面，等比缩到 1200 宽后上下用封面底色补边成 3:2，未裁切",
+      "previewCreditEn": "Preview: the official cover of the Hugging Face post Welcome Qwen 4, scaled to 1200 wide and padded top and bottom with the cover's background to 3:2, not cropped",
+      "featured": false
+    },
     {
       "id": "gpt-6-2-astra-sol",
       "slug": "gpt-6-2-astra-sol",
