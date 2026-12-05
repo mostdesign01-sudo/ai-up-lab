@@ -1,6 +1,147 @@
 {
   "cases": [
     {
+      "id": "poteto-agent-text-audit-prompt",
+      "slug": "poteto-agent-text-audit-prompt",
+      "title": "清理 Agent 文档的提示词：规则写进代码和测试，剩下的由消融评测决定去留",
+      "titleEn": "A prompt for pruning agent-facing docs: rules go into code and tests, an ablation eval decides the rest",
+      "kind": "playbook",
+      "hook": "一段提示词，让 Agent 把仓库里的说明文字换成代码和检查。",
+      "hookEn": "A prompt that has an agent replace repo docs with code, lints, and tests.",
+      "summary": "lauren（@poteto）在 X 上先说了一个看法：代码库里的非结构化文字，大部分甚至全部都是负担；认真做的话应该跑评测，结果可能是这些文字反而拉低了模型表现；更好的办法是让代码本身说清楚，不再需要文字。随后作者在回复里贴了一段可以直接试的提示词，本条收的就是它。提示词要编码 Agent 审计仓库里所有写给 Agent 的非结构化文字（AGENTS.md、skills、cursor rules、架构和规格类 Markdown 文档），尽量换成可执行的代码、类型、lint 和测试，再用实验确认哪些文字值得占上下文。分四步：一，列清单，记下每个文档、规则和 skill 文件的字节数，把每条说法分成三类：重复代码或类型的，删；能机械检查的，改成 linter、编译检查、带类型的 API 或测试，再删掉文字；只能靠判断的，足够简短才考虑保留。二，先把能检查的规则搬进 CI、lint 和测试，删掉没用的文字，根指令只留自动检查抓不到的部分。三，保留任何剩余指令或 skill 之前，先做一次盲评的消融评测：从仓库里挑 1 到 2 个有客观评分标准和压力测试的真实任务，运行前先定好删减规则，在只有被测文字不同的干净提交上，A（现有全部指令和 skills）、B（只留领域指令）、C（只留最少的根指令，不带 skills 和额外文档）三种条件各做 3 次全新的独立运行，检查运行记录有没有泄漏（哪些文件真的被打开过，哪些只是待在系统提示里），再由另一个评审模型和自动探针测试，只对去掉分支名、SHA 和备注的 diff 与构建产物打分。四，报告评分表、哪些文档和 skill 从没被打开、多出来的文字在哪里帮了忙或帮了倒忙，删掉所有没过删减规则的内容，反复出现的失败写成测试或 lint，不再添新的说明文字。提示词全文在下面的「怎么试」里，照原帖收录。适合仓库里攒了不少 Agent 说明、想弄清哪些真的有用的人。原帖没有给出评测结果，本站也没有运行这段提示词。",
+      "summaryEn": "lauren (@poteto) first posted a view on X: most if not all of the unstructured text in a codebase is a liability; if you are disciplined about it you should run evals, and you may find the text hurts model performance; it is much better to make things obvious in code so no text is needed. In a reply the author then shared a prompt to try, and that prompt is what this entry records. It asks a coding agent to audit all unstructured agent-facing text in the repo (AGENTS.md, skills, cursor rules, architecture and spec markdown docs), replace as much as possible with executable code, types, lints, and tests, and then show empirically which text earns its context window. It has four steps. One: inventory every doc, rule, and skill file with its byte size and sort each claim into three groups: restates code or types (delete); mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose); irreducible judgment call (a candidate to keep, only if concise). Two: move enforceable rules into CI, lints, and tests first, delete the dead prose, and shrink root instructions to what automated checks cannot catch. Three: before keeping any remaining instructions or skills, run a blinded ablation eval: pick 1 to 2 representative real tasks from the repo with an objective rubric and stress tests, pre-register a prune rule, run 3 fresh isolated replicates per condition on clean commits that differ only in the text under test (A: full current instructions and skills; B: domain-only instructions; C: minimal root instructions only, with no skills or extra docs), audit transcripts for leaks (which files were actually opened versus just sitting in the system prompt), and grade only blinded diffs and built artifacts, with branch names, SHAs, and notes stripped, using a separate judge model plus automated probe tests. Four: report the scorecard, which docs and skills were never opened, and where extra text hurt or helped; delete everything that fails the pre-registered prune rule; and turn recurring failure modes into tests or lints, not new prose. The full prompt is under “Try it” below, as posted. Useful if your repo has accumulated a lot of agent instructions and you want to know which ones actually help. The posts give no eval results, and this library did not run the prompt.",
+      "categories": [
+        "coding",
+        "engineering",
+        "prompts"
+      ],
+      "role": "Coding agent prompt",
+      "sourceUrl": "https://x.com/poteto/status/2128595523787431957",
+      "secondaryUrls": [
+        "https://x.com/poteto/status/2128593148456898836"
+      ],
+      "previewImage": "/previews/poteto-agent-text-audit-prompt.webp",
+      "sourceType": "community",
+      "language": "zh",
+      "difficulty": "advanced",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": false,
+      "approvalBoundary": "这段提示词会让 Agent 删改仓库里的文档、规则和 skill 文件，并新增 lint 和测试。在单独的分支上跑，合并前自己看 diff。本站没有运行过。",
+      "approvalBoundaryEn": "This prompt has an agent delete and rewrite docs, rules, and skill files in the repo and add lints and tests. Run it on a separate branch and read the diff before merging. This library did not run it.",
+      "connectors": [],
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-05T04:40:00Z",
+      "qualityNote": "收录理由：给 Agent 写的说明往往越攒越多，很少有人回头检查哪些真的有用。这段提示词给了一个可以照做的流程：能写成 lint、类型和测试的规则不留文字，剩下的文字要过一次预先定好规则的消融评测才能留下。提示词全文公开，本条照原帖收录。边界：这是 @poteto 发在 X 上的个人看法和提示词，本站只是收录。「非结构化文字大多是负担」「可能拉低模型表现」是作者的判断，原帖没有附数据或评测结果。提示词里的 1 到 2 个任务、每种条件 3 次运行、相差至少 2 分，是作者的设定和举例，原帖没有解释依据。本站没有在任何仓库里运行它，没有分数，也没有运行截图。它会让 Agent 删改文档、规则和 skill 文件，先在分支上试，合并前自己看 diff。",
+      "qualityNoteEn": "Why it is listed: instructions written for agents tend to pile up, and few people go back to check which ones help. This prompt gives a procedure you can follow: rules that can become lints, types, and tests do not stay as prose, and the remaining text must pass an ablation eval with a prune rule fixed in advance. The full prompt is public and is recorded here as posted. Boundary: this is @poteto's personal view and prompt on X; this library only records it. That unstructured text is mostly a liability and that it can hurt model performance are the author's judgments; the posts attach no data or eval results. The 1 to 2 tasks, 3 replicates per condition, and the 2-point margin are the author's settings and example, and the posts do not explain them. This library did not run the prompt in any repository and has no scores and no run screenshots. It has an agent delete and rewrite docs, rules, and skill files, so try it on a branch and read the diff before merging.",
+      "verifyLog": "2026-12-05 核对（台北时间中午）。收录帖 https://x.com/poteto/status/2128595523787431957 ，作者 lauren，用户名 poteto，user id 2832427459，verified_type blue，简介为 “Grok @Bot at @SpaceXSI”。get_posts_by_ids：created_at 2026-12-03T21:01:34.000Z（台北时间 2026-12-04 05:01:34），lang en，是对 2128593148456898836 的回复，conversation_id 也是 2128593148456898836。text 字段在 “what text actually” 处截断，全文取 note_post.text，从 “here's a prompt you can try” 到 “not new prose.”，没有媒体和链接。「怎么试」第二步的提示词是 note_post.text 去掉开头这句引子后的全部内容，换行和缩进照原样存在数据里；详情页的段落会把换行显示成空格。父帖 https://x.com/poteto/status/2128593148456898836 ：created_at 2026-12-03T20:52:08.000Z（台北时间 2026-12-04 04:52:08），note_post.text 共三段，从 “increasingly feel like” 到 “so no text is needed”，没有媒体。同一次读取的公开计数（会变）：收录帖 impression 1177701，like 13455，bookmark 33499，repost 978，quote 227，reply 339；父帖 impression 798123，like 7847，bookmark 7226，repost 338，quote 135，reply 338。search_posts_all（conversation_id:2128593148456898836 from:poteto）第一页返回 5 条：上面两条，加 3 条给别人的短回复（2128596544651927852、2128597343419396354、2128610808703971819），其中没有评测结果、分数或截图；没有翻后面的页，也没有把别人的回复写进正文。curl：两条帖子的 x.com 页面都是 HTTP 200。预览：未登录的 headless Chrome 打开收录帖页面（窗口 1200×1600，缩放 1.6），从帖子栏裁出作者头像到第 2 步结束的一段（960×800），左右补白成 1200×800 WebP，约 72KB，路径 /previews/poteto-agent-text-audit-prompt.webp ；互动计数那一行不在裁切范围内，没有重绘，也没有加字。publishedAt 按台北时间取 2026-12-04。去重：origin/main c088c54 的 data 和 src，以及当时 90 个开放 PR 分支的 data 目录，都没有 poteto、2128595523787431957 或 2128593148456898836。已有的 reverse-brand-prompt 是另一位作者的另一段提示词，未改。未做：没有在任何仓库里运行这段提示词，没有跑评测，没有调用模型。不打星。",
+      "verifyLogEn": "Checked 2026-12-05 (around noon in Taipei). Catalogued post https://x.com/poteto/status/2128595523787431957 by lauren, username poteto, user id 2832427459, verified_type blue, bio “Grok @Bot at @SpaceXSI”. get_posts_by_ids: created_at 2026-12-03T21:01:34.000Z (2026-12-04 05:01:34 in Taipei), lang en, a reply to 2128593148456898836, with conversation_id 2128593148456898836 as well. The text field is cut off at “what text actually”; the full text is note_post.text, from “here's a prompt you can try” through “not new prose.”, with no media and no links. The prompt in step two of “Try it” is all of note_post.text after that lead-in line, with line breaks and indentation kept in the data; the paragraph on the detail page shows line breaks as spaces. Parent post https://x.com/poteto/status/2128593148456898836 : created_at 2026-12-03T20:52:08.000Z (2026-12-04 04:52:08 in Taipei), note_post.text in three paragraphs from “increasingly feel like” through “so no text is needed”, no media. Public counts on that read (counts move): catalogued post impression 1177701, like 13455, bookmark 33499, repost 978, quote 227, reply 339; parent impression 798123, like 7847, bookmark 7226, repost 338, quote 135, reply 338. search_posts_all (conversation_id:2128593148456898836 from:poteto) returned 5 posts on its first page: the two above plus 3 short replies to other people (2128596544651927852, 2128597343419396354, 2128610808703971819), none with eval results, scores, or screenshots; later pages were not read, and other people's replies are not written into the body. curl: both posts' x.com pages return HTTP 200. Preview: headless Chrome, signed out, opened the catalogued post's page (window 1200×1600, scale 1.6); the stretch of the post column from the author's avatar to the end of step 2 (960×800) was cropped and padded left and right with white to a 1200×800 WebP, about 72KB, at /previews/poteto-agent-text-audit-prompt.webp ; the engagement-count row is outside the crop, and nothing was redrawn or added. publishedAt uses the Taipei date, 2026-12-04. Dedup: data and src on origin/main c088c54, and the data directory of the 90 PR branches open at the time, contain neither poteto, nor 2128595523787431957, nor 2128593148456898836. The existing reverse-brand-prompt is a different prompt by a different author and was left unchanged. Not done: the prompt was not run in any repository, no eval was run, and no model was called. Unrated.",
+      "landing": {
+        "what": "这是 @poteto 发在 X 上的一段提示词，不是工具，也不是装上就能用的 skill。父帖讲看法，回复帖给做法：把提示词贴给能读写仓库、能跑命令的编码 Agent，让它按四步清理写给 Agent 的说明文字，再用评测决定剩下的留不留。原帖没有指定用哪个 Agent 或模型。",
+        "whatEn": "This is a prompt @poteto posted on X. It is not a tool, and it is not a skill you install. The parent post gives the view and the reply gives the method: paste the prompt into a coding agent that can read and write the repo and run commands, have it clean up agent-facing text in four steps, and let an eval decide what remains. The posts do not name an agent or a model.",
+        "contrast": {
+          "caption": "左列是两条帖子写了的内容。右列是本站收录时停住的地方。",
+          "captionEn": "Left: what the two posts say. Right: where this library stops.",
+          "leftLabel": "原帖",
+          "leftLabelEn": "The posts",
+          "rightLabel": "本站",
+          "rightLabelEn": "This library",
+          "rows": [
+            {
+              "aspect": "是什么",
+              "aspectEn": "What it is",
+              "left": "父帖是一条看法，回复帖是一段分四步的提示词，全文公开。",
+              "leftEn": "The parent post is a view; the reply is a four-step prompt, public in full.",
+              "right": "编程分类下的用法配方。提示词照原帖收录，没有改写或增删。",
+              "rightEn": "A playbook under coding. The prompt is recorded as posted, with nothing rewritten, added, or removed."
+            },
+            {
+              "aspect": "说法",
+              "aspectEn": "Claims",
+              "left": "作者认为代码库里的非结构化文字大多是负担，跑了评测可能发现它拉低模型表现。",
+              "leftEn": "The author feels most unstructured text in a codebase is a liability, and that evals may show it hurts model performance.",
+              "right": "只记成作者的判断。原帖没有附数据，本站也没有自己的数据。",
+              "rightEn": "Recorded as the author's judgment. The posts attach no data, and this library has none of its own."
+            },
+            {
+              "aspect": "结果",
+              "aspectEn": "Results",
+              "left": "两条帖子都没有给出某次运行的评分表或删减清单。",
+              "leftEn": "Neither post shows a scorecard or a prune list from an actual run.",
+              "right": "本站没有运行，不写分数，不放运行截图。",
+              "rightEn": "This library did not run it, gives no scores, and shows no run screenshots."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先读两条原帖",
+            "titleEn": "Read the two posts first",
+            "body": "父帖讲为什么：作者觉得代码库里的非结构化文字大多是负担，认真做的话应该跑评测，更好的办法是让代码本身说清楚。回复帖以 “here's a prompt you can try” 开头，后面就是提示词。",
+            "bodyEn": "The parent post gives the reason: the author feels most unstructured text in a codebase is a liability, that you should run evals if you are disciplined about it, and that it is better to make things obvious in code. The reply opens with “here's a prompt you can try”, and the prompt follows.",
+            "links": [
+              {
+                "href": "https://x.com/poteto/status/2128593148456898836",
+                "label": "@poteto 的父帖",
+                "labelEn": "@poteto's parent post"
+              },
+              {
+                "href": "https://x.com/poteto/status/2128595523787431957",
+                "label": "带提示词的回复帖",
+                "labelEn": "The reply with the prompt"
+              }
+            ]
+          },
+          {
+            "title": "复制整段提示词（英文原文）",
+            "titleEn": "Copy the whole prompt (as posted)",
+            "body": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+            "bodyEn": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+            "links": [
+              {
+                "href": "https://x.com/poteto/status/2128595523787431957",
+                "label": "提示词出处：@poteto 的回复帖",
+                "labelEn": "Source of the prompt: @poteto's reply"
+              }
+            ]
+          },
+          {
+            "title": "在分支上交给编码 Agent，再读它的报告",
+            "titleEn": "Give it to a coding agent on a branch, then read its report",
+            "body": "提示词写的是 “this repo”，要在你自己的仓库里交给能读写文件、能跑命令的编码 Agent。它会删改文档、规则和 skill 文件，并新增 lint 和测试，所以放在单独的分支上做。按提示词，最后应该拿到一张评分表、从没被打开过的文档和 skill 清单，以及多出来的文字在哪里帮了忙或帮了倒忙。合并前自己看 diff。",
+            "bodyEn": "The prompt says “this repo”, so give it to a coding agent that can read and write files and run commands in your own repository. It will delete and rewrite docs, rules, and skill files and add lints and tests, so do it on a separate branch. Per the prompt, you should end up with a scorecard, a list of docs and skills that were never opened, and where extra text hurt or helped. Read the diff yourself before merging.",
+            "links": []
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "这是 @poteto 的个人帖子，本站只是收录。本站没有在任何仓库里运行这段提示词，没有评测分数，也没有运行截图。",
+            "textEn": "This is @poteto's personal post; this library only records it. This library did not run the prompt in any repository and has no eval scores and no run screenshots."
+          },
+          {
+            "text": "「非结构化文字大多是负担」「可能拉低模型表现」是作者的判断。两条帖子没有附数据，核对时读到的作者其他回复里也没有结果。",
+            "textEn": "That unstructured text is mostly a liability and that it can hurt model performance are the author's judgments. The two posts attach no data, and the author's other replies read during the check show no results either."
+          },
+          {
+            "text": "审计范围包括架构和规格类 Markdown 文档，这些通常也是给人看的。提示词会让 Agent 删文字，删之前自己判断，先在分支上做。",
+            "textEn": "The audit covers architecture and spec markdown docs, which people usually read too. The prompt has the agent delete prose, so judge for yourself before deleting, and work on a branch."
+          },
+          {
+            "text": "1 到 2 个任务、每种条件 3 次运行、相差至少 2 分，是提示词里的设定和举例，原帖没有解释依据。本站没有验证这样的规模够不够下结论。",
+            "textEn": "The 1 to 2 tasks, 3 replicates per condition, and the 2-point margin are settings and an example in the prompt, and the posts do not explain them. This library has not checked whether that scale is enough to draw conclusions."
+          },
+          {
+            "text": "评测要多次全新运行，还要另一个评审模型。花多少时间和费用，原帖没有给，取决于你的仓库和模型。",
+            "textEn": "The eval needs repeated fresh runs and a separate judge model. The posts give no time or cost; both depend on your repository and models."
+          }
+        ],
+        "previewCredit": "预览是 @poteto 回复帖在 X 网页上的截图，裁到提示词开头和前两步，左右留白成 3:2。完整提示词见「怎么试」。原帖 https://x.com/poteto/status/2128595523787431957",
+        "previewCreditEn": "Preview: a screenshot of @poteto's reply on the X web page, cropped to the opening of the prompt and its first two steps and padded left and right to 3:2. The full prompt is under “Try it”. Post: https://x.com/poteto/status/2128595523787431957"
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12275,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-05T04:40:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 222,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12608,9 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://x.com/poteto/status/2128595523787431957",
+      "https://x.com/poteto/status/2128593148456898836"
     ]
   }
 }

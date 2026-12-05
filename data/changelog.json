@@ -1,6 +1,13 @@
 {
   "notes": [
     {
+      "date": "2026-12-05",
+      "title": "收录 @poteto 的 Agent 文档清理提示词",
+      "titleEn": "Catalog: @poteto's prompt for pruning agent-facing docs",
+      "body": "Cases：poteto-agent-text-audit-prompt（lauren / @poteto，2026-12-03T21:01:34Z，台北 2026-12-04 05:01:34）。一段贴给编码 Agent 的提示词，是作者对自己父帖 2128593148456898836 的回复：审计仓库里写给 Agent 的非结构化文字，能检查的规则改成代码、类型、lint 和测试，剩下的指令和 skill 用预先定好删减规则的盲评消融评测决定去留。提示词全文照原帖放在「怎么试」第二步，两条帖子的链接都在条目里。kind playbook，分类 coding、engineering、prompts，所以同时出现在「学习与工作流」和「提示词与素材」；不进 HTML、Agent UI、Models 和图像提示词库。看法和提示词都归 @poteto；原帖没有评测结果，本站没有运行这段提示词，不写分数，不放运行截图。预览是回复帖网页截图裁出的 1200×800 WebP，只到提示词前两步，不含互动计数。相对 main c088c54：cases 221→222（1.4.82→1.4.83）。未改其他条目、首页精选和自动合并流程。未合并，PR 保持草稿。",
+      "bodyEn": "Cases: poteto-agent-text-audit-prompt (lauren / @poteto, 2026-12-03T21:01:34Z, 2026-12-04 05:01:34 Taipei). A prompt to paste into a coding agent, posted as the author's reply to their own parent post 2128593148456898836: audit the unstructured agent-facing text in a repo, turn enforceable rules into code, types, lints, and tests, and let a blinded ablation eval with a pre-registered prune rule decide which remaining instructions and skills stay. The full prompt is in step two of “Try it”, as posted, and both post links are in the entry. Kind playbook, categories coding, engineering, prompts, so it appears under both Learning & workflows and Prompts & resources; not HTML, Agent UI, Models, or the image prompt library. The view and the prompt are credited to @poteto; the posts give no eval results, and this library did not run the prompt, gives no scores, and shows no run screenshots. The preview is a 1200×800 WebP cropped from a screenshot of the reply's web page, covering only the first two steps of the prompt and no engagement counts. Relative to main c088c54: cases 221→222 (1.4.82→1.4.83). Other entries, home picks, and the auto-merge workflow unchanged. Not merged; the PR stays draft."
+    },
+    {
       "date": "2026-11-20",
       "title": "晚间收录 2026-11-20：Cases +2（DreamCoder / Pika Enact）",
       "titleEn": "Evening catalog 2026-11-20: Cases +2 (DreamCoder / Pika Enact)",
