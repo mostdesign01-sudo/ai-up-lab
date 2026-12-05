@@ -1,6 +1,281 @@
 {
   "cases": [
     {
+      "id": "pilot",
+      "slug": "pilot",
+      "title": "Pilot：在正在跑的页面上改 UI，编程助手把改动写成代码",
+      "titleEn": "Pilot: design on the running page, and your coding agent writes the code",
+      "kind": "tool",
+      "hook": "在正在跑的页面上改界面，编程助手把改动写成代码。",
+      "hookEn": "Design on the running page, and your coding agent writes the code.",
+      "summary": "Pilot（https://github.com/sebastiano-guerriero/pilot ）是 Sebastiano Guerriero（@guerriero_se）在 2026 年 12 月 4 日宣布的设计工具。它把你正在做的页面变成编程助手的设计面：你在页面上改，或用自己的话让助手改，助手写代码；Pilot 再看真实页面，显示落地的是页面上的结果，而不是助手嘴上说做完了。视觉编辑是选中元素，用写 Tailwind class 的方式输入属性（例如 pt、w、gap-x），再用可视化控件设值。也可以点一个元素留言，需要时附上截图或文件。留言框里输入 / 可以选助手已有的技能；Pilot 自己加了两个：Make responsive（让元素在各种屏幕宽度下都能用），以及组件上的 Props（列出可以改的 props）。它配合 Claude Code、Codex 或 Cursor，用你已有的方案。安装是把一句话贴进项目里的助手对话，让它运行 `npx usepilot@latest init` 并照着输出做。助手把 Pilot 加进项目，让它跟着开发服务器只在你的电脑上启动，不会进到正式站点。第一次发送可能会打开助手的登录页。README 写：每个任务跑的是助手的终端程序，不是聊天窗口；平时需要你批准的操作会被拒绝，因为现场没有人应答。README 标成早期预览（0.x）：能用，版本之间会变。许可不是普通 MIT。package.json 和 LICENSE.md 是 Functional Source License 1.1、MIT Future License（FSL-1.1-MIT），版权 2026 Sebastiano Guerriero：可以免费使用、修改和分享，包括在工作中用，但不能做成与 Pilot 竞争的商业产品或服务（替代 Pilot，或提供实质相似的功能）。每个版本在发布两年后变为 MIT。发布帖写了 “Free and open source”，本条以许可证文本为准，不把它写成不加限制的开源。作者在帖里回复：目前只有 web。适合已经有页面和编程助手、想在正在跑的界面上改、再让助手写回代码的人。本库没有运行 `npx usepilot`，没有把 Pilot 装进任何应用，没有通过它登录 Claude Code、Codex 或 Cursor，也没有把官方演示视频当作本库测试来回放。",
+      "summaryEn": "Pilot (https://github.com/sebastiano-guerriero/pilot ) is a design tool Sebastiano Guerriero (@guerriero_se) announced on December 4, 2026. It turns the page you are building into a design surface for a coding agent: you edit on the page, or ask in your own words, and the agent writes the code; Pilot then checks the real page and shows what landed, not what the agent says it did. To edit visually, select an element, type a property the way you would type a Tailwind class (for example pt, w, gap-x), and set it with a visual control. You can also comment on an element in your own words, with a screenshot or a file if it helps. Type / in the comment box to pick one of the agent's skills; Pilot adds two of its own: Make responsive (make the element work at every screen width) and, on a component, Props (list the props you can change). It works with Claude Code, Codex, or Cursor on the plan you already have. Install by pasting one line into the agent's chat in your project, telling it to run `npx usepilot@latest init` and follow what it prints. The agent adds Pilot so it starts with the dev server, on your computer only; it does not ship to the live site. The first send may open the agent's sign-in page. The README says Pilot runs the agent's terminal app for each job, not its chat window, and that anything the agent would normally ask permission for is refused, because nobody is there to answer. The README calls it an early preview (0.x): it works, and things will change between versions. The license is not plain MIT. package.json and LICENSE.md are the Functional Source License, Version 1.1, MIT Future License (FSL-1.1-MIT), copyright 2026 Sebastiano Guerriero: free to use, modify, and share, including at work, except a competing commercial product or service (one that substitutes for Pilot or offers substantially similar functionality). Each version becomes MIT two years after it is released. The announcement post says “Free and open source”; this entry follows the license text and does not describe it as unrestricted open source. In the thread the author replied that it is web only for now. Useful if you already have a page and a coding agent and want to edit the running UI, then have the agent write the change back as code. This library did not run `npx usepilot`, did not install Pilot in an app, did not sign in to Claude Code, Codex, or Cursor through it, and did not replay the official demo video as a lab test.",
+      "categories": [
+        "design",
+        "coding",
+        "engineering"
+      ],
+      "role": "Design surface for coding agents",
+      "sourceUrl": "https://github.com/sebastiano-guerriero/pilot",
+      "secondaryUrls": [
+        "https://x.com/guerriero_se/status/2128871699324064095",
+        "https://x.com/guerriero_se/status/2128871699722486225",
+        "https://github.com/sebastiano-guerriero/pilot/blob/main/LICENSE.md",
+        "https://github.com/sebastiano-guerriero/pilot/blob/main/README.md",
+        "https://www.npmjs.com/package/usepilot"
+      ],
+      "previewImage": "/previews/pilot.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "init 会改项目文件，助手会改代码。FSL 不允许把 Pilot 做成竞争的商业产品。首次发送可能打开助手的登录页。本库没有代为安装或登录。",
+      "approvalBoundaryEn": "init changes project files, and the agent edits code. The FSL does not allow a competing commercial product built from Pilot. The first send may open the agent's sign-in page. This library did not install it or sign in.",
+      "connectors": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "publishedAt": "2026-12-04",
+      "updatedAt": "2026-12-05T12:10:00Z",
+      "qualityNote": "收录理由：AI×设计。在正在跑的页面上改界面，再由你已经在用的编程助手把改动写成代码，并回到真实页面看落地结果。边界：README 标成早期预览（0.x），版本会变。许可证是 FSL-1.1-MIT，可以在工作中用，但不能做成与 Pilot 竞争的商业产品或服务，每个版本两年后才变成 MIT；不要写成普通 MIT 或不加限制的开源。发布帖里的 “Free and open source” 以许可证为准。作者回复说目前只有 web。助手会改项目文件；README 写平时需要批准的操作会被直接拒绝。本库没有运行安装命令，没有装进应用，没有登录任何助手，也没有把官方演示视频当作测试来回放。",
+      "qualityNoteEn": "Why listed: AI×design. You edit the UI on the page that is already running, the coding agent you already use writes the change into code, and Pilot checks the real page for what landed. Limits: the README calls it an early preview (0.x), and versions will change. The license is FSL-1.1-MIT: you may use it at work, but not in a commercial product or service that competes with Pilot, and each version becomes MIT only two years later. Do not describe it as plain MIT or as unrestricted open source. The announcement's “Free and open source” is read against the license text. The author replied that it is web only for now. The agent edits project files; the README says actions that would normally need approval are refused. This library did not run the install command, did not install it in an app, did not sign in to any agent, and did not replay the official demo video as a test.",
+      "verifyLog": "2026-12-05 晚间（Asia/Taipei，约 20:00–20:10，对应 UTC 12:00–12:10）：gh api repos/sebastiano-guerriero/pilot 于 2026-12-05T12:04:32Z 读到 stargazers_count 29、forks_count 3、created_at 2026-11-10T11:01:46Z、pushed_at 2026-12-03T20:20:42Z、default_branch main、description “Design in your running app. Your agents write the code.”、language TypeScript、visibility public、archived false。license.spdx_id 为 NOASSERTION，因为 GitHub 没有把 FSL 映射成标准 SPDX；不以这个字段把许可写成 MIT。package.json：name pilot-monorepo、private true、license “FSL-1.1-MIT”、description “Pilot: take the controls from your coding agent and edit your UI in the browser.”、engines.node >=22。LICENSE.md 标题 Functional Source License, Version 1.1, MIT Future License，缩写 FSL-1.1-MIT，Notice：Copyright 2026 Sebastiano Guerriero。Permitted Purpose 是 Competing Use 以外的用途。Competing Use 指把软件放进商业产品或服务提供给别人，且该产品或服务：1) substitutes for the Software；2) substitutes for any other product or service we offer using the Software that exists as of the date we make the Software available；或 3) offers the same or substantially similar functionality as the Software。明文允许的包括 internal use and access、non-commercial education、non-commercial research，以及按条款向 licensee 提供 professional services。Grant of Future License：在软件对外提供的第二个周年日起额外适用 MIT。README 许可段写：The code is public and free to use, modify and share, including at work, for anything except a competing commercial product or service built from it. Each version becomes MIT two years after it's released. README 首句 Design in your running app. Your agents write the code. 正文：Pilot turns the page you're building into a design surface for your agents. … Pilot checks the real page to show you what landed, not what the agent says it did. Edit：Select an element, type a property the way you'd type a Tailwind class (`pt`, `w`, `gap-x`), and set it with a visual control. Ask：Click an element with the comment tool and say what you want, in your own words, with a screenshot or a file if it helps. Skills：Type `/` in the comment box … Pilot adds two of its own: Make responsive … and on a component, Props lists the props you can change. 引用块：Early preview (0.x). It works, and things will change between versions. 安装原句：Set up Pilot in this project: run `npx usepilot@latest init` and follow what it prints. 并写 Your agent adds Pilot to your app and sets it to start with your dev server, on your computer only. … Pilot only runs while you develop: it never ships to your live site. Pilot runs your agent's terminal app for each job, not its chat window. 第一次发送：The first time you send something (Send, or a comment), Pilot opens your agent's sign-in page. 权限：Anything it would normally ask your permission for is refused, since no one is there to answer. npm registry https://registry.npmjs.org/usepilot HTTP 200，dist-tags.latest 为 0.25.0，该版本 time 2026-12-03T13:59:29.279Z，license FSL-1.1-MIT。0.25.0 只记在这里，正文按 README 写早期预览（0.x），本库没有执行 npx。X get_posts_by_id 2128871699324064095：作者 Sebastiano Guerriero，username guerriero_se，id 165707050，verified false；created_at 2026-12-04T15:19:00.000Z（台北 2026-12-04 23:19:00）；正文 I've created a design tool. It's called Pilot. / Ask the agent, or design it yourself / No canvas: lives in your codebase / Free and open source / Still early. Feedback is welcome. 核对时 public_metrics：impression_count 8281、like_count 179、reply_count 19、retweet_count 7、bookmark_count 212。四张图 1440×1440：HYs3Le_WcAA3vpW.jpg、HYs3L4cWYAEtLC-.jpg、HYs3MQ1XgAAK9yA.jpg、HYs3Mp5XUAAYyfm.jpg。作者同线程自回复 2128871699722486225（同一时间 2026-12-04T15:19:00Z）正文 “Try it”，链接展开为 https://github.com/sebastiano-guerriero/pilot 。回复 2128877930147438912（2026-12-04T15:43:45Z）对 “Web apps only or native apps too?” 写 “Only web for now”。回复 2129092051887067360（2026-12-05T05:54:36Z）写页面上先 injecting a stylesheet、it never touches the source files，再把说明交给助手改代码库；回复 2129092741325902289（2026-12-05T05:57:20Z）写改组件实例时会在页面上问是改全部实例、做变体，还是只改这一个。这些是作者回复，不是 README 的句子，正文只采用 “目前只有 web” 作为范围，样式表预览与 README 第 4 步 “Each change stays previewed until it's really in your code” 一致，细节留在本段。发布图第二张的 / 菜单还出现 pilot-break-and-fix、pilot-make-accessible 以及 afk、better-accessibility 等名字；README 只说 Pilot 自己加了 Make responsive 和 Props 两个，卡片只写这两个，多出来的名字不当成 README 已列出的功能。publishedAt 取发布帖的台北日历日 2026-12-04。sourceType 用 official-launch：来源是作者本人的发布帖和仓库 README，不是第三方评测。预览用第四张 https://pbs.twimg.com/media/HYs3Mp5XUAAYyfm.jpg（1440×1440，没有手写红字说明），等比缩成 800×800，左右各补 200px 背景色 #CCCCCC（取样自原图四角附近的 204,204,204，不用左侧被面板切到的深色像素），成 1200×800 WebP，没有裁切，没有加字。前三张带作者手写说明，没有用作预览。没有用 Nucleo 的营销图；作者简介里有 Nucleo 图标的链接，本条不收 Nucleo。README 里的演示视频 https://github.com/user-attachments/assets/ec5ad851-35b6-4b15-b19e-57bb56b3db90 没有下载，也没有当作本库测试回放。去重：main c088c54 的 cases 里没有 id 或 slug pilot。未做：没有运行 npx usepilot 或 usepilot@latest init / update，没有把 Pilot 装进任何应用，没有登录 Claude Code、Codex 或 Cursor，没有打开助手的登录页，没有重放官方演示视频。",
+      "verifyLogEn": "2026-12-05 evening (Asia/Taipei, about 20:00–20:10, UTC 12:00–12:10): gh api repos/sebastiano-guerriero/pilot at 2026-12-05T12:04:32Z returned stargazers_count 29, forks_count 3, created_at 2026-11-10T11:01:46Z, pushed_at 2026-12-03T20:20:42Z, default_branch main, description “Design in your running app. Your agents write the code.”, language TypeScript, public, not archived. license.spdx_id is NOASSERTION because GitHub does not map the FSL to a standard SPDX id; that field is not treated as MIT. package.json: name pilot-monorepo, private true, license “FSL-1.1-MIT”, description “Pilot: take the controls from your coding agent and edit your UI in the browser.”, engines.node >=22. LICENSE.md is titled Functional Source License, Version 1.1, MIT Future License, abbreviation FSL-1.1-MIT, notice Copyright 2026 Sebastiano Guerriero. A Permitted Purpose is any purpose other than a Competing Use. A Competing Use means making the Software available to others in a commercial product or service that (1) substitutes for the Software, (2) substitutes for any other product or service the licensor offers using the Software as of the date the Software is made available, or (3) offers the same or substantially similar functionality. Permitted purposes expressly include internal use and access, non-commercial education, non-commercial research, and professional services to a licensee under the terms. The Grant of Future License adds the MIT license on the second anniversary of the date that version is made available. The README license paragraph says: The code is public and free to use, modify and share, including at work, for anything except a competing commercial product or service built from it. Each version becomes MIT two years after it's released. README opening line: Design in your running app. Your agents write the code. Body: Pilot turns the page you're building into a design surface for your agents. … Pilot checks the real page to show you what landed, not what the agent says it did. Edit: Select an element, type a property the way you'd type a Tailwind class (`pt`, `w`, `gap-x`), and set it with a visual control. Ask: click an element with the comment tool and say what you want, in your own words, with a screenshot or a file if it helps. Skills: type `/` … Pilot adds two of its own: Make responsive, and on a component, Props. Block quote: Early preview (0.x). It works, and things will change between versions. Install sentence: Set up Pilot in this project: run `npx usepilot@latest init` and follow what it prints. Also: the agent adds Pilot so it starts with the dev server, on your computer only; it never ships to the live site; Pilot runs the agent's terminal app for each job, not its chat window. First send: Pilot opens the agent's sign-in page. Permissions: anything it would normally ask permission for is refused, since no one is there to answer. npm registry https://registry.npmjs.org/usepilot HTTP 200, dist-tags.latest 0.25.0, that version's time 2026-12-03T13:59:29.279Z, license FSL-1.1-MIT. 0.25.0 is recorded only here; the entry text follows the README's early preview (0.x). npx was not run. X get_posts_by_id 2128871699324064095: author Sebastiano Guerriero, username guerriero_se, id 165707050, verified false; created_at 2026-12-04T15:19:00.000Z (2026-12-04 23:19:00 Taipei). Text: I've created a design tool. It's called Pilot. / Ask the agent, or design it yourself / No canvas: lives in your codebase / Free and open source / Still early. Feedback is welcome. public_metrics at the check: impression_count 8281, like_count 179, reply_count 19, retweet_count 7, bookmark_count 212. Four 1440×1440 photos: HYs3Le_WcAA3vpW.jpg, HYs3L4cWYAEtLC-.jpg, HYs3MQ1XgAAK9yA.jpg, HYs3Mp5XUAAYyfm.jpg. The author's self-reply 2128871699722486225 at the same timestamp says “Try it” and unwinds to https://github.com/sebastiano-guerriero/pilot . Reply 2128877930147438912 (2026-12-04T15:43:45Z) answers “Web apps only or native apps too?” with “Only web for now”. Reply 2129092051887067360 (2026-12-05T05:54:36Z) says the on-page edit injects a stylesheet and never touches the source files, then sends instructions to the agent; reply 2129092741325902289 (2026-12-05T05:57:20Z) says editing a component instance asks, on the page, whether to change all instances, create a variation, or edit just that component. Those are the author's replies, not README sentences. The entry uses “web only for now” as the scope; the stylesheet preview matches README step 4, “Each change stays previewed until it's really in your code”, and the extra detail stays in this log. The second announcement photo's slash menu also shows pilot-break-and-fix, pilot-make-accessible, afk, and better-accessibility. The README says Pilot adds only Make responsive and Props, so the card names only those two. publishedAt is the announcement's Taipei calendar date, 2026-12-04. sourceType is official-launch because the sources are the author's own announcement and the repo README, not a third-party review. Preview: the fourth photo, https://pbs.twimg.com/media/HYs3Mp5XUAAYyfm.jpg (1440×1440, no handwritten caption), scaled to 800×800 and padded 200px on the left and right with background #CCCCCC (sampled from the gray field near the corners, 204,204,204, not the dark panel pixel on the left edge) to a 1200×800 WebP; nothing cropped, no text added. The first three photos include the author's handwritten notes and were not used. No Nucleo marketing image was used; the account bio links Nucleo icons, and this entry does not add Nucleo. The README demo video https://github.com/user-attachments/assets/ec5ad851-35b6-4b15-b19e-57bb56b3db90 was not downloaded and was not replayed as a lab test. Dedupe: main c088c54 has no case id or slug pilot. Not done: npx usepilot and usepilot@latest init / update were not run, Pilot was not installed in an app, Claude Code / Codex / Cursor were not signed in to, the agent's sign-in page was not opened, and the official demo video was not replayed.",
+      "landing": {
+        "what": "作者本人做的一个早期预览：不另开一块画布，设计发生在你正在跑的页面上，改动最后由你已经在用的编程助手写成项目里的代码。README 写它配合 Claude Code、Codex 或 Cursor。作者在发布帖里回复目前只有 web。",
+        "whatEn": "An early preview by its author: there is no separate canvas. Design happens on the page you are already running, and the coding agent you already use writes the change into the project. The README says it works with Claude Code, Codex, or Cursor. In the announcement thread the author replied that it is web only for now.",
+        "steps": [
+          {
+            "title": "先读许可证，它不是普通 MIT",
+            "titleEn": "Read the license first: it is not plain MIT",
+            "body": "仓库的 LICENSE.md 是 Functional Source License 1.1、MIT Future License（FSL-1.1-MIT），版权 2026 Sebastiano Guerriero。可以免费使用、修改和分享，包括在工作中用；不能把它做成替代 Pilot 或功能实质相似的商业产品或服务。每个版本在发布两年后额外适用 MIT。发布帖里的 “Free and open source” 不能当成不加限制的开源。",
+            "bodyEn": "LICENSE.md in the repo is the Functional Source License 1.1, MIT Future License (FSL-1.1-MIT), copyright 2026 Sebastiano Guerriero. You may use, modify, and share it, including at work. You may not ship it as a commercial product or service that substitutes for Pilot or offers substantially similar functionality. Each version is additionally under MIT two years after release. “Free and open source” in the announcement post is not an unrestricted open-source grant.",
+            "links": [
+              {
+                "href": "https://github.com/sebastiano-guerriero/pilot/blob/main/LICENSE.md",
+                "label": "LICENSE.md（FSL-1.1-MIT）",
+                "labelEn": "LICENSE.md (FSL-1.1-MIT)"
+              }
+            ]
+          },
+          {
+            "title": "把安装提示贴进已有项目的助手对话",
+            "titleEn": "Paste the setup prompt into your agent's chat",
+            "body": "在项目里对 Claude Code、Codex 或 Cursor 粘贴：Set up Pilot in this project: run `npx usepilot@latest init` and follow what it prints. README 写助手会把 Pilot 加进项目，让它跟着开发服务器只在你的电脑上启动，不会进到正式站点；每个任务跑的是助手的终端程序，不是聊天窗口。这行命令会改项目文件。本库没有执行。",
+            "bodyEn": "In your project, paste this to Claude Code, Codex, or Cursor: Set up Pilot in this project: run `npx usepilot@latest init` and follow what it prints. The README says the agent adds Pilot so it starts with the dev server on your computer only and never ships to the live site, and that each job runs the agent's terminal app, not its chat window. The command changes project files. This library did not run it.",
+            "links": [
+              {
+                "href": "https://github.com/sebastiano-guerriero/pilot/blob/main/README.md",
+                "label": "Pilot README 安装段",
+                "labelEn": "Pilot README, install section"
+              }
+            ]
+          },
+          {
+            "title": "重启开发服务器，在页面上改，需要时登录",
+            "titleEn": "Restart the dev server, edit on the page, and sign in if asked",
+            "body": "重启开发服务器后打开你的应用。选中元素改属性，或对元素留言；输入 / 选用技能。改完用工具栏的 Send 交给助手。第一次发送可能会打开助手的登录页。快捷键是 Option+P（Windows 和 Linux 为 Alt+P）。平时需要你点批准的操作，README 写会被拒绝。本库没有登录，也没有在页面上改过。",
+            "bodyEn": "Restart the dev server and open your app. Select an element and edit a property, or comment on an element; type / to pick a skill. Send from the toolbar. The first send may open the agent's sign-in page. The shortcut is Option+P (Alt+P on Windows and Linux). The README says actions that would normally wait for your approval are refused. This library did not sign in and did not edit a page.",
+            "links": [
+              {
+                "href": "https://x.com/guerriero_se/status/2128871699324064095",
+                "label": "作者发布帖",
+                "labelEn": "Author's announcement"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "不是普通 MIT，也不是不加限制的开源。FSL-1.1-MIT 允许使用、修改和分享，包括在工作中用，但排除竞争用途：把软件做成替代 Pilot 或功能实质相似的商业产品或服务。每个版本在对外提供两年后才额外适用 MIT。",
+            "textEn": "Not plain MIT, and not unrestricted open source. FSL-1.1-MIT allows use, modification, and sharing, including at work, and excludes a Competing Use: a commercial product or service that substitutes for Pilot or offers substantially similar functionality. Each version is additionally under MIT only two years after it is made available."
+          },
+          {
+            "text": "早期预览（0.x）。README 写能用，但版本之间会变。作者回复目前只有 web。Pilot 只在开发时跑，不会进到正式站点。",
+            "textEn": "Early preview (0.x). The README says it works, and that things will change between versions. The author replied that it is web only for now. Pilot runs only while you develop and does not ship to the live site."
+          },
+          {
+            "text": "助手会改你的项目文件。README 写：平时需要你批准的操作会被拒绝，因为没有人在场应答；每个任务跑的是助手的终端程序，不是聊天窗口。第一次发送可能打开助手的登录页，模型费用仍走你自己的方案。",
+            "textEn": "The agent edits your project files. The README says actions that would normally need your approval are refused, because nobody is there to answer, and that each job runs the agent's terminal app, not its chat window. The first send may open the agent's sign-in page. Model charges stay on your own plan."
+          },
+          {
+            "text": "本库没有运行 `npx usepilot`，没有把 Pilot 装进任何应用，没有登录 Claude Code、Codex 或 Cursor，也没有把官方演示视频当作测试来回放。",
+            "textEn": "This library did not run `npx usepilot`, did not install Pilot in an app, did not sign in to Claude Code, Codex, or Cursor, and did not replay the official demo video as a test."
+          }
+        ],
+        "previewCredit": "预览：作者发布帖第四张官方界面图，等比缩小后左右补上原图的灰色背景，未裁切，未加字",
+        "previewCreditEn": "Preview: the fourth official UI still from the author's announcement, scaled down and padded left and right with the photo's gray background, not cropped, no text added"
+      }
+    },
+    {
+      "id": "freehand",
+      "slug": "freehand",
+      "title": "Freehand：大约 200 字提示词、一个 bash 工具，其余交给模型自己决定",
+      "titleEn": "Freehand: a ~200-word prompt, one bash tool, and the model decides the rest",
+      "kind": "tool",
+      "hook": "大约 200 字提示词、一个 bash 工具，其余交给模型自己决定。",
+      "hookEn": "A ~200-word prompt, one bash tool, and the model decides the rest.",
+      "summary": "Freehand（仓库 https://github.com/microsoft/FreeHand ，项目页 https://microsoft.github.io/FreeHand/ ，论文 https://arxiv.org/abs/2612.02442 ）是微软研究院 AgentOpt 系列里的 agent harness，项目自己的说法是把决定留给模型。它给模型大约 200 字、只描述运行环境的提示词，不写工作流或行为规则；只给一个 bash 工具，每条命令的超时由模型设置，需要的脚本和工具也由模型现写；上下文默认由模型自己管理，对话记录可以由模型改（终端里 `/context` 会在编辑器中打开它），不按固定阈值自动压缩。自动压缩仍是可选项，默认关闭。README 写要配前沿模型才划算；模型较弱时，传统或第一方 harness 仍然更好。目前是 alpha。安全要单独说清：Freehand 没有沙箱，模型的命令用你的权限直接跑，不会先问你；官方文档建议把不信任的代码放进容器或虚拟机。安装支持 macOS 和 Linux，CLI 和网页界面也可以在 WSL2 里的 Linux 上跑，原生 Windows 还没好。可以用 `curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`，或 `pip install freehand-ai`，或 `uv tool install freehand-ai`。然后 `freehand login`（用 ChatGPT Plus 或 Pro 继续，或 `freehand login openai` / `freehand login anthropic` 填 API key），再在项目里运行 `freehand`，或 `freehand web`，或无界面的 `freehand -p`。桌面应用是 beta，安装包未签名。PyPI 包名是 freehand-ai，因为 freehand 这个名字已被占用；许可证 MIT，版权 Microsoft Corporation。README 和论文里的分数、费用和时间是微软研究院的说法，只记在核验记录里，不是本库测的。本库没有安装 Freehand，没有登录，没有跑评测，没有下载权重，也没有调用付费 API。",
+      "summaryEn": "Freehand (repo https://github.com/microsoft/FreeHand , project page https://microsoft.github.io/FreeHand/ , paper https://arxiv.org/abs/2612.02442 ) is an agent harness in Microsoft Research's AgentOpt series. The project describes it as leaving the decisions to the model. It gives the model a prompt of about 200 words that only describes the runtime, with no workflow or behavioral rules; a single bash tool, with the model setting each command's timeout and building the scripts and tools it needs; and context the model manages itself. The model can edit the conversation transcript (in the terminal, `/context` opens it in your editor), and history is not compacted at a fixed threshold. Automatic compaction is still available and is off by default. The README says to use it with a frontier model; with weaker models, traditional or first-party harnesses still do better. It is alpha. The security point stands on its own: Freehand has no sandbox. The model's commands run with your permissions and nothing asks first. The official docs recommend a container or VM for code you do not trust. Install is macOS and Linux. The CLI and web interface also run in Linux under WSL2. Native Windows is not ready yet. You can use `curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`, or `pip install freehand-ai`, or `uv tool install freehand-ai`. Then `freehand login` (Continue with ChatGPT Plus or Pro, or an API key via `freehand login openai` or `freehand login anthropic`), then `freehand` in a project, or `freehand web`, or headless `freehand -p`. The desktop app is beta, and the installers are unsigned. The PyPI name is freehand-ai because the name freehand is already taken. The license is MIT, copyright Microsoft Corporation. Scores, cost, and time in the README and the paper are Microsoft Research's claims, recorded only in the verification log, and were not measured here. This library did not install Freehand, did not log in, did not run benchmarks, did not download weights, and did not call a paid API.",
+      "categories": [
+        "coding",
+        "engineering"
+      ],
+      "role": "Agent harness",
+      "sourceUrl": "https://github.com/microsoft/FreeHand",
+      "secondaryUrls": [
+        "https://microsoft.github.io/FreeHand/",
+        "https://arxiv.org/abs/2612.02442",
+        "https://pypi.org/project/freehand-ai/",
+        "https://github.com/microsoft/FreeHand/blob/main/docs/security.md",
+        "https://github.com/microsoft/FreeHand/blob/main/docs/container.md",
+        "https://github.com/microsoft/FreeHand/blob/main/docs/usage.md",
+        "https://news.ycombinator.com/item?id=50770612"
+      ],
+      "previewImage": "/previews/freehand.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "advanced",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "没有沙箱：模型的命令用你的权限直接执行，不会先问你。跑不信任的代码前先放进容器或虚拟机。安装脚本是把远程脚本交给 sh。登录会用到你的 ChatGPT 订阅或 API key。本库没有代为安装或登录。",
+      "approvalBoundaryEn": "There is no sandbox: the model's commands run with your permissions and nothing asks first. Put code you do not trust in a container or VM before you run it. The install script pipes a remote script into sh. Login uses your ChatGPT plan or an API key. This library did not install it or log in.",
+      "connectors": [
+        "bash",
+        "OpenAI",
+        "Anthropic",
+        "GitHub Copilot"
+      ],
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-05T12:10:00Z",
+      "qualityNote": "收录理由：一个把策略、工具和记忆都留给模型的编程 agent harness。提示词大约 200 字，只描述运行环境；工具只有 bash；上下文默认由模型自己改。来自微软研究院，MIT，论文和 PyPI 包都已公开。边界：alpha。没有沙箱，命令用你的权限执行，且不会先问你；官方建议不信任的代码放进容器或虚拟机。README 写模型较弱时第一方 harness 往往更好。桌面应用是未签名的 beta，原生 Windows 还没好。README 和论文里的分数、费用和时间都是微软研究院的说法，本库没有复跑。本库没有安装，没有登录，没有跑评测，没有下载权重，也没有调用付费 API。",
+      "qualityNoteEn": "Why listed: a coding-agent harness that leaves strategy, tools, and memory to the model. The prompt is about 200 words and only describes the runtime; the only tool is bash; the model edits its own context by default. It comes from Microsoft Research, under MIT, with a public paper and a PyPI package. Limits: alpha. There is no sandbox; commands run with your permissions and nothing asks first. The official docs recommend a container or VM for code you do not trust. The README says first-party harnesses still do better with weaker models. The desktop app is an unsigned beta, and native Windows is not ready. Scores, cost, and time in the README and the paper are Microsoft Research's claims and were not re-run here. This library did not install it, did not log in, did not run benchmarks, did not download weights, and did not call a paid API.",
+      "verifyLog": "2026-12-05 晚间（Asia/Taipei，约 20:00–20:10）：gh api repos/microsoft/FreeHand 于 2026-12-05T12:04:32Z 读到 stargazers_count 2005、forks_count 168、created_at 2026-11-17T09:07:41Z、pushed_at 2026-12-05T11:36:10Z、default_branch main、license SPDX MIT、homepage https://microsoft.github.io/FreeHand/ 、language Python、topics 含 agent-harness、agentopt、ai-agents、cli、coding-agent、llm-agents、terminal-agent。任务说明起草时星数是 2003，本条用这次 API 读到的 2005，不把差数写成增长结论。LICENSE 为 MIT License，Copyright (c) Microsoft Corporation。pyproject.toml：name freehand-ai（注释写 PyPI 上 freehand 已被占用，命令、导入包和 harness 都叫 freehand）、license MIT、authors Microsoft Corporation、requires-python >=3.10、classifiers 含 Development Status :: 3 - Alpha、scripts.freehand = freehand.cli:main。PyPI JSON https://pypi.org/pypi/freehand-ai/json ：version 0.1.2，summary “An agent harness that leaves the decisions to the model, including what stays in its context.”，requires_python >=3.10；wheel 上传时间 2026-12-04T12:23:54.785309Z。GitHub Releases：v0.1.0（Preview）published 2026-12-03T01:21:09Z，v0.1.1 2026-12-03T04:53:19Z，v0.1.2（Preview）prerelease 2026-12-04T12:49:03Z。publishedAt 用第一枚标记版本 v0.1.0 的日期 2026-12-03（台北同日 09:21）。README News 只写 [2026.12] Released the Freehand paper and open-sourced freehand-ai on PyPI，没有精确到日。arXiv API id 2612.02442v1：title Freehand: The Bitter Lesson Comes to Agent Harnesses，published 2026-12-01T18:59:11Z（台北 2026-12-02 02:59），作者 Zezi Zeng、Yuke Zhao、Muzhao Tian、Yifan Yang、Qi Dai、Bei Liu、Kai Qiu、Bohan Zhuang、Jihua Zhu、Chong Luo；摘要称 11 个设置里分数更高、平均高 5.1 分、费用低 49%，并写 with lower-tier models the first-party harnesses win again。这些数字是论文摘要的说法，本库没有复跑。项目页 https://microsoft.github.io/FreeHand/ HTTP 200，title 同论文标题。Hacker News Algolia：item 50770612，created_at 2026-12-05T05:29:40Z，title FreeHand，url https://microsoft.github.io/FreeHand/ ，核对时 86 points、41 comments。README 安装段：macOS and Linux；CLI 和 web 也可在 WSL2 的 Linux 上跑；Native Windows: coming soon。命令为 curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh ，或 pip install freehand-ai，或 uv tool install freehand-ai。Quick start：freehand login（Continue with ChatGPT Plus or Pro，或 freehand login openai | anthropic）、freehand、freehand -p、freehand web。桌面应用标 beta，未签名，并给出 xattr -cr /Applications/Freehand.app。Alpha 段原文：Freehand has no sandbox: the model's commands run with your permissions and nothing asks first. Use a container or VM for code you do not trust. docs/security.md 与 docs/container.md 均能取到。README The idea：约 200 字运行环境描述、一个 bash、模型自己修剪历史；Before the task begins the model sees about 0.35K tokens and one tool。docs/usage.md：`/context` open the model's editable transcript in `$EDITOR`。docs/config.md：Context remains model-managed by default: Freehand does not summarize or remove history automatically. compaction.enabled 默认 false。厂商评测只记在这里，不是本库测量：README Results 写 11 个设置（五个基准、GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon）里每一项分数最高且费用最低，相对第一方 harness 平均高 5.1 分、费用低 49%，并写也高于 OpenCode、Pi、DeepSeek Harness 和只给 bash 的 mini-swe-agent；对照重跑里其他 harness 平均每项多花 17–62% 时间。README 配图 alt 还写平均分 63.2%、每项平均费用 $3.23、归一化时间 31.7 分钟。弱模型一段写顺序反过来：Terminal-Bench 4 上 GPT-6 Sol 是 Codex 34.9% 对 29.2%，Claude Sonnet 5.5 是 Claude Code 41.6% 对 34.9%，DeepSeek V4.1 Flash 是 DeepSeek Harness 28.9% 对 23.8%。十一行对照表在 README，本段不逐格重抄，也没有跑 docs/benchmarks.md。预览取 README 的 docs/assets/desktop-demo.webp（动画 WebP，1600×1075，1020 帧）。用 webpmux 抽出第 191 帧，是官方演示里 textkit 项目的应用首页（侧栏、新对话、输入框、模型选择），不是开场商标动画，也不是文末那张写着测试通过的结果帧，更不是 readme-header-benchmarks.png 或项目页的 case-gui 对照图、social-preview 标题卡。缩成 1191×800，左补 4px（边缘色 247,247,247）、右补 5px（255,255,255），成 1200×800 WebP，没有裁切，没有加字。未做：没有执行 install.sh，没有 pip 或 uv 安装，没有 freehand login，没有运行 freehand / freehand web / freehand -p，没有下载桌面安装包，没有跑评测，没有下载模型权重，没有调用付费 API。去重：main c088c54 的 cases 里没有 id 或 slug freehand。",
+      "verifyLogEn": "2026-12-05 evening (Asia/Taipei, about 20:00–20:10): gh api repos/microsoft/FreeHand at 2026-12-05T12:04:32Z returned stargazers_count 2005, forks_count 168, created_at 2026-11-17T09:07:41Z, pushed_at 2026-12-05T11:36:10Z, default_branch main, license SPDX MIT, homepage https://microsoft.github.io/FreeHand/ , language Python, topics including agent-harness, agentopt, ai-agents, cli, coding-agent, llm-agents, terminal-agent. The briefing earlier the same day said 2003 stars; this entry uses the later API read of 2005 and does not treat the difference as a growth claim. LICENSE is the MIT License, Copyright (c) Microsoft Corporation. pyproject.toml: name freehand-ai (the comment says freehand is taken on PyPI; the command, import package, and harness are all called freehand), license MIT, authors Microsoft Corporation, requires-python >=3.10, classifiers include Development Status :: 3 - Alpha, scripts.freehand = freehand.cli:main. PyPI JSON https://pypi.org/pypi/freehand-ai/json : version 0.1.2, summary “An agent harness that leaves the decisions to the model, including what stays in its context.”, requires_python >=3.10; wheel upload 2026-12-04T12:23:54.785309Z. GitHub Releases: v0.1.0 (Preview) published 2026-12-03T01:21:09Z, v0.1.1 2026-12-03T04:53:19Z, v0.1.2 (Preview) prerelease 2026-12-04T12:49:03Z. publishedAt uses the first tagged release, v0.1.0, dated 2026-12-03 (09:21 the same day in Taipei). The README News line only says [2026.12] Released the Freehand paper and open-sourced freehand-ai on PyPI, with no day. arXiv API id 2612.02442v1: title Freehand: The Bitter Lesson Comes to Agent Harnesses, published 2026-12-01T18:59:11Z (2026-12-02 02:59 Taipei), authors Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Qi Dai, Bei Liu, Kai Qiu, Bohan Zhuang, Jihua Zhu, Chong Luo. The abstract says it scores higher in all 11 settings, by 5.1 points on average at 49% lower cost, and that with lower-tier models the first-party harnesses win again. Those figures are the abstract's claims and were not re-run here. Project page https://microsoft.github.io/FreeHand/ HTTP 200, title matching the paper. Hacker News via Algolia: item 50770612, created_at 2026-12-05T05:29:40Z, title FreeHand, url https://microsoft.github.io/FreeHand/ , 86 points and 41 comments at the check. README install: macOS and Linux; the CLI and web interface also run in Linux under WSL2; Native Windows: coming soon. Commands: curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh , or pip install freehand-ai, or uv tool install freehand-ai. Quick start: freehand login (Continue with ChatGPT Plus or Pro, or freehand login openai | anthropic), freehand, freehand -p, freehand web. The desktop app is marked beta and unsigned, and the README shows xattr -cr /Applications/Freehand.app. The alpha line reads: Freehand has no sandbox: the model's commands run with your permissions and nothing asks first. Use a container or VM for code you do not trust. docs/security.md and docs/container.md were both fetched. README “The idea”: a runtime description of about 200 words, one bash tool, and the model prunes its own history; before the task the model sees about 0.35K tokens and one tool. docs/usage.md: `/context` opens the model's editable transcript in `$EDITOR`. docs/config.md: Context remains model-managed by default: Freehand does not summarize or remove history automatically. compaction.enabled defaults to false. Vendor benchmarks are recorded only here and were not measured by this library. The README Results section says that in 11 settings (five benchmarks with GPT-6-astra, Claude Opus 5.5, and Gemini 4 Carbon) Freehand had the highest score and the lowest cost in every one, 5.1 points higher at 49% lower cost against the first-party harnesses, and that it also beat OpenCode, Pi, DeepSeek Harness, and the bash-only mini-swe-agent; in a controlled rerun the other harnesses took 17–62% longer. The README figure alt also states a mean score of 63.2%, a mean cost of $3.23 per task, and a mean normalized time of 31.7 minutes. The weaker-model paragraph says the order reverses on Terminal-Bench 4: GPT-6 Sol, Codex 34.9% vs 29.2%; Claude Sonnet 5.5, Claude Code 41.6% vs 34.9%; DeepSeek V4.1 Flash, DeepSeek Harness 28.9% vs 23.8%. The eleven-row table is in the README; this log does not reprint every cell, and docs/benchmarks.md was not run. Preview: frame 191 of the README's docs/assets/desktop-demo.webp (animated WebP, 1600×1075, 1020 frames), the app home in the official textkit demo (sidebar, new conversation, composer, model picker), not the opening logo, not the later frame that reports tests passing, and not readme-header-benchmarks.png, the project page's case-gui comparison, or the social-preview title card. Scaled to 1191×800 and padded 4px on the left (edge color 247,247,247) and 5px on the right (255,255,255) to a 1200×800 WebP; nothing cropped, no text added. Not done: install.sh was not run, pip and uv were not used to install it, freehand login was not run, freehand / freehand web / freehand -p were not run, the desktop installers were not downloaded, benchmarks were not run, model weights were not downloaded, and no paid API was called. Dedupe: main c088c54 has no case id or slug freehand.",
+      "landing": {
+        "what": "微软研究院 AgentOpt 系列里的一个 alpha 编程 agent harness。项目页和论文的题目都是 Freehand: The Bitter Lesson Comes to Agent Harnesses。它的规则是少替模型做决定：短提示词、一个 bash、上下文由模型自己改。人类这一侧仍有终端、网页界面和 beta 桌面应用。",
+        "whatEn": "An alpha coding-agent harness in Microsoft Research's AgentOpt series. The project page and the paper share the title Freehand: The Bitter Lesson Comes to Agent Harnesses. Its rule is to decide less for the model: a short prompt, one bash tool, and context the model edits. On the human side there is still a terminal, a web UI, and a beta desktop app.",
+        "contrast": {
+          "caption": "下面是 Freehand README 自己的对照，不是本库测量，也不是对 Codex、Claude Code 或其他 harness 的独立核对。",
+          "captionEn": "The rows below are Freehand's own README comparison, not a measurement by this library, and not an independent check of Codex, Claude Code, or any other harness.",
+          "leftLabel": "README 所说的常见 harness",
+          "leftLabelEn": "A typical harness, as the README describes it",
+          "rightLabel": "Freehand",
+          "rightLabelEn": "Freehand",
+          "rows": [
+            {
+              "aspect": "提示词",
+              "aspectEn": "Prompt",
+              "left": "README 说常见 harness 在长系统提示里写规则、流程和提醒",
+              "leftEn": "The README says a typical harness puts rules, workflows, and reminders in a long system prompt",
+              "right": "大约 200 字，只描述运行环境，不写行为规则",
+              "rightEn": "About 200 words that only describe the runtime, with no behavioral rules"
+            },
+            {
+              "aspect": "工具",
+              "aspectEn": "Tools",
+              "left": "README 说常见 harness 提供几十个预先设计的工具，超时也是固定的",
+              "leftEn": "The README says a typical harness ships dozens of pre-designed tools and fixed timeouts",
+              "right": "只有一个 bash，超时由模型设置，脚本由模型现写",
+              "rightEn": "One bash tool; the model sets timeouts and writes the scripts it needs"
+            },
+            {
+              "aspect": "上下文",
+              "aspectEn": "Context",
+              "left": "README 说常见 harness 按固定阈值自动压缩",
+              "leftEn": "The README says a typical harness compacts automatically at a fixed threshold",
+              "right": "默认由模型自己改记录；自动压缩是可选项，默认关闭",
+              "rightEn": "The model edits the transcript by default; automatic compaction is optional and off"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先读安全说明：没有沙箱",
+            "titleEn": "Read the security note first: there is no sandbox",
+            "body": "README 写模型的命令用你的权限直接执行，不会先问你。不信任的代码，官方建议放进容器或虚拟机。仓库内容也按不受信任的输入处理。本库没有安装，也没有代为放进容器。",
+            "bodyEn": "The README says the model's commands run with your permissions and nothing asks first. For code you do not trust, the official docs recommend a container or VM. Repository content is treated as untrusted input. This library did not install it and did not place it in a container.",
+            "links": [
+              {
+                "href": "https://github.com/microsoft/FreeHand/blob/main/docs/security.md",
+                "label": "安全说明",
+                "labelEn": "Security model"
+              },
+              {
+                "href": "https://github.com/microsoft/FreeHand/blob/main/docs/container.md",
+                "label": "容器或虚拟机",
+                "labelEn": "Container or VM"
+              }
+            ]
+          },
+          {
+            "title": "在 macOS 或 Linux 上安装",
+            "titleEn": "Install on macOS or Linux",
+            "body": "README 给了两条路：把安装脚本交给 sh（`curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`），或 `pip install freehand-ai` / `uv tool install freehand-ai`。脚本会在缺少 uv 时安装 uv。原生 Windows 还没好；WSL2 里的 Linux 可以跑 CLI 和网页界面。先读脚本再决定要不要跑。本库没有执行。",
+            "bodyEn": "The README gives two routes: pipe the install script into sh (`curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh`), or `pip install freehand-ai` / `uv tool install freehand-ai`. The script installs uv if it is missing. Native Windows is not ready; Linux under WSL2 can run the CLI and the web UI. Read the script before you run it. This library did not run it.",
+            "links": [
+              {
+                "href": "https://github.com/microsoft/FreeHand#install",
+                "label": "README 安装段",
+                "labelEn": "README install section"
+              },
+              {
+                "href": "https://pypi.org/project/freehand-ai/",
+                "label": "PyPI：freehand-ai",
+                "labelEn": "PyPI: freehand-ai"
+              }
+            ]
+          },
+          {
+            "title": "登录后在项目里运行",
+            "titleEn": "Log in, then run it in a project",
+            "body": "`freehand login` 可以用 ChatGPT Plus 或 Pro，或用 `freehand login openai` / `freehand login anthropic` 提供 API key。然后在项目目录运行 `freehand`，或 `freehand web`，或 `freehand -p` 做无界面的一次任务。桌面应用是可选的 beta，macOS 安装包未签名。登录和模型调用都算在你自己的订阅或 API 上。本库没有登录，也没有调用。",
+            "bodyEn": "`freehand login` can continue with ChatGPT Plus or Pro, or take an API key via `freehand login openai` / `freehand login anthropic`. Then run `freehand` in a project, or `freehand web`, or `freehand -p` for one headless task. The desktop app is an optional beta, and the macOS installer is unsigned. Login and model calls bill your own plan or API key. This library did not log in and did not call a model.",
+            "links": [
+              {
+                "href": "https://github.com/microsoft/FreeHand/blob/main/docs/usage.md",
+                "label": "使用说明",
+                "labelEn": "Usage"
+              },
+              {
+                "href": "https://arxiv.org/abs/2612.02442",
+                "label": "论文",
+                "labelEn": "Paper"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "没有沙箱，也没有批准提示。模型的命令用你的文件、网络、凭证和环境变量执行。官方文档建议不信任的代码放进容器或虚拟机。安装脚本是把远程脚本直接交给 sh。",
+            "textEn": "There is no sandbox and no approval prompt. The model's commands run with your files, network, credentials, and environment variables. The official docs recommend a container or VM for code you do not trust. The install script pipes a remote script straight into sh."
+          },
+          {
+            "text": "alpha。桌面应用是未签名的 beta。原生 Windows 还没好。README 写要配前沿模型；模型较弱时，第一方 harness 仍然更好。这句话是 README 的说法。",
+            "textEn": "Alpha. The desktop app is an unsigned beta. Native Windows is not ready. The README says to use a frontier model, and that first-party harnesses still do better with weaker models. That sentence is the README's statement."
+          },
+          {
+            "text": "README 和论文里的分数、费用和时间是微软研究院的说法，不是本库测的，也不出现在这条的公开摘要里当作已核实的结果。",
+            "textEn": "Scores, cost, and time in the README and the paper are Microsoft Research's claims. This library did not measure them, and they are not stated as checked results in the public summary."
+          },
+          {
+            "text": "许可证是 MIT，版权 Microsoft Corporation。PyPI 上的包名是 freehand-ai。本库没有安装，没有登录，没有跑评测，没有下载权重，也没有调用付费 API。",
+            "textEn": "The license is MIT, copyright Microsoft Corporation. The PyPI package name is freehand-ai. This library did not install it, did not log in, did not run benchmarks, did not download weights, and did not call a paid API."
+          }
+        ],
+        "previewCredit": "预览：官方桌面演示动画中的一帧（应用首页），等比缩小后左右补边，未裁切，未加字",
+        "previewCreditEn": "Preview: one frame of the official desktop demo (the app home screen), scaled down and padded left and right, not cropped, no text added"
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12409,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-05T12:10:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 223,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12742,23 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://github.com/sebastiano-guerriero/pilot",
+      "https://github.com/sebastiano-guerriero/pilot/blob/main/LICENSE.md",
+      "https://github.com/sebastiano-guerriero/pilot/blob/main/README.md",
+      "https://x.com/guerriero_se/status/2128871699324064095",
+      "https://x.com/guerriero_se/status/2128871699722486225",
+      "https://www.npmjs.com/package/usepilot",
+      "https://pbs.twimg.com/media/HYs3Mp5XUAAYyfm.jpg",
+      "https://github.com/microsoft/FreeHand",
+      "https://microsoft.github.io/FreeHand/",
+      "https://arxiv.org/abs/2612.02442",
+      "https://pypi.org/project/freehand-ai/",
+      "https://github.com/microsoft/FreeHand/blob/main/docs/security.md",
+      "https://github.com/microsoft/FreeHand/blob/main/docs/container.md",
+      "https://github.com/microsoft/FreeHand/blob/main/docs/usage.md",
+      "https://news.ycombinator.com/item?id=50770612",
+      "https://github.com/microsoft/FreeHand/blob/main/docs/assets/desktop-demo.webp"
     ]
   }
 }
