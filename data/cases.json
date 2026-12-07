@@ -1,6 +1,402 @@
 {
   "cases": [
     {
+      "id": "gmail-ai-inbox",
+      "slug": "gmail-ai-inbox",
+      "title": "Gmail AI Inbox：左侧汇总待办和要跟上的话题",
+      "titleEn": "Gmail AI Inbox: suggested to-dos and topics in a left-panel view",
+      "kind": "tool",
+      "hook": "Gmail 左侧单独一栏，汇总待办和要跟上的话题。",
+      "hookEn": "A left-panel Gmail view for suggested to-dos and topics to catch up on.",
+      "summary": "Gmail AI Inbox 是 Gmail 左侧的一栏。帮助中心（https://support.google.com/mail/answer/16845247?hl=en ）写：打开后有两块，Suggested to-dos 从新进来的邮件里挑需要处理的事，并用加粗文字写出要做什么，例如水电费或信用卡账单的到期日；Topics to catch up on 把散在多条线程里的重要进展收成短摘要，例子包括即将出行、餐厅预订和购买确认。帮助中心还写：目前是 beta，以后可能变；使用受 Google Cloud 服务条款约束，预发布功能的专门条款不适用。它只取 Primary 标签里的邮件，不取 Social、Promotions 等其它标签；会滤掉垃圾邮件，以及你已经归档、删除、静音或延后的邮件；不支持附件、委托收件箱和加密邮件。帮助中心写这个功能只在美国、只提供英语。谁能用，三处官方文字不是同一句，这里分开记。帮助中心：个人 Google 账号需要符合条件的 Google AI 方案，列出的是 Google AI Plus、Google AI Pro、Google AI Ultra；工作账号需要符合条件的 Google Workspace 方案，方案名单它没有写在这一页，而是链到「Learn more about Gemini features and plans」。那一页今天打开的对照表里，Gmail 的 AI Inbox 一行，工作方案是 Business Standard、Business Plus、Enterprise Standard、Enterprise Plus、Frontline Plus；个人方案同样是 Google AI Plus、Google AI Pro、Google AI Ultra。12 月 2 日的 Workspace 博客写的是另一句：AI Inbox 现已向美国（仅英语）网页和移动应用上的 Google Workspace Plus、Standard 和 Starter 商业方案开放，并新加了实时更新和 “Bundled for you”，会把近期邮件按个性化类别捆在一起（例子是 Newsletters、Promotions、Calendar Updates、Document Shares），可以一次归档。帮助中心没有写 Bundled for you，也没有把 Starter 写进 AI Inbox；博客没有写 beta，也没有写个人 Google AI 方案。本条不把这三套说法收成一句。使用前要在 Gmail 里同时打开 Smart features in Google Workspace 和 Smart features in other Google products。帮助中心写，打开之后可能要几小时，第一批待办和话题最多可能要 7 天；如果最近没有收发邮件，AI Inbox 可能是空的。话题区的 Mark all as read 也会把相关的 Gmail 邮件标成已读。适合想先在左边看该处理什么、而不是从主列表里翻的人。本库没有登录 Gmail 或任何 Google 账号，没有打开 Smart features，也没有使用 AI Inbox。",
+      "summaryEn": "Gmail AI Inbox is a left-panel view in Gmail. The help center (https://support.google.com/mail/answer/16845247?hl=en ) says that opening it shows two sections: Suggested to-dos, high-priority items from incoming mail with the action in bold, such as a due date on a utility or credit-card bill; and Topics to catch up on, short summaries of updates that are otherwise scattered across threads, with examples including upcoming travel, restaurant reservations, and purchase confirmations. The help center also says it is currently in beta and may change, that use is covered by the Google Cloud Terms of Service, and that the specific terms for pre-release features do not apply. It only surfaces messages in the Primary tab, not Social or Promotions; it filters out spam and messages you archive, delete, mute, or snooze; and it does not support attachments, delegated inboxes, or encrypted emails. The help center says the feature is only available in the US and in English. Who can use it is three official wordings, kept separate here. The help center says a personal Google Account needs an eligible Google AI plan and lists Google AI Plus, Google AI Pro, and Google AI Ultra; a work account needs an eligible Google Workspace plan, and the plan list is not on that page — it links to “Learn more about Gemini features and plans.” On the comparison table that page showed today, the Gmail AI Inbox row lists Business Standard, Business Plus, Enterprise Standard, Enterprise Plus, and Frontline Plus for work, and Google AI Plus, Google AI Pro, and Google AI Ultra for personal plans. The December 2 Workspace blog says something else: AI Inbox is now available to Google Workspace Plus, Standard, and Starter business plans in the U.S. (English only) on web and mobile, with real-time updates and a “Bundled for you” section that groups recent messages into personalized categories (the examples are Newsletters, Promotions, Calendar Updates, and Document Shares) so they can be archived in one click. The help center does not mention Bundled for you and does not name Starter for AI Inbox; the blog does not say beta and does not mention personal Google AI plans. This entry does not merge the three wordings into one sentence. Before it can run, Gmail needs both Smart features in Google Workspace and Smart features in other Google products turned on. The help center says that after you turn them on it can take a few hours, and up to 7 days for the first to-dos and topics; AI Inbox may appear empty if you have not sent or received email recently. Mark all as read in a topic also marks the affected Gmail messages read. Useful if you want the left panel to show what needs attention before you scroll the main list. This library did not sign in to Gmail or any Google account, did not turn on Smart features, and did not use AI Inbox.",
+      "categories": [
+        "productivity",
+        "automation",
+        "daily-digest"
+      ],
+      "role": "邮件助手",
+      "sourceUrl": "https://support.google.com/mail/answer/16845247?hl=en",
+      "secondaryUrls": [
+        "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+        "https://support.google.com/mail/answer/13952129?hl=en"
+      ],
+      "previewImage": "/previews/gmail-ai-inbox.webp",
+      "sourceType": "official-docs",
+      "language": "zh",
+      "difficulty": "starter",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "打开 Smart features，或点 Mark all as read（会把相关 Gmail 邮件标成已读）之前，先确认这是你自己的账号、以及帮助中心和方案页上写的条件。本库没有代为登录或打开这些开关。",
+      "approvalBoundaryEn": "Before you turn on Smart features, or click Mark all as read (which also marks the affected Gmail messages read), confirm it is your account and that you meet the conditions the help center and the plans page state. This library did not sign in or turn those settings on.",
+      "connectors": [
+        "Gmail",
+        "Google Workspace"
+      ],
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-07T01:07:08Z",
+      "qualityNote": "收录理由：要处理的邮件和要跟上的话题散在很多线程里，AI Inbox 把它们收进 Gmail 左侧单独一栏。帮助中心写它仍是 beta，个人账号列出 Google AI Plus、Pro、Ultra，工作账号只写“符合条件的 Workspace 方案”并链到方案页，而且只在美国、英语可用。12 月 2 日博客写的是商业方案 Plus、Standard 和 Starter，并写了实时更新和 Bundled for you。方案对照页上 AI Inbox 这一行是 Business Standard、Business Plus、Enterprise Standard、Enterprise Plus、Frontline Plus，没有 Business Starter。三套说法都留着，不合成一句。帮助中心没有写第一次开放的日期，只写目前是 beta，所以不另编一个更早的上线日。边界：只看 Primary，不含附件、委托收件箱和加密邮件；Mark all as read 会把相关邮件标成已读。同一篇博客里的其它更新不是这个功能。本库没有登录，没有打开 Smart features，也没有使用 AI Inbox。",
+      "qualityNoteEn": "Why listed: mail you need to act on and topics you need to catch up on sit across many threads, and AI Inbox gathers them in a column on the left of Gmail. The help center still calls it beta, lists Google AI Plus, Pro, and Ultra for personal accounts, says only that work accounts need an eligible Workspace plan and links out for the list, and limits it to the US and English. The December 2 blog instead names business plans Plus, Standard, and Starter, and adds real-time updates and Bundled for you. On the plans comparison page the AI Inbox row is Business Standard, Business Plus, Enterprise Standard, Enterprise Plus, and Frontline Plus, with no Business Starter. All three wordings stay; they are not merged into one sentence. The help center gives no first-availability date, only that it is currently in beta, so no earlier ship date is invented here. Limits: Primary tab only, and no attachments, delegated inboxes, or encrypted mail; Mark all as read also marks the affected messages read. Other updates in the same blog are not this feature. This library did not sign in, did not turn on Smart features, and did not use AI Inbox.",
+      "verifyLog": "2026-12-07 上午（Asia/Shanghai，约 09:00）：帮助中心 https://support.google.com/mail/answer/16845247?hl=en curl HTTP 200，canonical 为同一地址加 co=GENIE.Platform=Desktop，打开的是电脑版帮助。页首 Important：AI Inbox is currently in beta and may change over time. Your use of AI Inbox is covered by the Google Cloud Terms of Service, and the specific terms for pre-release features do not apply. 两节原文：Suggested to-dos: This section shows high-priority items from incoming emails that need your attention. It also explains what you need to do in bold text, like a due date for a utility or credit-card bill. Topics to catch up on: This section provides a quick summary of important updates across projects and topics. 范围原文：Only surfaces information from messages in your “Primary” tab and not other tabs, such as “Social” or “Promotions.” Filters out messages like spam or that you archive, delete, mute, or snooze. Does not support attachments, delegated inboxes, or encrypted emails. What you need：This feature is only available in the US and in English. 个人账号列出 Google AI Plus、Google AI Pro、Google AI Ultra（分别链到 /googleone/answer/16882689、14534406、16286513，这三页没有再打开）。工作账号原文：You need an eligible Google Workspace plan. Learn more about Gemini features and plans. 链接是 https://support.google.com/mail/answer/13952129?hl=en 。Smart features 原文要求同时打开 Smart features in Google Workspace 和 Smart features in other Google products，链到 /mail/answer/15604322，该页没有再打开。Tip：After you turn on smart features, it can take a few hours. It may take up to 7 days for your first set of to-dos and topics to appear. 空状态：Your AI Inbox may appear empty if you have not sent or received emails recently. Mark all as read 原文：This also changes all affected emails to read in your Gmail inbox. 帮助页没有 Bundled for you，也没有写出第一次上线日期。方案页 curl HTTP 200，标题 Get started with Google Workspace with Gemini。功能简介表里 AI Inbox 的描述是 Review top priorities and topics to catch up on from your inbox. Compare Gemini features in Google Workspace 一节的 AI Inbox 行，今天读到的格子是 Business Standard、Business Plus、Enterprise Standard、Enterprise Plus、Frontline Plus；同一张表里 AI Overview for email threads 另含 Business Starter 和 Nonprofits，AI Inbox 这一行没有这两格。Compare Gemini features in Google AI plans 一节的 AI Inbox 行是 Google AI Plus、Google AI Pro、Google AI Ultra。该页没有写 beta。博客 https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more curl HTTP 200。页面可见日期是 December 2, 2026；meta track-metadata-page_last_published 为 2026-12-02 20:12:00；JSON-LD datePublished 为 2026-12-03。publishedAt 用页面上写给读者的 December 2, 2026，即 2026-12-02，不用 JSON-LD 的 12 月 3 日，也不另编帮助中心里没有的更早上线日。博客 AI Inbox 段原文：AI Inbox is now available to Google Workspace Plus, Standard, and Starter business plans in the U.S. (English only) across web and mobile apps. We've introduced powerful new capabilities, including real-time updates and our new \"Bundled for you\" section. This feature automatically groups recent messages into personalized categories (such as Newsletters, Promotions, Calendar Updates, and Document Shares), allowing you to archive them in a single click. 配图说明：AI Inbox in Gmail highlights Suggested to-dos and Topics to catch up on in a dedicated left-panel view. 博客标题含 skills，正文读到的其它小节是 Vids（最长 15 秒）、Slides 整页改稿、Meet 的 Take notes for me 之后发到 Chat 的纪要、以及 Microsoft 365 加密邮件和敏感度标签迁移。没有读到单独的 Meet 视频回顾一节。这些都不记成 AI Inbox 的功能，今天也不另开卡。预览：博客配图 https://storage.googleapis.com/gweb-cloudblog-publish/original_images/28634_blogasset_v02_JB.gif （HTTP 200，875×492，约 11.66 秒）第 4 秒的一帧，等比放到 1200×675，用原图上下边缘像素各补 62px 和 63px，成 1200×800 WebP，未裁切，未加字。帮助页插图是另一条 1440×810 的动图（lh3，=s0 返回 image/gif），说明文字写的是点开左侧 AI Inbox；没有用那条动图做预览，因为博客这一帧同时能看到 Suggested to-dos 和 Topics。去重：main c088c54 的 data 里没有 gmail-ai-inbox、16845247 或这篇博客地址；93 个打开的 PR 的 cases.json 和 changelog 也没有这条 id。未做：没有登录 Gmail 或 Google，没有打开 Smart features，没有点 Mark all as read，没有使用 AI Inbox，没有打开 Google AI Plus/Pro/Ultra 三个方案详情页。",
+      "verifyLogEn": "2026-12-07 morning (Asia/Shanghai, about 09:00): help center https://support.google.com/mail/answer/16845247?hl=en curl HTTP 200; the canonical URL adds co=GENIE.Platform=Desktop, so the page opened is the computer article. The opening Important line: AI Inbox is currently in beta and may change over time. Your use of AI Inbox is covered by the Google Cloud Terms of Service, and the specific terms for pre-release features do not apply. The two sections, in the page's words: Suggested to-dos: This section shows high-priority items from incoming emails that need your attention. It also explains what you need to do in bold text, like a due date for a utility or credit-card bill. Topics to catch up on: This section provides a quick summary of important updates across projects and topics. Scope, in the page's words: Only surfaces information from messages in your “Primary” tab and not other tabs, such as “Social” or “Promotions.” Filters out messages like spam or that you archive, delete, mute, or snooze. Does not support attachments, delegated inboxes, or encrypted emails. What you need: This feature is only available in the US and in English. Personal accounts list Google AI Plus, Google AI Pro, and Google AI Ultra (linking /googleone/answer/16882689, 14534406, and 16286513; those three pages were not opened). Work accounts: You need an eligible Google Workspace plan. Learn more about Gemini features and plans. The link is https://support.google.com/mail/answer/13952129?hl=en . Smart features must both be on: Smart features in Google Workspace and Smart features in other Google products, linking /mail/answer/15604322, which was not opened. Tip: After you turn on smart features, it can take a few hours. It may take up to 7 days for your first set of to-dos and topics to appear. Empty state: Your AI Inbox may appear empty if you have not sent or received emails recently. Mark all as read: This also changes all affected emails to read in your Gmail inbox. The help page does not mention Bundled for you and gives no first-availability date. The plans page curl HTTP 200, title Get started with Google Workspace with Gemini. In the feature list, AI Inbox is described as Review top priorities and topics to catch up on from your inbox. In Compare Gemini features in Google Workspace, the AI Inbox cells read today were Business Standard, Business Plus, Enterprise Standard, Enterprise Plus, and Frontline Plus. On the same table, AI Overview for email threads also includes Business Starter and Nonprofits; the AI Inbox row does not. In Compare Gemini features in Google AI plans, the AI Inbox row is Google AI Plus, Google AI Pro, and Google AI Ultra. That page does not say beta. Blog https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more curl HTTP 200. The visible date is December 2, 2026; meta track-metadata-page_last_published is 2026-12-02 20:12:00; JSON-LD datePublished is 2026-12-03. publishedAt uses the date shown to readers, December 2, 2026, not the JSON-LD December 3, and no earlier ship date is invented from the help center. The blog's AI Inbox paragraph: AI Inbox is now available to Google Workspace Plus, Standard, and Starter business plans in the U.S. (English only) across web and mobile apps. We've introduced powerful new capabilities, including real-time updates and our new \"Bundled for you\" section. This feature automatically groups recent messages into personalized categories (such as Newsletters, Promotions, Calendar Updates, and Document Shares), allowing you to archive them in a single click. Caption: AI Inbox in Gmail highlights Suggested to-dos and Topics to catch up on in a dedicated left-panel view. The blog title includes the word skills. The other sections read in the body are Vids (clips up to 15 seconds), full-deck editing in Slides, a Chat recap after Meet “Take notes for me,” and Microsoft 365 encrypted-mail and sensitivity-label migration. No separate Meet video-recap section was found. None of those are recorded as AI Inbox features, and none is its own card today. Preview: a frame at 4 seconds from the blog figure https://storage.googleapis.com/gweb-cloudblog-publish/original_images/28634_blogasset_v02_JB.gif (HTTP 200, 875×492, about 11.66 seconds), scaled to 1200×675 and padded 62px above and 63px below by extending the image's own top and bottom edge pixels, to a 1200×800 WebP; nothing cropped, no text added. The help-page illustration is a different 1440×810 animation (lh3, =s0 returned image/gif) whose alt text describes clicking AI Inbox in the left menu; it was not used as the preview, because the blog frame shows Suggested to-dos and Topics together. Dedupe: gmail-ai-inbox, 16845247, and this blog URL are absent from data on main c088c54; the cases.json and changelog of all 93 open PRs also lack this id. Not done: no sign-in to Gmail or Google, Smart features were not turned on, Mark all as read was not clicked, AI Inbox was not used, and the three Google AI Plus/Pro/Ultra plan pages were not opened.",
+      "landing": {
+        "what": "Gmail 左侧的一个视图，把“该处理的邮件”和“该跟上的话题”从主收件箱里抽出来放在一起。帮助中心按电脑版步骤写：设置里 Inbox 一页有 Show AI Inbox，勾上之后在左侧点 AI Inbox，需要时点 Refresh。它仍被帮助中心标成 beta。12 月 2 日的博客把同一次 Workspace 更新里的实时更新和 Bundled for you 写在 AI Inbox 名下；帮助中心正文没有这两项。谁能打开，以你账号里实际出现的入口为准，因为博客、帮助中心和方案对照页不是同一句话。",
+        "whatEn": "A view on the left side of Gmail that pulls “mail you should act on” and “topics you should catch up on” out of the main inbox and puts them together. The help center’s computer steps are: on the Inbox tab in Settings there is Show AI Inbox, and once it is checked you click AI Inbox in the left panel, then Refresh when you want the latest. The help center still marks it beta. The December 2 blog puts real-time updates and Bundled for you under the AI Inbox name in that Workspace drop; the help-center article does not. Whether you can open it depends on the entry your account actually shows, because the blog, the help center, and the plans table are not the same sentence.",
+        "contrast": {
+          "caption": "左列是 12 月 2 日博客的原句。右列是帮助中心和它链出的方案对照页，今天读到的原句。两列都是官方文字，不互相覆盖。",
+          "captionEn": "Left: the December 2 blog’s own sentence. Right: the help center and the plans page it links to, as read today. Both columns are official wording; neither overwrites the other.",
+          "leftLabel": "12 月 2 日博客",
+          "leftLabelEn": "December 2 blog",
+          "rightLabel": "帮助中心和方案页",
+          "rightLabelEn": "Help center and plans page",
+          "rows": [
+            {
+              "aspect": "状态",
+              "aspectEn": "Status",
+              "left": "写 now available，并新加实时更新和 Bundled for you。没有写 beta。",
+              "leftEn": "Says now available, and adds real-time updates and Bundled for you. Does not say beta.",
+              "right": "帮助中心写 currently in beta and may change。没有写 Bundled for you。",
+              "rightEn": "The help center says currently in beta and may change. It does not mention Bundled for you."
+            },
+            {
+              "aspect": "谁能用",
+              "aspectEn": "Who can use it",
+              "left": "美国、仅英语，网页和移动应用；Google Workspace Plus、Standard 和 Starter 商业方案。没有写个人 Google AI 方案。",
+              "leftEn": "U.S., English only, web and mobile; Google Workspace Plus, Standard, and Starter business plans. No personal Google AI plans.",
+              "right": "帮助中心：只在美国和英语；个人账号列出 Plus、Pro、Ultra；工作账号只写符合条件的 Workspace 方案。方案页的 AI Inbox 行是 Business Standard、Business Plus、Enterprise Standard、Enterprise Plus、Frontline Plus，没有 Business Starter。",
+              "rightEn": "Help center: US and English only; personal accounts list Plus, Pro, and Ultra; work accounts only say an eligible Workspace plan. The plans page’s AI Inbox row is Business Standard, Business Plus, Enterprise Standard, Enterprise Plus, and Frontline Plus, with no Business Starter."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先对一下三处官方文字",
+            "titleEn": "Read the three official wordings first",
+            "body": "博客、帮助中心、方案对照页对“谁能用”和“是不是 beta”不是同一句。先读这三页，再看你自己的账号里有没有 AI Inbox，不要用其中一句代替另外两句。",
+            "bodyEn": "The blog, the help center, and the plans table do not use the same sentence for who can use it or whether it is beta. Read all three, then look at whether your own account shows AI Inbox. Do not let one sentence stand in for the other two.",
+            "links": [
+              {
+                "href": "https://support.google.com/mail/answer/16845247?hl=en",
+                "label": "Gmail 帮助：Manage to-dos & topics with AI Inbox",
+                "labelEn": "Gmail Help: Manage to-dos & topics with AI Inbox"
+              },
+              {
+                "href": "https://support.google.com/mail/answer/13952129?hl=en",
+                "label": "帮助中心链出的 Gemini 功能与方案",
+                "labelEn": "Gemini features and plans linked from Help"
+              },
+              {
+                "href": "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+                "label": "12 月 2 日 Workspace 博客",
+                "labelEn": "December 2 Workspace blog"
+              }
+            ]
+          },
+          {
+            "title": "在 Gmail 设置里打开，并先开 Smart features",
+            "titleEn": "Turn it on in Gmail settings, after Smart features",
+            "body": "帮助中心写，要同时打开 Smart features in Google Workspace 和 Smart features in other Google products。然后在电脑上打开 Gmail，进 Settings、See all settings、Inbox，勾选 Show AI Inbox。左侧会出现 AI Inbox。打开开关之后，第一批内容可能要几小时，最多写到 7 天。本库没有执行这些步骤。",
+            "bodyEn": "The help center says both Smart features in Google Workspace and Smart features in other Google products must be on. Then, on a computer, open Gmail, go to Settings, See all settings, Inbox, and check Show AI Inbox. AI Inbox appears in the left panel. After the switch is on, the first items can take a few hours, and the page says up to 7 days. This library did not do these steps.",
+            "links": [
+              {
+                "href": "https://support.google.com/mail/answer/16845247?hl=en",
+                "label": "帮助中心：Show or hide AI Inbox",
+                "labelEn": "Help center: Show or hide AI Inbox"
+              }
+            ]
+          },
+          {
+            "title": "看待办和话题时，注意标已读会改到邮件",
+            "titleEn": "When you review topics, marking read also changes the mail",
+            "body": "待办旁边可以 View 或 Reply，做完可以 Mark done。话题上的 Mark all as read 会把 AI Inbox 里未读的更新确认掉，同时把相关 Gmail 邮件标成已读。如果最近没有收发邮件，这一栏可能是空的。",
+            "bodyEn": "Next to a to-do you can View or Reply, and Mark done when you finish. Mark all as read on a topic acknowledges the unread updates in AI Inbox and also marks the affected Gmail messages read. If you have not sent or received mail recently, the panel may be empty.",
+            "links": [
+              {
+                "href": "https://mail.google.com/",
+                "label": "打开 Gmail（需你自己的账号）",
+                "labelEn": "Open Gmail (your own account)"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "谁能用：博客写 Workspace Plus、Standard、Starter 商业方案，美国、仅英语，网页和移动应用，并写了 Bundled for you。帮助中心写 beta，个人方案列出 Google AI Plus、Pro、Ultra，工作方案只说符合条件并链出去。方案对照页的 AI Inbox 行没有 Business Starter。三句都保留。",
+            "textEn": "Who can use it: the blog says Workspace Plus, Standard, and Starter business plans, U.S. and English only, web and mobile, and describes Bundled for you. The help center says beta, lists Google AI Plus, Pro, and Ultra for personal accounts, and only says work accounts need an eligible plan, with a link out. The plans table’s AI Inbox row does not include Business Starter. All three sentences stay."
+          },
+          {
+            "text": "只处理 Primary 里的邮件，不包含 Social 和 Promotions；会滤掉垃圾、已归档、已删除、静音和延后的邮件；不支持附件、委托收件箱和加密邮件。Mark all as read 会改到 Gmail 里对应邮件的已读状态。",
+            "textEn": "It only uses Primary-tab messages, not Social or Promotions; it filters spam and messages you archive, delete, mute, or snooze; it does not support attachments, delegated inboxes, or encrypted emails. Mark all as read changes the read state of the affected messages in Gmail."
+          },
+          {
+            "text": "帮助中心没有写第一次开放的日期，只写目前是 beta。publishedAt 用博客页面上的 2026-12-02，不是另编的上线日。同一篇博客里的 Vids、Slides、Chat 纪要和 Microsoft 365 迁移不是这个功能。",
+            "textEn": "The help center gives no first-availability date, only that it is currently in beta. publishedAt is the blog page’s 2026-12-02, not an invented ship date. Vids, Slides, the Chat recap, and the Microsoft 365 migration in the same blog are not this feature."
+          },
+          {
+            "text": "本库没有登录 Gmail 或 Google，没有打开 Smart features，没有点 Mark all as read，也没有使用 AI Inbox。",
+            "textEn": "This library did not sign in to Gmail or Google, did not turn on Smart features, did not click Mark all as read, and did not use AI Inbox."
+          }
+        ],
+        "previewCredit": "预览：Google Workspace 博客里 AI Inbox 配图的一帧，等比放大后用原图上下边缘补成 3:2，未裁切",
+        "previewCreditEn": "Preview: one frame of the AI Inbox figure on the Google Workspace blog, scaled up and padded top and bottom from the image’s own edges to 3:2, not cropped"
+      }
+    },
+    {
+      "id": "figma-design-in-chatgpt",
+      "slug": "figma-design-in-chatgpt",
+      "title": "Figma Design in ChatGPT：在对话里打开设计画布",
+      "titleEn": "Figma Design in ChatGPT: the design canvas opens inside the chat",
+      "kind": "tool",
+      "hook": "在 ChatGPT 里打开 Figma 画布，和同事改同一份稿。",
+      "hookEn": "Open a Figma Design canvas inside ChatGPT and edit the same file with teammates.",
+      "summary": "Figma Design in ChatGPT 是更新后的 Figma 插件把 Figma Design 画布放进 ChatGPT。帮助中心（https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT ）写的用法是：先安装 Figma 插件，在对话里贴上一个文件链接，让 ChatGPT 打开 Figma Design，画布就在 ChatGPT 里打开。帮助中心接着写：可以在 ChatGPT 的上下文里和同事一起改；可以用 Figma agent；可以通过和 ChatGPT 对话使用写入画布，例子是画框、组件、变体、变量和 Auto Layout。选中某个元素，是为了给 ChatGPT 具体的上下文。代码图层的代码编辑器，以及文件的访问权限设置，帮助中心写明仍然只在 Figma 浏览器或桌面应用里。额度要分开看：帮助中心写，一般来说你在 ChatGPT 里做的事只计入 OpenAI 的用量；例外是在 ChatGPT 里使用 Figma agent 时仍照常消耗 Figma 的 AI 额度，举的例子包括在画布上和 Figma agent 对话、去掉图片背景、生成插件和着色器。在 Figma 应用里触发 Figma 的 AI 能力和 agent，也会消耗额度。分享方面：画布右上角 Share、Copy link 可以复制链接，分享这个链接不会改掉文件现有的访问设置；访问设置本身只能在浏览器或桌面应用里改。Figma 发布说明在 2026-12-03 有一条 New release：Design with your team live on the Figma canvas inside ChatGPT。正文写可以在 ChatGPT 里一起看同事的实时修改，并对文字、形状和布局做精确修改。帮助文章的 created_at 是 2026-12-02，edited_at 是 2026-12-03，所以 publishedAt 用发布说明的 12 月 3 日，不用帮助文章的创建日当作对外发布日。这和库里已有的条目不是同一件事：figma-agent-ga 是 10 月 6 日画布里的设计助手正式版，figma-specs 是画布上的 Markdown 说明，figma-code-layers 是画布上能跑的代码原型，figma-bro 是社区的 Grok Bot 模板。旧的帮助页 Use ChatGPT with FigJam and Slides 仍写该功能目前不在欧盟可用，并在页首标的是 FigJam；新的 Design 画布文章没有写欧盟限制，本条不把那句抄过来。新文章也没有写 Starter 和写入权限的方案差别；社区文章里“有些写入要看方案”的说法，没有在今天打开的这篇帮助和 12 月 3 日发布说明里找到，不记成功能。本库没有登录 Figma 或 ChatGPT，没有安装插件，没有打开或编辑任何 Figma 文件。",
+      "summaryEn": "Figma Design in ChatGPT is the updated Figma plugin opening a Figma Design canvas inside ChatGPT. The help center (https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT ) says: install the Figma plugin, paste a file link in a chat, and ask ChatGPT to open Figma Design; the canvas then opens in ChatGPT. It also says you can collaborate with teammates in the ChatGPT context, use the Figma agent, and use write-to-canvas by chatting with ChatGPT, with the examples frames, components, variants, variables, and Auto Layout. Selecting an element gives ChatGPT specific context. The code editor for code layers, and file access settings, stay only in Figma in the browser or the desktop app, according to the help center. Credits are split: the help center says that, generally, actions you take in ChatGPT only count against OpenAI usage, with the exception that using the Figma agent inside ChatGPT still spends Figma AI credits. The examples are chatting with the Figma agent on the canvas, removing image backgrounds, and generating plugins and shaders. Actions that trigger Figma AI capabilities and agents inside the Figma app also consume credits. For sharing: Share then Copy link in the upper-right of the canvas copies a link, and sharing that link does not change the file’s existing access settings; access settings themselves can only be changed in the browser or the desktop app. Figma’s release notes have a New release on 2026-12-03: Design with your team live on the Figma canvas inside ChatGPT. The body says you can see teammates’ edits as they happen and make precise changes to text, shapes, and layouts. The help article’s created_at is 2026-12-02 and its edited_at is 2026-12-03, so publishedAt uses the release-notes date, December 3, not the help article’s creation date as the public release date. This is not the same as entries already in the library: figma-agent-ga is the October 6 design-agent launch, figma-specs is Markdown on the canvas, figma-code-layers is runnable code prototypes on the canvas, and figma-bro is a community Grok Bot template. The older help page Use ChatGPT with FigJam and Slides still says that feature is not available in the EU, and the page labels FigJam; the new Design-canvas article does not state an EU restriction, and this entry does not copy that sentence over. The new article also does not state a Starter-versus-write-access plan split. Community claims that some write actions depend on the plan were not found in the help article or the December 3 release note opened today, and are not recorded as features. This library did not sign in to Figma or ChatGPT, did not install the plugin, and did not open or edit any Figma file.",
+      "categories": [
+        "design",
+        "productivity"
+      ],
+      "role": "设计画布",
+      "sourceUrl": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT",
+      "secondaryUrls": [
+        "https://www.figma.com/release-notes/?title=design-with-your-team-live-on-the-figma-canvas-inside-chatgpt",
+        "https://chatgpt.com/plugins/figma",
+        "https://help.figma.com/hc/en-us/articles/35326636109975-Use-ChatGPT-with-FigJam-and-Slides",
+        "https://mostdesign01-sudo.github.io/ai-up-lab/cases/figma-agent-ga/",
+        "https://mostdesign01-sudo.github.io/ai-up-lab/cases/figma-specs/",
+        "https://mostdesign01-sudo.github.io/ai-up-lab/cases/figma-code-layers/",
+        "https://mostdesign01-sudo.github.io/ai-up-lab/cases/figma-bro/"
+      ],
+      "previewImage": "/previews/figma-design-in-chatgpt.webp",
+      "sourceType": "official-docs",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "安装插件、把 Figma 文件链接交给 ChatGPT，或让它改画布之前，先看文件权限，以及会计入的 OpenAI 用量和 Figma AI 额度。本库没有代为登录或安装。",
+      "approvalBoundaryEn": "Before you install the plugin, hand a Figma file link to ChatGPT, or let it edit the canvas, check the file’s access and what counts against OpenAI usage and Figma AI credits. This library did not sign in or install it.",
+      "connectors": [
+        "Figma",
+        "ChatGPT"
+      ],
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-07T01:07:08Z",
+      "qualityNote": "收录理由：设计稿可以在 ChatGPT 里打开，选中元素给对话当上下文，同事也能在同一块画布上改。帮助中心写了 Figma agent 和写入画布（画框、组件、变体、变量、Auto Layout）。发布说明的日期是 12 月 3 日，写的是能看到同事的实时修改，并精确改文字、形状和布局。边界：代码图层的编辑器和文件权限设置仍只在 Figma 浏览器或桌面应用里。ChatGPT 里的一般操作计入 OpenAI 用量；在 ChatGPT 里用 Figma agent 仍消耗 Figma AI 额度。旧的 FigJam 帮助页写欧盟不可用，新的画布文章没有写这句，所以本条不套用。新文章也没有写哪个方案才能写入；社区里“写入要看方案”的说法未在官方页上核对到，不记成功能。和库里的设计助手正式版、Specs、Code Layers、figma bro 不是同一条。本库没有登录 Figma 或 ChatGPT，没有安装插件，没有打开或编辑文件。",
+      "qualityNoteEn": "Why listed: a design file can open inside ChatGPT, a selected element can be the context for the chat, and teammates can edit the same canvas. The help center lists the Figma agent and write-to-canvas (frames, components, variants, variables, Auto Layout). The release note is dated December 3 and says you see teammates’ edits as they happen and can make precise changes to text, shapes, and layouts. Limits: the code editor for code layers and file access settings stay in the Figma browser or desktop app. Ordinary actions in ChatGPT count against OpenAI usage; using the Figma agent inside ChatGPT still spends Figma AI credits. The older FigJam help page says not available in the EU; the new canvas article does not say that, so this entry does not apply it. The new article also does not say which plan can write. Community claims that writing depends on the plan were not confirmed on the official pages opened today and are not recorded as features. This is not the design-agent launch, Specs, Code Layers, or figma bro already in the library. This library did not sign in to Figma or ChatGPT, did not install the plugin, and did not open or edit a file.",
+      "verifyLog": "2026-12-07 上午（Asia/Shanghai，约 09:00）：帮助中心 https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT curl HTTP 200。Zendesk API https://help.figma.com/api/v2/help_center/en-us/articles/45488977986455 HTTP 200：title Figma Design in ChatGPT，created_at 2026-12-02T19:34:01Z，edited_at 2026-12-03T21:41:21Z，updated_at 2026-12-05T04:40:52Z，draft false。正文没有 EU、欧盟、Starter、plan 这几个和地区或方案有关的限制句。安装链接指向 https://chatgpt.com/plugins/figma?open_in_app 。write to canvas 链到帮助文章 42495251338775，该页这次没有打开，方案规则不从那篇转抄。发布说明 https://www.figma.com/release-notes/ curl HTTP 200，条目 time dateTime=\"Dec 3, 2026\"，标题 Design with your team live on the Figma canvas inside ChatGPT，标签 New release、Figma Design、AI、Collaboration、Design。正文：Work together on a live Figma canvas directly inside ChatGPT. See teammates’ edits as they happen, make precise changes to text, shapes, and layouts, and review feedback together in real time. 按钮 Install the Figma plugin in ChatGPT 指向同一个插件地址。带 title 参数的发布说明地址同样 HTTP 200。ChatGPT 插件页 https://chatgpt.com/plugins/figma HTTP 200，复述了画布可以在 ChatGPT 里打开、选中元素、同事协作；页面还显示 Developer Figma, Inc.、Version 25.0.0，并列出一批 skill 名称。那些 skill 名称没有写进正文，避免把插件页上的技能清单当成这块画布已经具备的功能。旧文 https://help.figma.com/hc/en-us/articles/35326636109975-Use-ChatGPT-with-FigJam-and-Slides HTTP 200，标题 Use ChatGPT with FigJam and Slides，Who can use this feature 下列 Starter、Professional、Education、Organization、Enterprise，并标明 FigJam，Note: This feature is currently not available in the EU。同页有一句 Tip：You can now work on the canvas directly in ChatGPT，链到新的 Design 文章。欧盟这句留在旧文的 FigJam 功能上，不抄到本条。帮助正文关于额度的原文：Generally, actions you take in ChatGPT only impact your OpenAI usage, with some exceptions: If you use the Figma agent in the context of ChatGPT, those prompts still use Figma AI credits as normal. For example, tasks such as chatting with the Figma agent on the canvas, removing backgrounds from images, and generating plugins and shaders. Actions that trigger Figma AI capabilities and agents within the Figma app will consume credits. 分享原文：Sharing the link doesn't modify the existing access settings for your file. 预览用帮助正文第一张附件 https://help.figma.com/hc/article_attachments/45518479794839 （HTTP 200，PNG 3602×1990），画面是 ChatGPT 与 Figma 画布并排。等比缩到 1200×663，用原图上下边缘像素各补 68px 和 69px，成 1200×800 WebP，未裁切，未加字。同文另外三张附件没有用作预览：45493151971351 是生成图标，45518479793815 是把插件钉到侧栏，45524793727383 是提示词输入框的特写。去重：main c088c54 没有 figma-design-in-chatgpt 或文章 45488977986455；93 个打开的 PR 的 cases.json 也没有。主库没有 id 为 figma-pilot 的条目，所以没有做那条交叉链接。未做：没有登录 Figma 或 ChatGPT，没有安装插件，没有打开或编辑任何文件，没有消耗额度。",
+      "verifyLogEn": "2026-12-07 morning (Asia/Shanghai, about 09:00): help center https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT curl HTTP 200. Zendesk API https://help.figma.com/api/v2/help_center/en-us/articles/45488977986455 HTTP 200: title Figma Design in ChatGPT, created_at 2026-12-02T19:34:01Z, edited_at 2026-12-03T21:41:21Z, updated_at 2026-12-05T04:40:52Z, draft false. The body has no EU restriction and no Starter or plan sentence about who can write. The install link points to https://chatgpt.com/plugins/figma?open_in_app . Write to canvas links to help article 42495251338775, which was not opened this time, so plan rules are not copied from it. Release notes https://www.figma.com/release-notes/ curl HTTP 200; the item’s time dateTime is \"Dec 3, 2026\", title Design with your team live on the Figma canvas inside ChatGPT, tags New release, Figma Design, AI, Collaboration, Design. Body: Work together on a live Figma canvas directly inside ChatGPT. See teammates’ edits as they happen, make precise changes to text, shapes, and layouts, and review feedback together in real time. The button Install the Figma plugin in ChatGPT points at the same plugin URL. The release-notes URL with the title query also returned HTTP 200. The ChatGPT plugin page https://chatgpt.com/plugins/figma HTTP 200 repeats that the canvas can open in ChatGPT, that you can select an element, and that teammates can collaborate; the page also shows Developer Figma, Inc. and Version 25.0.0, and lists a set of skill names. Those skill names are not copied into the entry, so the plugin page’s skill list is not treated as features this canvas already has. The older article https://help.figma.com/hc/en-us/articles/35326636109975-Use-ChatGPT-with-FigJam-and-Slides HTTP 200 is titled Use ChatGPT with FigJam and Slides. Under Who can use this feature it lists Starter, Professional, Education, Organization, and Enterprise, labels FigJam, and says Note: This feature is currently not available in the EU. The same page has a tip: You can now work on the canvas directly in ChatGPT, linking the new Design article. The EU sentence stays on that older FigJam feature and is not copied here. The help text on credits: Generally, actions you take in ChatGPT only impact your OpenAI usage, with some exceptions: If you use the Figma agent in the context of ChatGPT, those prompts still use Figma AI credits as normal. For example, tasks such as chatting with the Figma agent on the canvas, removing backgrounds from images, and generating plugins and shaders. Actions that trigger Figma AI capabilities and agents within the Figma app will consume credits. Sharing: Sharing the link doesn't modify the existing access settings for your file. Preview is the first attachment in the help body, https://help.figma.com/hc/article_attachments/45518479794839 (HTTP 200, PNG 3602×1990), showing ChatGPT beside the Figma canvas. Scaled to 1200×663 and padded 68px above and 69px below by extending the image’s own top and bottom edge pixels, to a 1200×800 WebP; nothing cropped, no text added. The other three attachments were not used: 45493151971351 is icon generation, 45518479793815 is pinning the plugin, and 45524793727383 is a close-up of the prompt box. Dedupe: figma-design-in-chatgpt and article 45488977986455 are absent from main c088c54; the cases.json of all 93 open PRs also lacks them. Main has no case id figma-pilot, so there is no cross-link to that id. Not done: no sign-in to Figma or ChatGPT, the plugin was not installed, no file was opened or edited, and no credits were spent.",
+      "landing": {
+        "what": "一块开在 ChatGPT 里面的 Figma Design 画布，不是把 FigJam 图表嵌进对话，也不是库里那条 10 月的设计助手正式版。帮助中心写，安装更新后的 Figma 插件，贴上文件链接，让 ChatGPT 打开 Figma Design。画布打开之后可以自己改，也可以把选中的元素交给对话当上下文。发布说明补充的是：同事的修改会实时出现，文字、形状和布局可以精确改。",
+        "whatEn": "A Figma Design canvas that opens inside ChatGPT. It is not a FigJam diagram embedded in the chat, and it is not the October design-agent launch already in this library. The help center says to install the updated Figma plugin, paste a file link, and ask ChatGPT to open Figma Design. Once the canvas is open you can edit it yourself, or hand a selected element to the chat as context. The release notes add that teammates’ edits show up as they happen, and that text, shapes, and layouts can be changed precisely.",
+        "steps": [
+          {
+            "title": "先读帮助中心和 12 月 3 日的发布说明",
+            "titleEn": "Read the help center and the December 3 release note",
+            "body": "用法、哪些事仍只能在 Figma 自己的应用里做、额度怎么分，以帮助中心为准。发布说明给出的日期是 12 月 3 日，并写了实时协作和精确修改。旧的 FigJam 帮助页上的欧盟限制和方案列表，不要直接当成这块画布的规则。",
+            "bodyEn": "How to start, what still happens only in Figma’s own app, and how credits split are taken from the help center. The release notes give the date December 3 and describe live collaboration and precise edits. Do not treat the EU note and the plan list on the older FigJam help page as the rules for this canvas.",
+            "links": [
+              {
+                "href": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT",
+                "label": "Figma 帮助：Figma Design in ChatGPT",
+                "labelEn": "Figma Help: Figma Design in ChatGPT"
+              },
+              {
+                "href": "https://www.figma.com/release-notes/",
+                "label": "Figma 发布说明",
+                "labelEn": "Figma release notes"
+              }
+            ]
+          },
+          {
+            "title": "安装插件，贴上文件链接再打开",
+            "titleEn": "Install the plugin, then paste a file link",
+            "body": "帮助中心的两步是：安装 Figma 插件；在对话里提供文件链接，并让 ChatGPT 打开 Figma Design。插件页写可以把插件钉在 ChatGPT 桌面应用的左侧。本库没有安装，也没有贴任何文件链接。",
+            "bodyEn": "The help center’s two steps are: install the Figma plugin; in a chat, provide a file link and ask ChatGPT to open Figma Design. The help text says you can pin the plugin to the left sidebar of the ChatGPT desktop app. This library did not install it and did not paste a file link.",
+            "links": [
+              {
+                "href": "https://chatgpt.com/plugins/figma",
+                "label": "ChatGPT 里的 Figma 插件页",
+                "labelEn": "Figma plugin page in ChatGPT"
+              }
+            ]
+          },
+          {
+            "title": "改画布之前看额度和权限",
+            "titleEn": "Check credits and access before editing the canvas",
+            "body": "和 ChatGPT 对话一般计入 OpenAI 用量。在这块画布上和 Figma agent 对话、去背景、生成插件或着色器，帮助中心写仍消耗 Figma AI 额度。复制分享链接不会改变现有的文件权限；改权限要回到 Figma 浏览器或桌面应用。",
+            "bodyEn": "Chatting in ChatGPT generally counts against OpenAI usage. Chatting with the Figma agent on this canvas, removing a background, or generating plugins or shaders still spends Figma AI credits, according to the help center. Copying the share link does not change existing file access; changing access means going back to Figma in the browser or the desktop app.",
+            "links": [
+              {
+                "href": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT",
+                "label": "帮助中心：额度与分享",
+                "labelEn": "Help center: credits and sharing"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "代码图层的代码编辑器，以及文件访问设置，帮助中心写只在 Figma 浏览器或桌面应用里。从 ChatGPT 里的画布复制链接，不会改掉已有的访问设置。",
+            "textEn": "The code editor for code layers, and file access settings, are only in Figma in the browser or the desktop app, according to the help center. Copying a link from the canvas inside ChatGPT does not change existing access settings."
+          },
+          {
+            "text": "一般的 ChatGPT 操作计入 OpenAI 用量。在 ChatGPT 里使用 Figma agent（帮助中心的例子：在画布上和 agent 对话、去掉图片背景、生成插件和着色器）仍消耗 Figma AI 额度。",
+            "textEn": "Ordinary ChatGPT actions count against OpenAI usage. Using the Figma agent inside ChatGPT still spends Figma AI credits. The help center’s examples are chatting with the agent on the canvas, removing image backgrounds, and generating plugins and shaders."
+          },
+          {
+            "text": "旧的 FigJam 帮助页写该功能目前不在欧盟可用，并列出 Starter 到 Enterprise。新的 Design 画布文章没有写这些。社区文章里关于写入是否看方案的说法，没有在今天打开的官方页上核对到，不记成功能。",
+            "textEn": "The older FigJam help page says that feature is not available in the EU and lists Starter through Enterprise. The new Design-canvas article does not say that. Community claims about whether writing depends on the plan were not confirmed on the official pages opened today and are not recorded as features."
+          },
+          {
+            "text": "这不是库里的 figma-agent-ga、figma-specs、figma-code-layers 或 figma-bro。本库没有登录 Figma 或 ChatGPT，没有安装插件，没有打开或编辑任何 Figma 文件。",
+            "textEn": "This is not the in-library figma-agent-ga, figma-specs, figma-code-layers, or figma-bro entry. This library did not sign in to Figma or ChatGPT, did not install the plugin, and did not open or edit any Figma file."
+          }
+        ],
+        "previewCredit": "预览：Figma 帮助中心这篇文章里的官方配图，ChatGPT 与设计画布并排，等比缩小后上下补边成 3:2，未裁切",
+        "previewCreditEn": "Preview: the official figure in this Figma Help article, ChatGPT beside the design canvas, scaled down and padded top and bottom to 3:2, not cropped"
+      }
+    },
+    {
+      "id": "uikits-md",
+      "slug": "uikits-md",
+      "title": "uikits：给编程助手安装的开源界面技能包",
+      "titleEn": "uikits: open-source UI skill packs you install for coding agents",
+      "kind": "tool",
+      "hook": "84 套可安装的界面技能包，给编程助手按规范写界面。",
+      "hookEn": "84 installable UI skill packs that give coding agents a design system to build from.",
+      "summary": "uikits.tech（仓库里的名字是 uikits-md）提供给 AI 编程助手安装的 UI Skill Packs。官网写它面向 Claude Code、Cursor、Codex、Antigravity 等，每个包是一套设计说明、动效规则、应用界面模式和 React 模板，让助手按这套约定写界面，而不是每次都从空白样式开始。2026-12-07 用 GitHub 的 git tree 数过 vietlinhh02/uikits-md-kits：kits 下有 84 个包目录，每个目录 27 个文件；抽看的 Canopy 里有 7 个 .tsx 模板。这个数字和官网当天写的 “84 live packs”、每个卡片上的 “27 files”、以及仓库 v2.2.0 的说明一致。许可证：仓库 LICENSE 是 MIT，版权行是 Copyright (c) 2026 uikits-md contributors；官网 /license 写公开的技能包、token、React 模板、CLI 和 MCP 代码用 MIT，生效日写 December 5, 2026，并写商标和网站品牌不在这份代码许可里。官网首页写着 “100% Free & MIT” 和 “Browse 84 Free Packs”，同时也有 Sign in 和 Sign up。页脚还有一行 “CLI · MCP Server · Skill Files · Authenticated ZIP”。首页上能直接看到的安装命令是 `npx uikits-md@latest add canopy --platform all --out .`，另一处没有 `--out .`。README 还写了 `npx uikits-md@latest list`、`recommend`、`inspect`、`npx uikits-md@latest check canopy --dir .`，以及 `npx -y uikits-md-mcp`。作者的 DEV 文章另外写了 `npx shadcn@latest add https://uikits.tech/r/canopy.json`；这个 registry 地址今天返回了 JSON。npm 上的包名 uikits-md 和 uikits-md-mcp，registry 里的 latest 都是 0.1.2、license MIT，首次发布时间是 2026-12-04；仓库的 v2.2.0 release 是 2026-12-05。这两个版本号不是同一个数字，本库没有安装，所以没有核对 0.1.2 装出来的是不是 v2.2.0 的那 84 个包。仓库创建于 2026-12-03，公开的 DEV 文章和 Show HN 是 2026-12-05，publishedAt 用公开文章这一天，并在核验记录里写明仓库和 npm 更早出现。这不是 ibelick/ui-skills，也不是 ui-skills.com；命令、包数和许可证只来自 uikits.tech 和 vietlinhh02/uikits-md-kits。DEV 文章里的工艺分数和无障碍错误数是作者自己的对照，没有放进标题或摘要，本库也没有重跑。本库没有运行 npx，没有安装任何包，没有连接 MCP，也没有把检查器对着本站代码跑。",
+      "summaryEn": "uikits.tech (the repository name is uikits-md) publishes UI Skill Packs for AI coding agents to install. The site says they are for Claude Code, Cursor, Codex, Antigravity, and others. Each pack is a set of design notes, motion rules, app-screen patterns, and React templates, so the agent builds from that contract instead of starting from an empty style each time. On 2026-12-07 the GitHub git tree of vietlinhh02/uikits-md-kits was counted: 84 pack directories under kits, 27 files in each; the Canopy pack that was opened in the tree has 7 .tsx templates. That matches “84 live packs” and “27 files” on the site that day, and the v2.2.0 release notes in the repo. License: the repo LICENSE file is MIT, with the copyright line Copyright (c) 2026 uikits-md contributors; the site’s /license page says the public skill packs, tokens, React templates, CLI, and MCP code are MIT, effective December 5, 2026, and that trademarks and the website brand are outside that code license. The homepage says “100% Free & MIT” and “Browse 84 Free Packs”, and it also has Sign in and Sign up. The footer includes the line “CLI · MCP Server · Skill Files · Authenticated ZIP”. The install command visible on the homepage is `npx uikits-md@latest add canopy --platform all --out .`, and another spot omits `--out .`. The README also lists `npx uikits-md@latest list`, `recommend`, `inspect`, `npx uikits-md@latest check canopy --dir .`, and `npx -y uikits-md-mcp`. The author’s DEV post also gives `npx shadcn@latest add https://uikits.tech/r/canopy.json`; that registry URL returned JSON today. On npm, both uikits-md and uikits-md-mcp show latest 0.1.2, license MIT, first published 2026-12-04; the repo’s v2.2.0 release is 2026-12-05. Those version numbers are not the same number. Nothing was installed here, so it was not checked whether 0.1.2 installs the 84 packs from v2.2.0. The repo was created on 2026-12-03; the public DEV post and Show HN are 2026-12-05. publishedAt uses the public-post date, and the verification log notes that the repo and the npm package appeared earlier. This is not ibelick/ui-skills and not ui-skills.com; the commands, the pack count, and the license come only from uikits.tech and vietlinhh02/uikits-md-kits. The craft scores and accessibility error counts in the DEV post are the author’s own comparison. They are not in the title or the summary, and they were not re-run here. This library did not run npx, did not install a pack, did not connect MCP, and did not point the checker at this site’s code.",
+      "categories": [
+        "design",
+        "skills",
+        "coding"
+      ],
+      "role": "UI skill packs",
+      "sourceUrl": "https://uikits.tech",
+      "secondaryUrls": [
+        "https://github.com/vietlinhh02/uikits-md-kits",
+        "https://uikits.tech/license",
+        "https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h",
+        "https://news.ycombinator.com/item?id=50770664",
+        "https://www.npmjs.com/package/uikits-md",
+        "https://www.npmjs.com/package/uikits-md-mcp",
+        "https://uikits.tech/r/canopy.json"
+      ],
+      "previewImage": "/previews/uikits-md.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "starter",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "运行 npx 安装命令、接入 MCP，或把检查器对着项目跑之前，先看它会写入哪些文件。本库没有代为安装或连接。",
+      "approvalBoundaryEn": "Before you run an npx install, connect the MCP server, or point the checker at a project, read which files it writes. This library did not install it or connect it.",
+      "connectors": [
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "MCP"
+      ],
+      "publishedAt": "2026-12-05",
+      "updatedAt": "2026-12-07T01:07:08Z",
+      "qualityNote": "收录理由：编程助手写界面时常常没有一份可安装的设计约定。uikits 把设计说明、动效、应用界面模式和 React 模板打成技能包，官网写给 Claude Code、Cursor、Codex、Antigravity 用。2026-12-07 数到 84 个包、每包 27 个文件，和官网当天的说法一致。仓库和官网许可页都写 MIT；官网写免费浏览，同时页面上有登录入口，页脚还有 Authenticated ZIP，登录之后多出什么没有试。npm 上的版本号和仓库的 v2.2.0 不是同一个数字，没有安装，所以没有核对装出来的文件。作者文章里的分数和错误数没有在这里重跑，也不写进标题。这不是另一个叫 ui-skills 的项目。仓库 12 月 3 日就创建了，公开文章和 Show HN 在 12 月 5 日，publishedAt 用后面这一天。本库没有运行 npx，没有安装包，没有连接 MCP，也没有把检查器对着本站代码跑。",
+      "qualityNoteEn": "Why listed: coding agents often write interfaces without an installable design contract. uikits packs design notes, motion, app patterns, and React templates for agents. The site names Claude Code, Cursor, Codex, and Antigravity. On 2026-12-07 the count was 84 packs, 27 files each, matching what the site said that day. The repo and the site license page both say MIT. The site says browsing is free, and the page also has a sign-in link plus an Authenticated ZIP line in the footer; what an account adds was not tried. The version number on npm and the repo’s v2.2.0 are not the same number, and nothing was installed, so the files an install would write were not checked. Scores and error counts in the author’s post were not re-run here and are not in the title. This is not the other project called ui-skills. The repo was created on December 3; the public post and Show HN are December 5, and publishedAt uses the later date. This library did not run npx, did not install a pack, did not connect MCP, and did not point the checker at this site’s code.",
+      "verifyLog": "2026-12-07 上午（Asia/Shanghai，约 09:00）：https://uikits.tech curl HTTP 200。首页可见文字包括 100% Free & MIT、84 UI Skill Packs、Browse 84 Free Packs，卡片写 v2.2.0 · 27 files。安装命令在页面 HTML 里出现 `npx uikits-md@latest add canopy --platform all --out .` 和去掉 `--out .` 的同一命令。页头有 href=\"/login\" 的 Sign in，以及 Sign up。页脚：84 Live Packs … MIT，以及 CLI · MCP Server · Skill Files · Authenticated ZIP。https://uikits.tech/license HTTP 200，写 All public UI Skill Packs, design tokens, React templates, CLI, and MCP code in uikits.tech are released under the standard MIT License，Code License: MIT，Effective: December 5, 2026，并写商标与网站品牌分开；安装途径写 CLI、shadcn registry、ZIP 或 MCP。https://uikits.tech/r/canopy.json HTTP 200，application/json。https://github.com/vietlinhh02/uikits-md-kits HTTP 200。gh api：license SPDX MIT，created_at 2026-12-03T05:13:33Z，pushed_at 2026-12-05T05:23:18Z，stargazers_count 4（只记在这里），homepage https://uikits.tech 。LICENSE 文件开头是 MIT License，Copyright (c) 2026 uikits-md contributors。git tree recursive 未截断：kits 下 84 个目录，每个 27 个文件。Canopy 的 7 个模板是 AppShell、NodeGraph、ScrollReveal、Sparkline、StatusBadge、TypewriterHeading、WireframeCanvas。release v2.2.0 名称 v2.2.0 — 84 Production UI Skill Packs (Strict-Clean + APCA/WCAG)，published 2026-12-05T05:23:18Z。registry.npmjs.org/uikits-md HTTP 200：latest 0.1.2，license MIT，time.created 2026-12-04T18:03:27.654Z，0.1.2 的时间 2026-12-04T23:44:28.531Z。uikits-md-mcp 同样 latest 0.1.2、MIT，created 2026-12-04T18:03:31.450Z。www.npmjs.com/package/uikits-md 的 HTML curl 返回 403，所以版本信息以 registry API 为准，没有用网页。README 里的命令还包括 npx uikits-md@latest list、recommend、inspect canopy、check canopy --dir .，以及 npx -y uikits-md-mcp。DEV 文章 https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h HTTP 200，页面写 Posted on Dec 5。文中对照数字只抄在这里、没有重跑：Mean Static Craft Score 30.4/100 → 100/100（+69.6 pts），WCAG 2.2 AA Contrast Errors 71 → 0，Playwright Runtime Gates 7/30 → 30/30，Mobile 390px Horizontal Overflows 5/5 → 0/5。文中还写 zero login required to browse, preview, remix tokens, or install。本库只确认未登录时首页和 Canopy 预览图能打开，没有 remix，没有安装，所以这句零登录安装没有实测；页面上同时有 Sign in。Show HN https://news.ycombinator.com/item?id=50770664 HTTP 200；Firebase item 50770664：by vietlinhh02，time 1796449189 即 2026-12-05T05:39:49Z，title Show HN: Uikits.tech – 84 open-source UI Skill Packs for AI coding agents，当时 score 9、descendants 3。publishedAt 用 2026-12-05。仓库创建早两天、npm 早一天，写在本段，不改 publishedAt。预览：官网 Canopy 包预览 https://uikits.tech/previews/canopy-hero.webp?v=20261205 （HTTP 200，1440×900），等比缩到 1200×750，用原图最上两行和最下两行像素各补 25px，成 1200×800 WebP，未裁切，未加字。图上印的 2.2.0、27 Pack files、7 React templates 与树里的 Canopy 文件数一致，不是本库跑出来的分数。去重：main c088c54 没有 uikits-md 或 uikits.tech。93 个打开的 PR 里，只有 #199 的 changelog 在“未收”里点了 uikits.tech 这个名字，cases.json 没有这条 id，不算撞卡。未使用 ibelick/ui-skills 或 ui-skills.com 的任何数字。未做：没有运行 npx，没有安装包，没有连接 MCP，没有跑 check，没有登录，没有下载 ZIP。",
+      "verifyLogEn": "2026-12-07 morning (Asia/Shanghai, about 09:00): https://uikits.tech curl HTTP 200. Visible homepage copy includes 100% Free & MIT, 84 UI Skill Packs, and Browse 84 Free Packs; cards say v2.2.0 · 27 files. The page HTML contains `npx uikits-md@latest add canopy --platform all --out .` and the same command without `--out .`. The header has Sign in linking to /login, and Sign up. Footer: 84 Live Packs … MIT, and CLI · MCP Server · Skill Files · Authenticated ZIP. https://uikits.tech/license HTTP 200 says All public UI Skill Packs, design tokens, React templates, CLI, and MCP code in uikits.tech are released under the standard MIT License, Code License: MIT, Effective: December 5, 2026, and that trademarks and the website brand sit outside that license. Install paths named there are CLI, shadcn registry, ZIP, or MCP. https://uikits.tech/r/canopy.json HTTP 200, application/json. https://github.com/vietlinhh02/uikits-md-kits HTTP 200. gh api: license SPDX MIT, created_at 2026-12-03T05:13:33Z, pushed_at 2026-12-05T05:23:18Z, stargazers_count 4 (recorded only here), homepage https://uikits.tech . The LICENSE file starts MIT License, Copyright (c) 2026 uikits-md contributors. The git tree, recursive and not truncated: 84 directories under kits, 27 files each. Canopy’s 7 templates are AppShell, NodeGraph, ScrollReveal, Sparkline, StatusBadge, TypewriterHeading, and WireframeCanvas. Release v2.2.0 is named v2.2.0 — 84 Production UI Skill Packs (Strict-Clean + APCA/WCAG), published 2026-12-05T05:23:18Z. registry.npmjs.org/uikits-md HTTP 200: latest 0.1.2, license MIT, time.created 2026-12-04T18:03:27.654Z, the 0.1.2 timestamp 2026-12-04T23:44:28.531Z. uikits-md-mcp is also latest 0.1.2, MIT, created 2026-12-04T18:03:31.450Z. The HTML at www.npmjs.com/package/uikits-md returned curl 403, so version facts come from the registry API, not the website. README commands also include npx uikits-md@latest list, recommend, inspect canopy, check canopy --dir ., and npx -y uikits-md-mcp. DEV post https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h HTTP 200, page says Posted on Dec 5. The comparison figures are copied only here and were not re-run: Mean Static Craft Score 30.4/100 → 100/100 (+69.6 pts), WCAG 2.2 AA Contrast Errors 71 → 0, Playwright Runtime Gates 7/30 → 30/30, Mobile 390px Horizontal Overflows 5/5 → 0/5. The post also says zero login required to browse, preview, remix tokens, or install. This library only confirmed that the homepage and the Canopy preview image load without signing in. Nothing was remixed or installed, so the zero-login install sentence was not tested; the page also shows Sign in. Show HN https://news.ycombinator.com/item?id=50770664 HTTP 200. Firebase item 50770664: by vietlinhh02, time 1796449189 which is 2026-12-05T05:39:49Z, title Show HN: Uikits.tech – 84 open-source UI Skill Packs for AI coding agents, score 9 and descendants 3 at the check. publishedAt is 2026-12-05. The repo existed two days earlier and npm one day earlier; that is recorded here and does not change publishedAt. Preview: the official Canopy pack preview https://uikits.tech/previews/canopy-hero.webp?v=20261205 (HTTP 200, 1440×900), scaled to 1200×750 and padded 25px above and below by extending the image’s top two and bottom two pixel rows, to a 1200×800 WebP; nothing cropped, no text added. The 2.2.0, 27 Pack files, and 7 React templates printed on the image match the Canopy file count in the tree; they are not scores produced here. Dedupe: uikits-md and uikits.tech are absent from main c088c54. Among 93 open PRs, only #199’s changelog names uikits.tech in its not-added list; its cases.json has no such id, so this is not a card collision. No numbers were taken from ibelick/ui-skills or ui-skills.com. Not done: npx was not run, no pack was installed, MCP was not connected, check was not run, nobody signed in, and no ZIP was downloaded.",
+      "landing": {
+        "what": "一套装进编程助手的界面技能包，不是又一个组件网站的账号。每个包在仓库里是 27 个文件：设计、动效、无障碍和文案说明，加上 token、lint 规则和几份 React 模板。助手按包里的约定写界面。官网把 Canopy、Obsidian、Ledger 等放在前面，一共 84 个包。许可是 MIT，商标不在这份许可里。",
+        "whatEn": "UI skill packs you install into a coding agent, not another component-site account. In the repo each pack is 27 files: notes for design, motion, accessibility, and copy, plus tokens, lint rules, and a few React templates. The agent is supposed to follow that contract when it builds a screen. The site leads with Canopy, Obsidian, Ledger, and others, 84 packs in all. The license is MIT, and the trademark is outside that license.",
+        "steps": [
+          {
+            "title": "先在官网看包，并读许可",
+            "titleEn": "Browse the packs on the site, and read the license",
+            "body": "首页不用登录就能看到包列表。许可页写代码、token、模板、CLI 和 MCP 是 MIT，2026-12-05 生效，商标另计。本库没有登录，也没有逐个打开 84 个包的预览。",
+            "bodyEn": "The homepage shows the pack list without signing in. The license page says the code, tokens, templates, CLI, and MCP are MIT, effective 2026-12-05, with the trademark separate. This library did not sign in and did not open a preview for all 84 packs.",
+            "links": [
+              {
+                "href": "https://uikits.tech",
+                "label": "uikits.tech",
+                "labelEn": "uikits.tech"
+              },
+              {
+                "href": "https://uikits.tech/license",
+                "label": "MIT 许可页",
+                "labelEn": "MIT license page"
+              },
+              {
+                "href": "https://github.com/vietlinhh02/uikits-md-kits",
+                "label": "技能包仓库",
+                "labelEn": "Skill-pack repository"
+              }
+            ]
+          },
+          {
+            "title": "安装命令以官网和 README 上写的为准",
+            "titleEn": "Use the install commands printed on the site and in the README",
+            "body": "首页写 `npx uikits-md@latest add canopy --platform all --out .`。README 还有 list、recommend、inspect、check，以及 `npx -y uikits-md-mcp`。作者的 DEV 文章写了 shadcn registry 地址，该地址今天能返回 JSON。npm 上的版本号是 0.1.2，仓库标签是 v2.2.0，没有安装，不知道两者是否同一套文件。本库没有运行任何一条命令。",
+            "bodyEn": "The homepage prints `npx uikits-md@latest add canopy --platform all --out .`. The README also has list, recommend, inspect, check, and `npx -y uikits-md-mcp`. The author’s DEV post gives a shadcn registry URL, and that URL returned JSON today. The npm version is 0.1.2 and the repo tag is v2.2.0. Nothing was installed, so it is not known whether they are the same files. This library did not run any of these commands.",
+            "links": [
+              {
+                "href": "https://github.com/vietlinhh02/uikits-md-kits",
+                "label": "README 里的安装命令",
+                "labelEn": "Install commands in the README"
+              },
+              {
+                "href": "https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h",
+                "label": "作者的 DEV 文章",
+                "labelEn": "The author’s DEV post"
+              },
+              {
+                "href": "https://uikits.tech/r/canopy.json",
+                "label": "Canopy 的 shadcn registry JSON",
+                "labelEn": "Canopy shadcn registry JSON"
+              }
+            ]
+          },
+          {
+            "title": "作者的对照数字只当作者的说法",
+            "titleEn": "Treat the author’s comparison numbers as the author’s",
+            "body": "DEV 文章里的工艺分数、对比度错误和溢出次数是作者自己的对照。核验记录里有原文数字。本库没有重跑，也不把这些数字当成使用效果。",
+            "bodyEn": "The craft score, contrast errors, and overflow counts in the DEV post are the author’s own comparison. The original figures are in the verification log. They were not re-run here and are not treated as a result of using the packs.",
+            "links": [
+              {
+                "href": "https://news.ycombinator.com/item?id=50770664",
+                "label": "Show HN",
+                "labelEn": "Show HN"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "这是 uikits.tech / vietlinhh02/uikits-md-kits，不是 ibelick/ui-skills，也不是 ui-skills.com。不要混用两边的安装命令或星数。",
+            "textEn": "This is uikits.tech / vietlinhh02/uikits-md-kits, not ibelick/ui-skills and not ui-skills.com. Do not mix install commands or star counts from the other project."
+          },
+          {
+            "text": "包数 84、每包 27 个文件，是 2026-12-07 对仓库树的计数，并与官网当天的文字一致。npm latest 是 0.1.2（2026-12-04），仓库 release 是 v2.2.0（2026-12-05）。没有安装，没有核对两者是不是同一套文件。",
+            "textEn": "The 84 packs and 27 files per pack are a count of the repo tree on 2026-12-07, and they match the site’s wording that day. npm latest is 0.1.2 (2026-12-04); the repo release is v2.2.0 (2026-12-05). Nothing was installed, so it was not checked whether they are the same files."
+          },
+          {
+            "text": "官网写 100% Free，同时有登录入口，页脚写了 Authenticated ZIP。未登录能打开首页。登录、ZIP、remix 和安装都没有试。作者文章里的分数没有重跑。",
+            "textEn": "The site says 100% Free, and it also has a sign-in link and an Authenticated ZIP line in the footer. The homepage loads without signing in. Sign-in, ZIP, remix, and install were not tried. The scores in the author’s post were not re-run."
+          },
+          {
+            "text": "本库没有运行 npx，没有安装任何技能包，没有连接 MCP，也没有把检查器对着本站代码跑。",
+            "textEn": "This library did not run npx, did not install any skill pack, did not connect MCP, and did not point the checker at this site’s code."
+          }
+        ],
+        "previewCredit": "预览：uikits.tech 上 Canopy 包的官方预览图，等比缩小后用原图上下边缘补成 3:2，未裁切。图中是其中一个包，不是 84 个包的总览",
+        "previewCreditEn": "Preview: the official Canopy pack preview on uikits.tech, scaled down and padded top and bottom from the image’s own edges to 3:2, not cropped. The image is one pack, not an overview of all 84"
+      }
+    },
+    {
       "id": "dreamcoder",
       "slug": "dreamcoder",
       "title": "DreamCoder：浏览器里平铺几十个 agent、终端和审阅的本地编程工作台",
@@ -12134,10 +12530,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-20T12:15:00Z",
+    "updatedAt": "2026-12-07T01:07:08Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.82",
-    "count": 221,
+    "version": "1.4.83",
+    "count": 224,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12467,7 +12863,26 @@
       "https://news.ycombinator.com/item?id=50573266",
       "https://pika.art/blog/pika-enact",
       "https://pika.art/pika-h3-flex",
-      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp"
+      "https://cdn.pika.art/v2/creation/cms/notion/3d4def814b639f561d66a26a482e3b70.webp",
+      "https://support.google.com/mail/answer/16845247?hl=en",
+      "https://workspace.google.com/blog/product-announcements/december-workspace-drops-ai-inbox-in-gmail-longer-sharper-videos-in-vids-one-prompt-deck-editing-in-slides-and-more",
+      "https://support.google.com/mail/answer/13952129?hl=en",
+      "https://storage.googleapis.com/gweb-cloudblog-publish/original_images/28634_blogasset_v02_JB.gif",
+      "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT",
+      "https://help.figma.com/api/v2/help_center/en-us/articles/45488977986455",
+      "https://www.figma.com/release-notes/?title=design-with-your-team-live-on-the-figma-canvas-inside-chatgpt",
+      "https://chatgpt.com/plugins/figma",
+      "https://help.figma.com/hc/en-us/articles/35326636109975-Use-ChatGPT-with-FigJam-and-Slides",
+      "https://help.figma.com/hc/article_attachments/45518479794839",
+      "https://uikits.tech",
+      "https://uikits.tech/license",
+      "https://uikits.tech/r/canopy.json",
+      "https://uikits.tech/previews/canopy-hero.webp?v=20261205",
+      "https://github.com/vietlinhh02/uikits-md-kits",
+      "https://registry.npmjs.org/uikits-md",
+      "https://registry.npmjs.org/uikits-md-mcp",
+      "https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h",
+      "https://news.ycombinator.com/item?id=50770664"
     ]
   }
 }
