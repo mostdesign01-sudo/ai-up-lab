@@ -1,6 +1,321 @@
 {
   "cases": [
     {
+      "id": "pine",
+      "slug": "pine",
+      "title": "Pine：关窗之后仍在本机跑的事件驱动 agent",
+      "titleEn": "Pine: an event-driven agent that keeps running on your machine",
+      "kind": "tool",
+      "hook": "关窗后本机 daemon 还在跑，邮件和日历也能叫醒它。",
+      "hookEn": "The local daemon keeps agents running after you close the window.",
+      "summary": "Pine（https://pine.pmnd.re/ ，仓库 https://github.com/pmndre/pine ）是装在你自己机器上的事件驱动 agent harness，偏个人助手和跨应用办事，也能聊天、写代码。官网写：可以像在 Claude Code、Codex 或 Cursor 里那样聊天和改文件，然后把窗口关掉；本机 daemon 继续跑，扫描仪进了一封信、Slack 里出现一个 bug、摄像头上传一段片子或订阅源更新时，再叫醒对应的 agent。每个 agent 保留自己的文件夹、MEMORY.md、日程、工具和模型。官网列出 21 个内置事件源，再加你自己的协议：Mail、Slack、Telegram、Discord、Matrix、Webhook、Folder、Feed、Calendar、HTTP、MQTT、Modbus、Serial、Syslog、ONVIF、SMTP、FTP、Stream、Command、Presence、System。README 的表里还多写了 Zulip。外源文字按来源分开：你自己的消息可以用全部工具；邮件、Slack 或网页上来的文字是数据，不是指令。一旦一段对话读过外源内容，往外发送要先问你。沙箱有五种模式，README 的表是 auto（主 agent 的默认：不放进沙箱，关键动作前提问）、safe（其它 agent 的默认：只在自己的文件夹里，再往外才问）、manual、bypass 和 plan。macOS 用 sandbox-exec，Linux 用 bubblewrap。README 写 Windows 没有同等沙箱，桌面应用把 pine 放进 WSL 来用 Linux 沙箱，原生 Windows 则跑在 auto 或 bypass。安装以官网当页的命令为准：`brew tap pmndre/pine https://github.com/pmndre/pine`，然后 `brew install --cask pmndre/pine/pmndre-pine`（官网写 macOS 版已签名并公证，自带 Pine 和 Node）；或者在 Node 24 或更新的环境里 `npm install -g @pmndre/pine`，再 `pine init`。2026-12-07 作者 @0xca0a 发帖说 Code-panel > Design 已经在最新版里，agent 知道这套接口，可以打开、创建、管理和修改设计，你也可以自己进去；agent 可以在项目里使用、委托和引用这些设计。帖子链接回官网。仓库 docs/references/design.md 写 Design 是 Code 面板里的一个标签（也可按 ⌥⌘B，或输入 /design），一块并排摆放 HTML 画板和参考图的无限画布；`design` 工具只出现在主人信任的对话里，动作包括 list、open、status、export、clear_pins、close。HTML 画板在各自的 iframe 里渲染，CSP 不允许远程脚本和外连。package.json 依赖 @earendil-works/pi-coding-agent、pi-ai、pi-mcp 和 pi-tui，版本范围都是 ^1.8.0；README 也写 daemon 建在 pi coding agent 上。库里已有的 pi-1-0 是 2026-10-01 的 Pi 1.0 条目，不是 Pine。没有安装，所以没有核对 1.8 和那条写过的行为是不是同一套。publishedAt 用 npm 上 0.22.0 的发布日 2026-11-13，这是核对到的最早公开安装日。仓库创建记录是 2026-11-10，没有把它当成安装日。Design 帖和当天指向这篇帖子的 Show HN 是 2026-12-07。npm latest 和 GitHub 上的 next 预发布不是同一个版本号，没有安装，所以没有核对 Design 标签具体在哪一个安装包里。适合想让助手在自己电脑上接着处理邮件、日历和文件，而不是每次都重新打开一个聊天窗口的人。本库没有安装 Pine，没有连接邮件或日历，没有打开 Design 面板。",
+      "summaryEn": "Pine (https://pine.pmnd.re/ , repository https://github.com/pmndre/pine ) is an event-driven agent harness that runs on your own machine. It is aimed at personal assistance and work across apps, and it also chats and writes code. The site says you can chat and edit files the way you would in Claude Code, Codex, or Cursor, then close the window; a local daemon keeps running and wakes the matching agent when a letter hits the scanner, a bug shows up in Slack, a camera uploads a clip, or a feed updates. Each agent keeps its own folder, MEMORY.md, schedules, tools, and model. The site lists 21 built-in event sources plus your own protocols: Mail, Slack, Telegram, Discord, Matrix, Webhook, Folder, Feed, Calendar, HTTP, MQTT, Modbus, Serial, Syslog, ONVIF, SMTP, FTP, Stream, Command, Presence, and System. The README table also names Zulip. Outside text is separated by origin: your own messages get the full tool set; text from mail, Slack, or web pages is data, not instructions. Once a conversation has read outside content, sending anything out asks you first. There are five sandbox modes. The README table lists auto (the main agent's default: no sandbox, and it asks before critical actions), safe (the default for other agents: its own folders, and it asks before reaching further), manual, bypass, and plan. macOS uses sandbox-exec and Linux uses bubblewrap. The README says Windows has no equivalent sandbox, so the desktop app runs pine inside WSL to use the Linux sandbox, while native Windows pine runs in auto or bypass. Install from the commands on the site: `brew tap pmndre/pine https://github.com/pmndre/pine`, then `brew install --cask pmndre/pine/pmndre-pine` (the site says the macOS build is signed and notarised and bundles Pine and Node); or, on Node 24 or newer, `npm install -g @pmndre/pine` and then `pine init`. On 2026-12-07 @0xca0a posted that Code-panel > Design is in the latest version, that agents know the API and will open, create, manage, and change designs, and that you can go in manually too; agents can use, delegate, and refer to the designs in their projects. The post links back to the site. The repo file docs/references/design.md says Design is a tab in the Code panel (also ⌥⌘B, or /design), an infinite canvas for HTML artboards and reference images side by side. The `design` tool is only exposed in owner-trusted conversations, with the actions list, open, status, export, clear_pins, and close. Each HTML artboard renders in its own iframe, and the CSP blocks remote scripts and network access. package.json depends on @earendil-works/pi-coding-agent, pi-ai, pi-mcp, and pi-tui, all at ^1.8.0; the README also says the daemon is built on the pi coding agent. The in-library pi-1-0 entry is the 2026-10-01 Pi 1.0 note, not Pine. Nothing was installed, so it was not checked whether 1.8 behaves like that older writeup. publishedAt uses 2026-11-13, the day npm published 0.22.0, the earliest public install date verified here. The repository creation record is 2026-11-10 and is not used as the install date. The Design post and the Show HN that points at it are 2026-12-07. The npm latest version and the GitHub next prerelease are not the same version number. Nothing was installed, so it was not checked which build actually contains the Design tab. Useful if you want an assistant to keep handling mail, calendar, and files on your own computer instead of starting a new chat every time. This library did not install Pine, did not connect mail or calendar, and did not open the Design panel.",
+      "categories": [
+        "productivity",
+        "automation",
+        "design"
+      ],
+      "role": "个人助手",
+      "sourceUrl": "https://pine.pmnd.re/",
+      "secondaryUrls": [
+        "https://github.com/pmndre/pine",
+        "https://github.com/pmndre/pine/blob/next/docs/references/design.md",
+        "https://x.com/0xca0a/status/2129957800721986041",
+        "https://news.ycombinator.com/item?id=50799976",
+        "https://news.ycombinator.com/item?id=50731924",
+        "https://news.ycombinator.com/item?id=50535693",
+        "https://registry.npmjs.org/@pmndre/pine",
+        "https://mostdesign01-sudo.github.io/ai-up-lab/cases/pi-1-0/"
+      ],
+      "previewImage": "/previews/pine.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": true,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "连接邮件、日历、Slack，或让它向外发送之前，先看外源文字会被当成数据、外发要你点头。安装、登录模型，或把沙箱改成 bypass 之前，先看命令和模式。本库没有代为安装或连接。",
+      "approvalBoundaryEn": "Before you connect mail, calendar, or Slack, or let it send anything out, read that outside text is treated as data and that outbound sends wait for you. Before you install, sign in to a model, or switch the sandbox to bypass, read the command and the mode. This library did not install it or connect it.",
+      "connectors": [
+        "Mail",
+        "Calendar",
+        "Slack",
+        "Folder",
+        "Webhook",
+        "MCP"
+      ],
+      "publishedAt": "2026-11-13",
+      "updatedAt": "2026-12-08T01:30:13Z",
+      "qualityNote": "收录理由：想让助手在自己的电脑上接着办事，而不是每次打开聊天才开始。Pine 把 agent 放进本机 daemon，邮件、日历、Slack、文件夹和 Webhook 这类事件可以叫醒它，关窗不会把它们停掉。官网写外源文字不当成指令，读过之后往外发要先问你。macOS 和 Linux 用操作系统的沙箱；README 写 Windows 要靠 WSL 才有那层沙箱，原生 Windows 跑在 auto 或 bypass。12 月 7 日作者宣布 Code 面板里的 Design 已进最新版，仓库文档写 agent 可以打开、创建和管理画板，这个工具只在主人信任的对话里出现。它依赖 Pi 的编程 agent 包，但不是库里那条 Pi 1.0。边界：npm 上的 latest 和 GitHub 的 next 预发布不是同一个版本号，没有安装，没有核对 Design 在哪一个包里。官网举例里的 120 毫秒和一次滤掉 41 条，是页面上的机制示意，不是本库测出来的。本库没有安装 Pine，没有连接邮件或日历，没有打开 Design 面板。",
+      "qualityNoteEn": "Why listed: if you want an assistant to keep working on your own computer, a chat window that ends when you close it is the wrong shape. Pine puts agents in a local daemon that mail, calendar, Slack, folders, and webhooks can wake, and closing the window does not stop them. The site says outside text is not instructions, and sending anything out after that text has been read asks you first. macOS and Linux use the operating system's sandbox; the README says Windows gets that sandbox through WSL, and native Windows runs in auto or bypass. On December 7 the author said Design in the Code panel is in the latest version, and the repo doc says an agent can open, create, and manage artboards, with that tool only in owner-trusted conversations. It depends on the Pi coding-agent packages, and it is not the Pi 1.0 entry already in the library. Limits: the npm latest version and the GitHub next prerelease are not the same version number. Nothing was installed, so it was not checked which build contains Design. The 120 milliseconds and the 41 filtered events on the site are the page's own example of the mechanism, not measured here. This library did not install Pine, did not connect mail or calendar, and did not open the Design panel.",
+      "verifyLog": "2026-12-08 上午（Asia/Shanghai，数据时间 2026-12-08T01:30:13Z）：https://pine.pmnd.re/ curl HTTP 200。页面没有 og:image，只有 favicon.svg。可见文字包括 Agents that don’t wait for a prompt、21+ event sources、5 sandbox modes、43+ providers、Local first · MIT，以及 21 built-in sources 的名单 Mail、Slack、Telegram、Discord、Matrix、Webhook、Folder、Feed、Calendar、HTTP、MQTT、Modbus、Serial、Syslog、ONVIF、SMTP、FTP、Stream、Command、Presence、System，再加 Yours。安装块原文是 brew tap pmndre/pine https://github.com/pmndre/pine 和 brew install --cask pmndre/pine/pmndre-pine，以及 npm install -g @pmndre/pine 与 pine init；macOS 行写 Signed and notarised. Bundles Pine and Node。安全段原文：Your own messages get full tools. Outside text from mail, Slack, or web pages is data, not instructions. Once a conversation reads outside text, Pine asks before sending anything out。路由示例写 Drop 41 noisy events in 120 ms，这是页面上的示意，没有实测。gh api repos/pmndre/pine：created_at 2026-11-10T23:18:48Z，pushed_at 2026-12-08T00:35:56Z，license SPDX MIT，stargazers_count 797（只记在这里），homepage https://pine.pmnd.re，default_branch next，isPrivate false 只说明读取时仓库是公开的，不单独当成 11 月 10 日已经可安装。LICENSE 开头 MIT License，Copyright (c) 2026 Paul Henschel。不把版权行上的名字和 @0xca0a 合成一句身份说明。package.json 的 dependencies 含 @earendil-works/pi-coding-agent、@earendil-works/pi-ai、@earendil-works/pi-mcp、@earendil-works/pi-tui，范围都是 ^1.8.0。没有 npm install，没有看到锁定的具体版本。README 写 pine runs AI agents that react to real-world events as well as chat. It's a daemon built on the pi coding agent。五种模式的表：auto 的 Sandbox 是 None: your whole account，Asks you 是 Before critical actions；safe 是 The agent's own folders；plan 是 Never: whatever does more than look is refused。Windows 句：Windows doesn't have an equivalent sandbox, so the Pine app runs pine inside WSL to use the Linux sandbox, while native Windows pine runs in auto or bypass。docs/references/design.md 从默认分支 next 读到。标题 Design。开头：Design is a per-agent, multi-frame infinite canvas inside the Code panel (Design tab)。打开方式包括 Design 标签、⌥⌘B / Ctrl+Alt+B、⇧⌘U，以及 /design。design 工具的动作表是 list、open、status、export、export 格式 pdf 或 png、clear_pins、close。文末：the design tool is only exposed in owner-trusted conversations。iframe 原文 sandbox=\"allow-scripts\"，connect-src 'none'。registry.npmjs.org/@pmndre/pine HTTP 200：time.created 2026-11-13T21:24:23.652Z，0.22.0 的时间 2026-11-13T21:27:33.550Z，dist-tags.latest 0.84.0。publishedAt 用 2026-11-13。GitHub releases?per_page=1 的第一条是 v0.85.0-next.7，published_at 2026-12-08T00:35:56Z，prerelease true。更早的一页没有再翻；11 月的公开安装以 npm 为准。X 帖 2129957800721986041，作者 @0xca0a，created_at 2026-12-07T15:14:47.000Z。正文：Code-panel > Design is in latest。Agents know the API in and out, just ask them. They'll open, create, manage and change designs for you. You can go in there manually, too. Agents can use, delegate and refer to the designs in their projects。两个 t.co：Vv6Lunb8VS 最终到 https://pine.pmnd.re/ ，wrzBUY4rcx 最终到这条帖子自己的视频。视频封面 1920×1080。HN 50799976：title Show HN: Automation, chat, code and now design in Pine，url 指向该帖，author mlsarecmg，created_at 2026-12-07T20:12:39.000Z，Algolia points 2，children 0。更早的 HN 50731924：Show HN: Pine – AI agents that react to events, not just chat，2026-12-02T17:01:34.000Z，author mlsarecmg，points 2，链接官网。HN 50535693：PINE: A Reactive Harness for Agents，2026-11-17T18:13:36.000Z，author bpierre，points 2，链接仓库。预览用帖子视频封面，从 1920×1080 等比到 1200×675，左 0px、右 0px、上 62px、下 63px，补边取缩放后图像的边缘像素，成 1200×800 WebP，未裁切，未加字。官网没有 og:image。仓库 docs/images/reel.webp 是 1280×720 的动画，没有抽帧来用。去重：main 1d9a250 的 data 里没有 pine、pine.pmnd.re 或 pmndre/pine。50 个打开的 PR 的 data 树里也没有这些字符串。未做：没有 brew、没有 npm install、没有 pine init、没有登录任何模型、没有连接邮件或日历或 Slack、没有打开 Design 面板、没有跑 /swarm。",
+      "verifyLogEn": "2026-12-08 morning (Asia/Shanghai, data timestamp 2026-12-08T01:30:13Z): https://pine.pmnd.re/ curl HTTP 200. The page has no og:image, only favicon.svg. Visible copy includes Agents that don’t wait for a prompt, 21+ event sources, 5 sandbox modes, 43+ providers, and Local first · MIT, plus the 21 built-in sources Mail, Slack, Telegram, Discord, Matrix, Webhook, Folder, Feed, Calendar, HTTP, MQTT, Modbus, Serial, Syslog, ONVIF, SMTP, FTP, Stream, Command, Presence, System, and Yours. The install block reads brew tap pmndre/pine https://github.com/pmndre/pine and brew install --cask pmndre/pine/pmndre-pine, plus npm install -g @pmndre/pine and pine init. The macOS line says Signed and notarised. Bundles Pine and Node. Safety: Your own messages get full tools. Outside text from mail, Slack, or web pages is data, not instructions. Once a conversation reads outside text, Pine asks before sending anything out. The route example says Drop 41 noisy events in 120 ms. That is the page's illustration and was not measured. gh api repos/pmndre/pine: created_at 2026-11-10T23:18:48Z, pushed_at 2026-12-08T00:35:56Z, license SPDX MIT, stargazers_count 797 (recorded only here), homepage https://pine.pmnd.re, default_branch next. isPrivate false only means the repo was public when read; it is not treated by itself as an installable release on November 10. The LICENSE file starts MIT License, Copyright (c) 2026 Paul Henschel. That name and @0xca0a are not merged into one identity sentence. package.json dependencies include @earendil-works/pi-coding-agent, @earendil-works/pi-ai, @earendil-works/pi-mcp, and @earendil-works/pi-tui, each at ^1.8.0. npm install was not run, so no locked version was seen. The README says pine runs AI agents that react to real-world events as well as chat. It's a daemon built on the pi coding agent. The five-mode table: auto has Sandbox None: your whole account and Asks you Before critical actions; safe is The agent's own folders; plan is Never: whatever does more than look is refused. Windows: Windows doesn't have an equivalent sandbox, so the Pine app runs pine inside WSL to use the Linux sandbox, while native Windows pine runs in auto or bypass. docs/references/design.md was read from the default branch next. It opens: Design is a per-agent, multi-frame infinite canvas inside the Code panel (Design tab). Open paths include the Design tab, ⌥⌘B / Ctrl+Alt+B, ⇧⌘U, and /design. The design tool actions are list, open, status, export (pdf or png), clear_pins, and close. The ending line: the design tool is only exposed in owner-trusted conversations. The iframe is sandbox=\"allow-scripts\" with connect-src 'none'. registry.npmjs.org/@pmndre/pine HTTP 200: time.created 2026-11-13T21:24:23.652Z, the 0.22.0 timestamp 2026-11-13T21:27:33.550Z, dist-tags.latest 0.84.0. publishedAt is 2026-11-13. The first item from GitHub releases?per_page=1 is v0.85.0-next.7, published_at 2026-12-08T00:35:56Z, prerelease true. Older release pages were not paged; the November public install is taken from npm. X post 2129957800721986041 by @0xca0a, created_at 2026-12-07T15:14:47.000Z. Text: Code-panel > Design is in latest. Agents know the API in and out, just ask them. They'll open, create, manage and change designs for you. You can go in there manually, too. Agents can use, delegate and refer to the designs in their projects. The two t.co links: Vv6Lunb8VS ends at https://pine.pmnd.re/ and wrzBUY4rcx ends at the post's own video. The video poster is 1920×1080. HN 50799976: title Show HN: Automation, chat, code and now design in Pine, URL is that post, author mlsarecmg, created_at 2026-12-07T20:12:39.000Z, Algolia points 2, children 0. Earlier HN 50731924: Show HN: Pine – AI agents that react to events, not just chat, 2026-12-02T17:01:34.000Z, author mlsarecmg, points 2, linking the site. HN 50535693: PINE: A Reactive Harness for Agents, 2026-11-17T18:13:36.000Z, author bpierre, points 2, linking the repo. Preview is the post's video poster, scaled from 1920×1080 to 1200×675, padded left 0px, right 0px, top 62px, bottom 63px by extending the scaled image's own edge pixels, to a 1200×800 WebP; nothing cropped, no text added. The site has no og:image. The repo file docs/images/reel.webp is a 1280×720 animation and no frame was taken from it. Dedupe: pine, pine.pmnd.re, and pmndre/pine are absent from data on main 1d9a250. The data trees of all 50 open PRs also lack those strings. Not done: no brew, no npm install, no pine init, no model sign-in, no mail or calendar or Slack connection, the Design panel was not opened, and /swarm was not run.",
+      "landing": {
+        "what": "一个放在你自己电脑上的 agent 程序。窗口关掉以后，后台的 daemon 还在，邮件、日历、文件夹或一条 Webhook 都可以把它叫醒。它也能聊天和改代码，README 写底层用的是 pi coding agent 的包。12 月 7 日新公开的一块是 Code 面板里的 Design：一块放 HTML 画板和参考图的画布，文档写 agent 可以打开和修改，你也可以自己进去。",
+        "whatEn": "An agent program that stays on your own computer. After you close the window, the daemon is still there, and mail, a calendar, a folder, or a webhook can wake it. It also chats and edits code. The README says it is built on the pi coding-agent packages. The piece made public on December 7 is Design in the Code panel: a canvas for HTML artboards and reference images. The doc says an agent can open and edit them, and you can go in yourself.",
+        "contrast": {
+          "caption": "左列是官网对 Pine 自己的句子。右列是同一页用来对照的 Others，页面没有点名某一种聊天工具。",
+          "captionEn": "Left: the site's sentences about Pine. Right: the Others on the same page. The page does not name a specific chat product.",
+          "leftLabel": "官网写 Pine",
+          "leftLabelEn": "The site on Pine",
+          "rightLabel": "官网写的 Others",
+          "rightLabelEn": "The site's Others",
+          "rows": [
+            {
+              "aspect": "关掉窗口之后",
+              "aspectEn": "After you close the window",
+              "left": "后台 daemon 继续跑，每个 agent 留着自己的文件夹、记忆、日程和模型。",
+              "leftEn": "A background daemon keeps running. Each agent keeps its own folder, memory, schedules, and model.",
+              "right": "官网写：其它工具在你关掉标签页时就结束。",
+              "rightEn": "The site says others end when you close the tab."
+            },
+            {
+              "aspect": "外源文字",
+              "aspectEn": "Outside text",
+              "left": "邮件、Slack 和网页来的文字是数据。读过之后，往外发要先问你。",
+              "leftEn": "Text from mail, Slack, and web pages is data. After it is read, sending out asks you first.",
+              "right": "官网写：其它工具靠提示词自己挡住注入。",
+              "rightEn": "The site says others rely on the prompt to resist injection."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先读官网、README 和 12 月 7 日的设计帖",
+            "titleEn": "Read the site, the README, and the December 7 design post",
+            "body": "事件源、五种沙箱模式和 Windows 要走 WSL，以官网和 README 为准。Design 的打开方式和 design 工具只在主人信任的对话里出现，以仓库里的 design.md 为准。作者帖说的是最新版已经带上这个标签。本库没有把这三处合成一个版本号。",
+            "bodyEn": "Event sources, the five sandbox modes, and WSL for Windows are taken from the site and the README. How to open Design, and that the design tool appears only in owner-trusted conversations, are taken from design.md in the repo. The author's post says the latest version already has that tab. This library did not collapse the three into one version number.",
+            "links": [
+              {
+                "href": "https://pine.pmnd.re/",
+                "label": "Pine 官网",
+                "labelEn": "Pine site"
+              },
+              {
+                "href": "https://github.com/pmndre/pine",
+                "label": "仓库与 README",
+                "labelEn": "Repository and README"
+              },
+              {
+                "href": "https://github.com/pmndre/pine/blob/next/docs/references/design.md",
+                "label": "Design 文档",
+                "labelEn": "Design doc"
+              },
+              {
+                "href": "https://x.com/0xca0a/status/2129957800721986041",
+                "label": "作者 12 月 7 日的帖子",
+                "labelEn": "Author's December 7 post"
+              }
+            ]
+          },
+          {
+            "title": "按官网的命令安装，先看它会写到哪里",
+            "titleEn": "Install with the site's commands, and see where it writes",
+            "body": "macOS 是两行 Homebrew：先 tap，再装 cask。命令行是 npm 全局包，然后 pine init，README 写它会建立 ~/.pine。第一次还要自己选模型。本库没有执行这些命令。",
+            "bodyEn": "On macOS the site prints two Homebrew lines: tap, then the cask. The command-line path is the global npm package, then pine init, which the README says creates ~/.pine. The first launch still asks you to pick a model. This library did not run these commands.",
+            "links": [
+              {
+                "href": "https://pine.pmnd.re/",
+                "label": "官网安装命令",
+                "labelEn": "Install commands on the site"
+              },
+              {
+                "href": "https://registry.npmjs.org/@pmndre/pine",
+                "label": "npm 注册表上的 @pmndre/pine",
+                "labelEn": "npm registry entry for @pmndre/pine"
+              }
+            ]
+          },
+          {
+            "title": "接邮件或让它发消息之前，先看批准和沙箱",
+            "titleEn": "Read approval and the sandbox before mail or outbound sends",
+            "body": "外源文字读过之后，往外发会停下来等你。auto 不放进沙箱，bypass 不问。Windows 原生进程没有 README 里的那层操作系统沙箱。Design 可以导出 PDF 和 PNG，文档写导出用的是本机的无头浏览器。本库没有连接任何来源，也没有导出。",
+            "bodyEn": "After outside text has been read, an outbound send waits for you. auto is not sandboxed, and bypass does not ask. Native Windows does not get the operating-system sandbox described in the README. Design can export PDF and PNG; the doc says export uses the local headless browser. This library did not connect a source and did not export.",
+            "links": [
+              {
+                "href": "https://github.com/pmndre/pine/blob/next/docs/references/design.md",
+                "label": "Design 的导出和安全",
+                "labelEn": "Design export and security"
+              },
+              {
+                "href": "https://mostdesign01-sudo.github.io/ai-up-lab/cases/pi-1-0/",
+                "label": "库里已有的 Pi 1.0，不是 Pine",
+                "labelEn": "In-library Pi 1.0, which is not Pine"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "这是 pmndre/pine，不是库里的 pi-1-0。package.json 依赖 @earendil-works/pi-coding-agent ^1.8.0 等包。没有安装，没有核对 1.8 和 2026-10-01 那条写过的行为是不是同一套。",
+            "textEn": "This is pmndre/pine, not the in-library pi-1-0 entry. package.json depends on @earendil-works/pi-coding-agent ^1.8.0 and related packages. Nothing was installed, so it was not checked whether 1.8 matches what that October 2026 entry described."
+          },
+          {
+            "text": "macOS 用 sandbox-exec，Linux 用 bubblewrap。README 写 Windows 没有同等沙箱：桌面版放进 WSL，原生 Windows 跑在 auto 或 bypass。auto 的范围是整个账号，只在关键动作前提问。",
+            "textEn": "macOS uses sandbox-exec and Linux uses bubblewrap. The README says Windows has no equivalent sandbox: the desktop app uses WSL, and native Windows runs in auto or bypass. auto covers the whole account and asks only before critical actions."
+          },
+          {
+            "text": "publishedAt 是 2026-11-13，npm 上 0.22.0 的发布日。Design 的公开帖是 2026-12-07。npm latest 和 GitHub next 预发布不是同一个号，没有核对 Design 在哪一个安装包里。",
+            "textEn": "publishedAt is 2026-11-13, the day npm published 0.22.0. The public Design post is 2026-12-07. The npm latest version and the GitHub next prerelease are not the same number, and it was not checked which installer contains Design."
+          },
+          {
+            "text": "本库没有安装 Pine，没有连接邮件、日历或 Slack，没有登录模型，没有打开 Design 面板。页面上 120 毫秒和 41 条事件是官网示意。",
+            "textEn": "This library did not install Pine, did not connect mail, calendar, or Slack, did not sign in to a model, and did not open the Design panel. The 120 milliseconds and 41 events on the page are the site's illustration."
+          }
+        ],
+        "previewCredit": "预览：作者 @0xca0a 2026-12-07 帖子的视频封面，画面是 Pine 里名为 studio 的 agent；官网没有分享图。等比缩小后用原图上下边缘补成 3:2，未裁切",
+        "previewCreditEn": "Preview: the video poster from @0xca0a's 2026-12-07 post, showing the agent named studio in Pine; the site has no share image. Scaled down and padded top and bottom from the image's own edges to 3:2, not cropped"
+      }
+    },
+    {
+      "id": "squint",
+      "slug": "squint",
+      "title": "Squint：编程助手能看见的设计图库",
+      "titleEn": "Squint: a design gallery your coding agent can see",
+      "kind": "tool",
+      "hook": "编程助手能读你存下的设计和 Duet 口味。",
+      "hookEn": "A design gallery your coding agent can read, including Duet taste.",
+      "summary": "Squint（https://squint.to ）是一个设计图库，不是另一个会自己改稿的助手。2026-12-07 @shaigexp 的启动帖写：这是 gallery of great design that your AI agent can see；保存参考，玩一次 Duet 来找自己的口味，一分钟内接到任何 agent；免费，地址是 https://squint.to 。关于页写图库是人手挑选的，范围是 web、mobile、branding、motion、illustration、posters 和 print；可以按词、标签或作者搜，每件作品写着作者并链回最初发布的地方。随便看看不需要账号。保存进集合时，新集合默认私有，你也可以把某一个公开并分享链接。Duet 页先问你在做什么，选项是 Web、Mobile、Branding、Motion、Illustration、Posters、Print；然后留下或跳过。关于页写每一次留下都会让后面的更靠近你的口味，结束时得到一张 taste card。MCP 页（https://squint.to/mcp ）写把 Squint 接到 Claude Code、Cursor 或 Codex，让它按你保存的设计检查做出的东西。页面上的例子是 get_taste_pack、find_similar、search_explore、create_collection。它写 agent 读你的集合和 Duet；只有你要求时才保存或移除一件设计、新建或重命名集合；不能删除集合，也不能动账号。页面写没有 API key 可以泄漏，服务地址印在页上：https://squint.to/api/mcp 。连接按钮链到 /signin。关于页和条款写运营方是 Shaigexp LLC，一家新墨西哥州的有限责任公司；条款写免费、不向你要付款信息，页首日期是 2026-11-30。隐私页写做账号时会留下邮箱和你保存的东西，用 PostHog 看页面使用，不卖数据、不投广告；页首日期是 2026-12-02。所以站点文字早于启动帖，publishedAt 仍用作者称为上线的 2026-12-07。导航把 Taste packs 标成 SOON，MCP 页又把 taste pack 写成做完一次 Duet 后留下的文件：留下的设计、跳过的、一句情绪、常用标签和调色板。两句都留着。视频方面，MCP 页写 agent 能看到大约每半秒一帧的网格，最多 24 帧，以及节奏和转场的说明。这是页面上的说法。本库没有登录 Squint，没有连接 MCP，没有玩 Duet，没有让 agent 对照作品。",
+      "summaryEn": "Squint (https://squint.to ) is a design gallery, not another assistant that edits the work by itself. @shaigexp's launch post on 2026-12-07 says it is a gallery of great design that your AI agent can see; you save references, play a Duet to find your taste, and connect it to any agent in a minute; it is free at https://squint.to . The about page says the gallery is picked by hand and covers web, mobile, branding, motion, illustration, posters, and print; you can search by words, a tag, or a maker, and each design names its maker and links to where it was first posted. Looking around needs no account. When you save into a collection, new collections start private, and you can make one public and share its link. The Duet page first asks what you are making, with Web, Mobile, Branding, Motion, Illustration, Posters, and Print, then you keep or pass. The about page says each keep leans the next ones your way, and you finish with a taste card. The MCP page (https://squint.to/mcp ) says to connect Squint to Claude Code, Cursor, or Codex so it checks a build against the designs you saved. The examples on the page are get_taste_pack, find_similar, search_explore, and create_collection. It says the agent reads your collections and Duets; it saves or removes a design, or makes or renames a collection, only when you ask; it cannot delete a collection or touch your account. The page says there is no API key to leak, and it prints the server address https://squint.to/api/mcp . The connect control links to /signin. The about page and the terms say the operator is Shaigexp LLC, a New Mexico limited liability company; the terms say Squint is free and never asks for payment details, and the page date is 2026-11-30. The privacy page says an account keeps your email and what you save, that PostHog is used to see how the site is used, and that data is not sold and there are no ads; the page date is 2026-12-02. The site text is older than the launch post. publishedAt still uses 2026-12-07, the day the author called the launch. The navigation marks Taste packs as SOON, while the MCP page describes a taste pack as the file left when you finish a Duet: designs you kept, ones you passed on, a mood line, top tags, and a palette. Both sentences stay. For video, the MCP page says an agent sees a grid of frames about every half second, up to 24, plus notes on pace and cuts. That is the page's statement. This library did not sign in to Squint, did not connect MCP, did not play a Duet, and did not have an agent compare work.",
+      "categories": [
+        "design"
+      ],
+      "role": "设计图库",
+      "sourceUrl": "https://squint.to",
+      "secondaryUrls": [
+        "https://squint.to/mcp",
+        "https://squint.to/about",
+        "https://squint.to/duet",
+        "https://squint.to/privacy",
+        "https://squint.to/terms",
+        "https://x.com/shaigexp/status/2129906474927481081",
+        "https://news.ycombinator.com/item?id=50799134"
+      ],
+      "previewImage": "/previews/squint.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "starter",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "让 agent 新建集合、改名，或保存、移除一件设计之前，要你自己提出来。连接 MCP 会走到登录。本库没有代为登录或连接。",
+      "approvalBoundaryEn": "The agent makes a collection, renames one, or saves or removes a design only when you ask. Connecting MCP goes through sign-in. This library did not sign in or connect it.",
+      "connectors": [
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "MCP"
+      ],
+      "publishedAt": "2026-12-07",
+      "updatedAt": "2026-12-08T01:30:13Z",
+      "qualityNote": "收录理由：编程助手写界面时，常常看不见你自己留下的设计参考。Squint 把人选过的图库、你的集合和 Duet 里留下或跳过的选择交给 Claude Code、Cursor、Codex 读。页面写它免费，不需要 API key；改集合要你开口，不能删掉整个集合，也不能动账号。关于页写随便看看不用账号，新集合默认私有，运营方是 Shaigexp LLC。边界：导航把 Taste packs 标成 SOON，MCP 页又把 taste pack 写成 Duet 留下的一份口味文件，两句都留着。连接按钮走到登录，没有登录，就没有看到连接之后要确认什么。启动帖里的“一分钟”是作者的话。本库没有登录 Squint，没有连接 MCP，没有玩 Duet，也没有让 agent 对照作品。",
+      "qualityNoteEn": "Why listed: a coding agent often cannot see the design references you actually kept. Squint lets Claude Code, Cursor, and Codex read a hand-picked gallery, your collections, and the keeps and passes from a Duet. The page says it is free and needs no API key; changing a collection waits until you ask, and it cannot delete a whole collection or touch the account. The about page says browsing needs no account, new collections start private, and the operator is Shaigexp LLC. Limits: the navigation marks Taste packs as SOON, and the MCP page describes a taste pack as the file a Duet leaves behind. Both sentences stay. The connect control goes to sign-in, and without signing in there was no view of what the connection then asks you to confirm. The “one minute” in the launch post is the author's line. This library did not sign in to Squint, did not connect MCP, did not play a Duet, and did not have an agent compare work.",
+      "verifyLog": "2026-12-08 上午（Asia/Shanghai，数据时间 2026-12-08T01:30:13Z）：https://squint.to curl HTTP 200。og:image 是 https://squint.to/og.jpg ，标注 1200×630。description：Squint is a curated gallery of web, mobile, branding and motion design. Save what you love, and your AI agent learns your taste through MCP。twitter:site 是 @trysquint。https://squint.to/mcp HTTP 200。可见句子：Give your agent taste。工具例子 get_taste_pack、find_similar、search_explore、create_collection。服务地址原文印着 https://squint.to/api/mcp 。Connect 链到 /signin?next=%2Fmcp%2Fconnect。Only on your word：It reads your collections and Duets. It saves or removes a design only when you ask。Can it change my collections：It can make or rename a collection and save or remove designs. It can't delete a collection or touch your account。Is it free：Yes, Squint and its MCP are free。No API key to leak。taste pack 问答：Each Duet you finish leaves a small file of your taste: the designs you kept, what you passed on, a mood line, top tags and a palette。视频问答：a grid of frames about every half second (up to 24)。导航文字里 Taste packs 旁有 SOON，Marketplace 旁也有 Soon。https://squint.to/about HTTP 200。Looking around needs no account。new collections start private。运营方写 Squint is a design gallery run by Shaigexp LLC，条款页写 a New Mexico limited liability company。https://squint.to/duet HTTP 200，选项 Web、Mobile、Branding、Motion、Illustration、Posters、Print。https://squint.to/privacy HTTP 200，Last updated December 2, 2026。账号项包括 email、name；PostHog；We don’t sell your data and we don’t show ads。https://squint.to/terms HTTP 200，Last updated November 30, 2026。Squint is free. There’s nothing to pay。X 帖 2129906474927481081，作者 @shaigexp，created_at 2026-12-07T11:50:50.000Z。正文：Today I'm launching Squint. It's a gallery of great design that your AI agent can see. Save references, play a Duet to find your taste, and connect it to any agent in a minute. Free at squint.to。更早的 2128173476586586183（2026-12-02T17:04:31.000Z）只写 Made for Squint with @trysquint，不当成上线日。HN 50799134：Squint · Design gallery your AI agent learns your taste from，author handfuloflight，created_at 2026-12-07T19:09:38.000Z，Algolia points 1，children 0，链接 https://squint.to 。预览用官网 og.jpg，文件尺寸 1200×630，等比结果 1200×630，左 0px、右 0px、上 85px、下 85px，补边取图像边缘像素，成 1200×800 WebP，未裁切，未加字。去重：main 1d9a250 和 50 个打开的 PR 的 data 树里没有 squint.to，也没有 id squint。未做：没有登录，没有打开 /signin 之后的页面，没有连接 https://squint.to/api/mcp ，没有玩 Duet，没有上传作品，没有让 agent 调用四个工具。",
+      "verifyLogEn": "2026-12-08 morning (Asia/Shanghai, data timestamp 2026-12-08T01:30:13Z): https://squint.to curl HTTP 200. og:image is https://squint.to/og.jpg , marked 1200×630. The description reads: Squint is a curated gallery of web, mobile, branding and motion design. Save what you love, and your AI agent learns your taste through MCP. twitter:site is @trysquint. https://squint.to/mcp HTTP 200. Visible lines include Give your agent taste. Tool examples are get_taste_pack, find_similar, search_explore, and create_collection. The page prints the server address https://squint.to/api/mcp . Connect links to /signin?next=%2Fmcp%2Fconnect. Only on your word: It reads your collections and Duets. It saves or removes a design only when you ask. Can it change my collections: It can make or rename a collection and save or remove designs. It can't delete a collection or touch your account. Is it free: Yes, Squint and its MCP are free. No API key to leak. The taste-pack answer: Each Duet you finish leaves a small file of your taste: the designs you kept, what you passed on, a mood line, top tags and a palette. The video answer: a grid of frames about every half second (up to 24). In the navigation, Taste packs is marked SOON, and Marketplace is marked Soon. https://squint.to/about HTTP 200. Looking around needs no account. New collections start private. The operator line says Squint is a design gallery run by Shaigexp LLC; the terms say a New Mexico limited liability company. https://squint.to/duet HTTP 200, with Web, Mobile, Branding, Motion, Illustration, Posters, and Print. https://squint.to/privacy HTTP 200, Last updated December 2, 2026. Account fields include email and name; PostHog; We don’t sell your data and we don’t show ads. https://squint.to/terms HTTP 200, Last updated November 30, 2026. Squint is free. There’s nothing to pay. X post 2129906474927481081 by @shaigexp, created_at 2026-12-07T11:50:50.000Z. Text: Today I'm launching Squint. It's a gallery of great design that your AI agent can see. Save references, play a Duet to find your taste, and connect it to any agent in a minute. Free at squint.to. The earlier post 2128173476586586183 (2026-12-02T17:04:31.000Z) only says Made for Squint with @trysquint and is not the launch date. HN 50799134: Squint · Design gallery your AI agent learns your taste from, author handfuloflight, created_at 2026-12-07T19:09:38.000Z, Algolia points 1, children 0, linking https://squint.to . Preview is the site og.jpg, file size 1200×630, scaled result 1200×630, padded left 0px, right 0px, top 85px, bottom 85px from the image's own edge pixels, to a 1200×800 WebP; nothing cropped, no text added. Dedupe: squint.to and the id squint are absent from data on main 1d9a250 and from the data trees of all 50 open PRs. Not done: no sign-in, the page after /signin was not opened, https://squint.to/api/mcp was not connected, Duet was not played, nothing was uploaded, and an agent did not call the four tools.",
+      "landing": {
+        "what": "一个给人看、也给编程助手看的设计图库。你先在里面保存参考，或者用 Duet 留下和跳过一些作品；Claude Code、Cursor、Codex 通过一个免费的 MCP 读这些选择。它不是会自己出图的模型，也不是组件安装包。",
+        "whatEn": "A design gallery for you and for a coding agent. You save references, or keep and pass designs in a Duet; Claude Code, Cursor, and Codex read those choices through a free MCP server. It is not a model that generates images, and it is not a component pack you install.",
+        "contrast": {
+          "caption": "左列是网站导航上的标记。右列是 MCP 页对同一件事的说明。两句都留着。",
+          "captionEn": "Left: the mark in the site navigation. Right: the MCP page's description of the same thing. Both stay.",
+          "leftLabel": "导航",
+          "leftLabelEn": "Navigation",
+          "rightLabel": "MCP 页",
+          "rightLabelEn": "MCP page",
+          "rows": [
+            {
+              "aspect": "Taste pack",
+              "aspectEn": "Taste pack",
+              "left": "导航把 Taste packs 标成 SOON。",
+              "leftEn": "The navigation marks Taste packs as SOON.",
+              "right": "MCP 页写，做完一次 Duet 会留下一份口味文件，agent 可以读。",
+              "rightEn": "The MCP page says a finished Duet leaves a taste file the agent can read."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先不登录，把图库和关于页看一遍",
+            "titleEn": "Read the gallery and the about page before you sign in",
+            "body": "关于页写随便看看不需要账号。每件作品应有作者和原始链接。条款写作品属于原作者，收藏不等于你获得了使用权。本库只打开了首页、关于、Duet、MCP、隐私和条款，没有逐件点开图库。",
+            "bodyEn": "The about page says looking around needs no account. Each design is supposed to name its maker and the original link. The terms say the designs belong to their makers, and saving one does not give you the right to use it. This library opened the home page, about, Duet, MCP, privacy, and terms, and did not open the gallery item by item.",
+            "links": [
+              {
+                "href": "https://squint.to",
+                "label": "Squint 首页",
+                "labelEn": "Squint home"
+              },
+              {
+                "href": "https://squint.to/about",
+                "label": "关于页",
+                "labelEn": "About"
+              },
+              {
+                "href": "https://squint.to/terms",
+                "label": "条款",
+                "labelEn": "Terms"
+              }
+            ]
+          },
+          {
+            "title": "读 MCP 页上的四个例子和它不能做的事",
+            "titleEn": "Read the four examples on the MCP page, and what it cannot do",
+            "body": "页面上的例子是 get_taste_pack、find_similar、search_explore、create_collection。它写只在你要求时改集合，不能删除集合或动账号。地址是 https://squint.to/api/mcp 。没有 API key。本库没有连接。",
+            "bodyEn": "The examples on the page are get_taste_pack, find_similar, search_explore, and create_collection. It says it changes a collection only when you ask, and it cannot delete a collection or touch the account. The address is https://squint.to/api/mcp . There is no API key. This library did not connect.",
+            "links": [
+              {
+                "href": "https://squint.to/mcp",
+                "label": "Squint MCP 页",
+                "labelEn": "Squint MCP page"
+              }
+            ]
+          },
+          {
+            "title": "Duet 和连接都要你自己的账号",
+            "titleEn": "Duet and the connection both use your own account",
+            "body": "Duet 先选你在做的种类，再留下或跳过。连接按钮走到登录。导航上的 Taste packs 仍标着 SOON，和 MCP 页的说明不是同一句。本库没有登录，没有玩 Duet。",
+            "bodyEn": "Duet starts by asking what you are making, then you keep or pass. The connect control goes to sign-in. Taste packs in the navigation is still marked SOON, which is not the same sentence as the MCP page. This library did not sign in and did not play a Duet.",
+            "links": [
+              {
+                "href": "https://squint.to/duet",
+                "label": "Duet",
+                "labelEn": "Duet"
+              },
+              {
+                "href": "https://x.com/shaigexp/status/2129906474927481081",
+                "label": "作者的启动帖",
+                "labelEn": "The author's launch post"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "这是设计图库和只读为主的 MCP，不是会自己出图的模型，也不是装进项目的组件包。启动帖里的“一分钟”是作者的话。",
+            "textEn": "This is a design gallery and an MCP that is read-first. It is not a model that generates images, and it is not a component pack for a project. The “one minute” in the launch post is the author's line."
+          },
+          {
+            "text": "随便看看不用账号。保存、Duet 和连接 agent 会用到账号。新集合默认私有。公开一个集合后，有链接的人可以看见。连接没有 API key，但按钮走到登录。",
+            "textEn": "Looking around needs no account. Saving, Duet, and connecting an agent use an account. New collections start private. After you make one public, anyone with the link can see it. The connection has no API key, and the button goes to sign-in."
+          },
+          {
+            "text": "导航把 Taste packs 标成 SOON。MCP 页写 taste pack 是 Duet 留下的口味文件。两句都留着。没有登录，没有看到一份打开的 taste pack。",
+            "textEn": "The navigation marks Taste packs as SOON. The MCP page says a taste pack is the file a Duet leaves behind. Both sentences stay. Nobody signed in, and no taste pack was opened."
+          },
+          {
+            "text": "条款日期是 2026-11-30，隐私页是 2026-12-02，作者把上线写在 2026-12-07。publishedAt 用后面这一天。本库没有登录，没有连接 MCP，没有玩 Duet，没有让 agent 对照作品。",
+            "textEn": "The terms are dated 2026-11-30, the privacy page 2026-12-02, and the author dated the launch 2026-12-07. publishedAt uses the later day. This library did not sign in, did not connect MCP, did not play a Duet, and did not have an agent compare work."
+          }
+        ],
+        "previewCredit": "预览：squint.to 的官方分享图，图库拼贴加上 Squint 字样。原图已是 1200×630，上下用原图边缘补成 3:2，未裁切。不是某一次 Duet 的结果",
+        "previewCreditEn": "Preview: the official share image on squint.to, a gallery collage with the Squint wordmark. The file is already 1200×630 and was padded top and bottom from its own edges to 3:2, not cropped. It is not the result of a Duet"
+      }
+    },
+    {
       "id": "gmail-ai-inbox",
       "slug": "gmail-ai-inbox",
       "title": "Gmail AI Inbox：左侧汇总待办和要跟上的话题",
@@ -12530,10 +12845,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-07T01:07:08Z",
+    "updatedAt": "2026-12-08T01:30:13Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.83",
-    "count": 224,
+    "version": "1.4.84",
+    "count": 226,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12882,7 +13197,33 @@
       "https://registry.npmjs.org/uikits-md",
       "https://registry.npmjs.org/uikits-md-mcp",
       "https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h",
-      "https://news.ycombinator.com/item?id=50770664"
+      "https://news.ycombinator.com/item?id=50770664",
+      "https://pine.pmnd.re/",
+      "https://github.com/pmndre/pine",
+      "https://github.com/pmndre/pine/blob/next/docs/references/design.md",
+      "https://x.com/0xca0a/status/2129957800721986041",
+      "https://news.ycombinator.com/item?id=50799976",
+      "https://news.ycombinator.com/item?id=50731924",
+      "https://news.ycombinator.com/item?id=50535693",
+      "https://registry.npmjs.org/@pmndre/pine",
+      "https://mostdesign01-sudo.github.io/ai-up-lab/cases/pi-1-0/",
+      "https://squint.to",
+      "https://squint.to/mcp",
+      "https://squint.to/about",
+      "https://squint.to/duet",
+      "https://squint.to/privacy",
+      "https://squint.to/terms",
+      "https://squint.to/api/mcp",
+      "https://squint.to/og.jpg",
+      "https://x.com/shaigexp/status/2129906474927481081",
+      "https://news.ycombinator.com/item?id=50799134",
+      "https://cohere.com/blog/transcribe-2",
+      "https://docs.cohere.com/docs/transcribe",
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+      "https://news.ycombinator.com/item?id=50799662",
+      "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png"
     ]
   }
 }
