@@ -1,11 +1,102 @@
 {
   "meta": {
-    "updatedAt": "2026-11-18T12:20:00Z",
+    "updatedAt": "2026-12-08T01:30:13Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.32",
-    "count": 42
+    "version": "1.1.33",
+    "count": 43
   },
   "models": [
+    {
+      "id": "cohere-transcribe-2",
+      "slug": "cohere-transcribe-2",
+      "name": "Cohere Transcribe 2 / Nano",
+      "vendor": "Cohere",
+      "title": "Cohere Transcribe 2 与 Nano：Apache 2.0 的开放权重转写",
+      "titleEn": "Cohere Transcribe 2 and Nano: Apache 2.0 open-weight transcription",
+      "summary": "Cohere 在 2026-12-07 发布 Transcribe 2 和 Transcribe 2 Nano，一对开放权重的语音转写模型，许可是 Apache 2.0。博客（https://cohere.com/blog/transcribe-2 ）和文档（https://docs.cohere.com/docs/transcribe ）用的模型名是 `cohere-transcribe-2.0` 与 `cohere-transcribe-2.0-nano`。文档的表写参数量是 2B 和 450M，14 种语言相同：英语、法语、德语、意大利语、西班牙语、葡萄牙语、希腊语、荷兰语、波兰语、中文（普通话）、日语、韩语、越南语、阿拉伯语。两边都写输出可以带词级时间戳，可以自动判断语言，也可以指定语言。文档写 transcript_mode 默认是 verbatim，保留口头语；clean 去掉填充词和重复。文档还写静音段不会生成文字。文件类型两边以文档表为准：FLAC、MP3、MPEG、MPGA、OGG、WAV，单次最大 25MB。文档的限制是：不做说话人分离，不支持关键词或自定义词表，不把一种语言翻译成另一种；更长的录音要换压缩格式或切开再转。权重在 Hugging Face：CohereLabs/cohere-transcribe-2.0 和 cohere-transcribe-2.0-nano。文档写 API 可以做有速率限制的试用，OpenRouter 上的按量使用还在 coming soon，正式部署走 Model Vault 的 Standard Vault（每个副本一块 NVIDIA H100 80GB），Encrypted Vault 里还没有这两款。博客的要点另写了一句：North 和 Compass 的用户也能用，并可以走 Cohere API 和 Model Vault。价格页没有打开，所以不写每小时多少钱。榜单数字是厂商说法，而且两页不是每一格都相同。英语 Open ASR Leaderboard 七个数据集的平均字错误率，博客和文档表都写 Transcribe 2 是 4.39%、Nano 是 5.22%。自动语言识别对字错误率的影响，博客写不超过 0.37 个百分点，文档写不超过 0.15 个百分点。阿拉伯语排行榜的平均数，博客写 19.96% 和 22.29%，文档表写 20.00 和 22.32。文档写表中数字截至 2026-12-01，博客的发布日是 2026-12-07。这些数字都没有复跑。听写应用方面，博客原句是 use Transcribe 2 in your favorite voice dictation apps, including Superwhisper, Handy, Spokenly, and more。模型卡的 Apps and integrations 表还列出 Spokenly、Handy、Whisper Memos、TypeWhisper、OpenWhispr、OpenOats、Typd、Whisperian、Lemon、FluidVoice 和 Nativ。本库没有在这些应用里打开。这不是 2026 年 3 月的 cohere-transcribe-03-2026，也不是阿拉伯语微调那一款；文档把后两款分开写，并建议新项目用 Transcribe 2。本库没有下载权重，没有跑转写，没有复现榜单。",
+      "summaryEn": "On 2026-12-07 Cohere released Transcribe 2 and Transcribe 2 Nano, a pair of open-weight speech-recognition models under Apache 2.0. The blog (https://cohere.com/blog/transcribe-2 ) and the docs (https://docs.cohere.com/docs/transcribe ) use the model names `cohere-transcribe-2.0` and `cohere-transcribe-2.0-nano`. The docs table lists 2B and 450M parameters and the same 14 languages: English, French, German, Italian, Spanish, Portuguese, Greek, Dutch, Polish, Chinese (Mandarin), Japanese, Korean, Vietnamese, and Arabic. Both pages say the output can include word-level timestamps, and that the language can be detected or set. The docs say transcript_mode defaults to verbatim, which keeps disfluencies, and clean removes filler words and repetitions. The docs also say silent sections do not generate text. File types are taken from the docs table: FLAC, MP3, MPEG, MPGA, OGG, and WAV, up to 25MB per request. The docs' limits are: no speaker diarization, no keyword prompting or custom vocabulary, and no translation from one language to another; longer recordings need a compressed format or to be split. The weights are on Hugging Face: CohereLabs/cohere-transcribe-2.0 and cohere-transcribe-2.0-nano. The docs say the API offers a rate-limited trial, pay-as-you-go on OpenRouter is still coming soon, and production without rate limits is a Model Vault Standard Vault (one NVIDIA H100 80GB GPU per replica). They are not in Encrypted Vaults yet. The blog's key takeaways add a separate sentence: available to North and Compass users, and through the Cohere API and Model Vault. The pricing page was not opened, so no hourly price is stated. Leaderboard figures are the vendor's, and the two pages do not match in every cell. For the English Open ASR Leaderboard average over seven datasets, both the blog and the docs table say 4.39% for Transcribe 2 and 5.22% for Nano. For the effect of automatic language detection on word error rate, the blog says no more than 0.37 percentage points and the docs say no more than 0.15. For the Arabic leaderboard average, the blog says 19.96% and 22.29%, and the docs table says 20.00 and 22.32. The docs say the table is correct as of 2026-12-01; the blog's publication date is 2026-12-07. None of these figures were re-run. On dictation apps, the blog's sentence is: use Transcribe 2 in your favorite voice dictation apps, including Superwhisper, Handy, Spokenly, and more. The model card's Apps and integrations table also lists Spokenly, Handy, Whisper Memos, TypeWhisper, OpenWhispr, OpenOats, Typd, Whisperian, Lemon, FluidVoice, and Nativ. None of those apps were opened here. This is not the March 2026 cohere-transcribe-03-2026 model and not the Arabic fine-tune; the docs keep those separate and recommend Transcribe 2 for new projects. This library did not download the weights, did not run a transcription, and did not reproduce the leaderboard.",
+      "announcedAt": "2026-12-07",
+      "publishedAt": "2026-12-08",
+      "updatedAt": "2026-12-08T01:30:13Z",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Cohere 博客：Introducing Transcribe 2",
+          "labelEn": "Cohere blog: Introducing Transcribe 2",
+          "url": "https://cohere.com/blog/transcribe-2",
+          "by": "Cohere",
+          "date": "2026-12-07"
+        },
+        {
+          "kind": "official",
+          "label": "文档：Cohere Transcribe Speech Recognition Models",
+          "labelEn": "Docs: Cohere Transcribe Speech Recognition Models",
+          "url": "https://docs.cohere.com/docs/transcribe",
+          "by": "Cohere",
+          "date": "2026-12-07"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face：cohere-transcribe-2.0",
+          "labelEn": "Hugging Face: cohere-transcribe-2.0",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+          "by": "CohereLabs",
+          "date": "2026-12-07"
+        },
+        {
+          "kind": "official",
+          "label": "Hugging Face：cohere-transcribe-2.0-nano",
+          "labelEn": "Hugging Face: cohere-transcribe-2.0-nano",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+          "by": "CohereLabs",
+          "date": "2026-12-07"
+        },
+        {
+          "kind": "official",
+          "label": "技术报告页",
+          "labelEn": "Technical report page",
+          "url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+          "by": "Cohere",
+          "date": "2026-12-07"
+        },
+        {
+          "kind": "community",
+          "label": "Hacker News 讨论：博客",
+          "labelEn": "Hacker News thread: the blog",
+          "url": "https://news.ycombinator.com/item?id=50799662",
+          "by": "handfuloflight",
+          "date": "2026-12-07"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "文档表：`cohere-transcribe-2.0` 为 2B，`cohere-transcribe-2.0-nano` 为 450M，都是 Apache 2.0，14 种语言相同。词级时间戳、自动语言识别、verbatim（默认）和 clean 都写在文档的新能力里。静音不生成文字也是文档的说法。",
+          "textEn": "Docs table: `cohere-transcribe-2.0` is 2B and `cohere-transcribe-2.0-nano` is 450M, both Apache 2.0, with the same 14 languages. Word-level timestamps, automatic language detection, verbatim (the default), and clean are in the docs' new capabilities. No text on silence is also the docs' statement."
+        },
+        {
+          "text": "文档的限制：不做说话人分离，不支持关键词或自定义词表，不翻译。单次文件最大 25MB，类型是 FLAC、MP3、MPEG、MPGA、OGG、WAV。更长的录音要压缩或切开。",
+          "textEn": "Docs limits: no speaker diarization, no keyword prompting or custom vocabulary, and no translation. Each file is at most 25MB, in FLAC, MP3, MPEG, MPGA, OGG, or WAV. Longer recordings are compressed or split."
+        },
+        {
+          "text": "官方称，且博客与文档表一致的英语七数据集平均字错误率：Transcribe 2 为 4.39%，Nano 为 5.22%。自动语言识别的影响和阿拉伯语平均数，两页数字不同，没有合成一个数，也没有复跑。",
+          "textEn": "Vendor claim, and the English seven-dataset average matches on the blog and the docs table: 4.39% for Transcribe 2 and 5.22% for Nano. The language-detection effect and the Arabic averages differ between the pages. They are not merged into one number and were not re-run."
+        },
+        {
+          "text": "获取：权重在 Hugging Face。文档写 API 试用有速率限制，OpenRouter 按量仍是 coming soon，Model Vault 目前在 Standard Vault，不在 Encrypted Vault。博客另写 North 和 Compass 可用。听写应用以博客点名的 Superwhisper、Handy、Spokenly 为准，模型卡还有一张更长的表。都没有打开试。",
+          "textEn": "Access: weights are on Hugging Face. The docs say the API trial is rate-limited, OpenRouter pay-as-you-go is still coming soon, and Model Vault is on Standard Vault, not Encrypted Vault. The blog separately says North and Compass users can use it. Dictation apps follow the blog's names Superwhisper, Handy, and Spokenly; the model card has a longer table. None were opened."
+        }
+      ],
+      "qualityNote": "收录理由：一对可以下载的开放权重转写模型，带词级时间戳、自动语言识别，以及逐字和干净两种稿。许可是 Apache 2.0，模型名是 cohere-transcribe-2.0 和 cohere-transcribe-2.0-nano。文档写单次 25MB，不做说话人分离，不支持自定义词表，也不翻译。榜单名次和字错误率是博客或文档里的数字。英语那一格两页都写 4.39% 和 5.22%；语言识别的影响和阿拉伯语平均数两页不一样，没有合成。博客点名 Superwhisper、Handy、Spokenly 等听写应用，模型卡还有一张更长的表，都没有打开。OpenRouter 按量文档写仍是即将推出。本库没有下载权重，没有跑转写，没有复现榜单。",
+      "qualityNoteEn": "Why listed: a downloadable pair of open-weight transcription models with word-level timestamps, automatic language detection, and verbatim or clean transcripts. The license is Apache 2.0, and the model names are cohere-transcribe-2.0 and cohere-transcribe-2.0-nano. The docs say 25MB per request, no speaker diarization, no custom vocabulary, and no translation. Ranks and word-error rates are figures from the blog or the docs. The English cell is 4.39% and 5.22% on both pages; the language-detection effect and the Arabic averages differ and are not merged. The blog names dictation apps including Superwhisper, Handy, and Spokenly, and the model card has a longer table. None were opened. The docs still say pay-as-you-go on OpenRouter is coming soon. This library did not download the weights, did not run a transcription, and did not reproduce the leaderboard.",
+      "relatedCaseIds": [],
+      "relatedModelIds": [],
+      "previewImage": "/previews/cohere-transcribe-2.webp",
+      "previewCredit": "预览：Cohere 博客头图的完整画面，未使用社交分享图上的裁切参数。等比缩小后用原图上下边缘补成 3:2，未裁切",
+      "previewCreditEn": "Preview: the full blog hero on Cohere's post, without the crop parameters on the social share image. Scaled down and padded top and bottom from the image's own edges to 3:2, not cropped",
+      "featured": false,
+      "verifyLog": "2026-12-08 上午（Asia/Shanghai，数据时间 2026-12-08T01:30:13Z）：https://cohere.com/blog/transcribe-2 curl HTTP 200。JSON-LD datePublished 2026-12-07T14:00:59.654Z，dateModified 2026-12-07T14:00:00.000Z。页面可见日期 Dec 07, 2026。要点原文包括 most accurate open-weight model on the Open ASR Leaderboard、Nano a 450M-parameter option、word-level timestamps, automatic language detection and verbatim or clean transcripts、Apache 2.0、weights on Hugging Face、Available to North and Compass users、Cohere API and Model Vault。听写原句：use Transcribe 2 in your favorite voice dictation apps, including Superwhisper, Handy, Spokenly, and more。英语七数据集：Transcribe 2 WER 4.39%，比原文 Cohere Transcribe (03-2026) 低 1.87 个百分点，比 Whisper large-v3 低 3.45 个百分点。Nano 英语 5.22%。语言识别段：changes WER by no more than 0.37 percentage points。阿拉伯语：19.96% and 22.29%。https://docs.cohere.com/docs/transcribe 与同址 .md 均 HTTP 200，标题 Cohere Transcribe Speech Recognition Models。Transcribe 2 一节写两个模型共用 endpoint。表：2B / 450M，14 种语言，文件 FLAC, MP3, MPEG, MPGA, OGG, WAV，25MB，Apache 2.0。verbatim is the default；clean removes disfluencies such as filler words and repetitions。The models don't generate text for silent sections of audio。语言识别在文档是 no more than 0.15 percentage points，和博客的 0.37 不是同一句。文档表的阿拉伯语平均数是 20.00 和 22.32，和博客的 19.96 / 22.29 不同。文档写 Figures are correct as of December 1, 2026。限制四条：Speaker diarization、Custom vocabulary、Speech translation、Long audio 25MB。Availability：API rate limits；Pay-as-you-go access to Transcribe 2 and Transcribe 2 Nano on OpenRouter is coming soon；Standard Vaults，each on one NVIDIA H100 80GB GPU per replica；aren't yet available in Encrypted Vaults。价格页没有打开。Hugging Face 两页 HTTP 200。模型卡写 open-weight 2B 与 450M，license:apache-2.0。页面 safetensors 参数总数：2.0 卡 2147302279，nano 卡 456018823。这是页面元数据，不是下载权重后数的。正文仍用卡片上的 2B 和 450M。模型卡 Apps and integrations 表读到的行：Superwhisper（macOS, iOS）、Spokenly（macOS, iOS, Windows, Linux）、Handy（macOS, Windows, Linux；表写 Free, open-source local dictation）、Whisper Memos、TypeWhisper、OpenWhispr、OpenOats、Typd、Whisperian、Lemon、FluidVoice、Nativ by Neywa Labs。没有打开其中任何一个。技术报告页 https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07 HTTP 200。报告正文没有逐页读，数字不从报告另引。HN 50799662：Cohere Transcribe 2: Open-Weight Speech Recognition，author handfuloflight，created_at 2026-12-07T19:49:54.000Z，Algolia points 239，children 27。没有另找首页存档，所以不把“上过首页”写成已核对的事实。预览用博客头图 37b39b4d…-3840x2160.png，以 fit=max、w=1920 等比取得 1920×1080（不是社交图上的 rect 裁切），再等比到 1200×675，左 0px、右 0px、上 62px、下 63px，补边取边缘像素，成 1200×800 WebP，未裁切，未加字。同站另一张 1200×630 图是 North 字样，没有用。去重：main 1d9a250 和 50 个打开的 PR 的 data 树里没有 cohere-transcribe-2、cohere.com/blog/transcribe-2。MAI Transcribe 2.5 在打开的 #200 草稿里，不是这张卡，本文件不收。未做：没有下载权重，没有打开 Hugging Face Space 的演示，没有调用 API，没有跑 vLLM，没有在 Superwhisper、Handy、Spokenly 或模型卡列出的其它应用里转写，没有复现任何榜单。",
+      "verifyLogEn": "2026-12-08 morning (Asia/Shanghai, data timestamp 2026-12-08T01:30:13Z): https://cohere.com/blog/transcribe-2 curl HTTP 200. JSON-LD datePublished 2026-12-07T14:00:59.654Z, dateModified 2026-12-07T14:00:00.000Z. The visible date is Dec 07, 2026. Key-takeaway lines include most accurate open-weight model on the Open ASR Leaderboard, Nano as a 450M-parameter option, word-level timestamps, automatic language detection and verbatim or clean transcripts, Apache 2.0, weights on Hugging Face, Available to North and Compass users, and the Cohere API and Model Vault. The dictation sentence: use Transcribe 2 in your favorite voice dictation apps, including Superwhisper, Handy, Spokenly, and more. English, seven datasets: Transcribe 2 WER 4.39%, 1.87 percentage points below Cohere Transcribe (03-2026) and 3.45 below Whisper large-v3. Nano's English figure is 5.22%. The language-detection section says changes WER by no more than 0.37 percentage points. Arabic: 19.96% and 22.29%. https://docs.cohere.com/docs/transcribe and the .md at the same path both HTTP 200, title Cohere Transcribe Speech Recognition Models. The Transcribe 2 section says both models share an endpoint. The table: 2B / 450M, 14 languages, files FLAC, MP3, MPEG, MPGA, OGG, WAV, 25MB, Apache 2.0. verbatim is the default; clean removes disfluencies such as filler words and repetitions. The models don't generate text for silent sections of audio. Language detection in the docs is no more than 0.15 percentage points, which is not the blog's 0.37. The docs table's Arabic averages are 20.00 and 22.32, not the blog's 19.96 / 22.29. The docs say Figures are correct as of December 1, 2026. The four limits: speaker diarization, custom vocabulary, speech translation, and long audio at 25MB. Availability: API rate limits; Pay-as-you-go access to Transcribe 2 and Transcribe 2 Nano on OpenRouter is coming soon; Standard Vaults, each on one NVIDIA H100 80GB GPU per replica; aren't yet available in Encrypted Vaults. The pricing page was not opened. Both Hugging Face pages HTTP 200. The cards say open-weight 2B and 450M, license:apache-2.0. The page's safetensors parameter totals are 2147302279 on the 2.0 card and 456018823 on the nano card. That is page metadata, not a count after downloading weights. The entry still uses the card's 2B and 450M. Rows read from the model card's Apps and integrations table: Superwhisper (macOS, iOS), Spokenly (macOS, iOS, Windows, Linux), Handy (macOS, Windows, Linux; the table says Free, open-source local dictation), Whisper Memos, TypeWhisper, OpenWhispr, OpenOats, Typd, Whisperian, Lemon, FluidVoice, and Nativ by Neywa Labs. None were opened. The technical report page https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07 returned HTTP 200. The report body was not read page by page, so no extra figures are taken from it. HN 50799662: Cohere Transcribe 2: Open-Weight Speech Recognition, author handfuloflight, created_at 2026-12-07T19:49:54.000Z, Algolia points 239, children 27. No front-page archive was retrieved, so “it was on the front page” is not recorded as a checked fact. Preview uses the blog hero 37b39b4d…-3840x2160.png, fetched with fit=max and w=1920 as a proportional 1920×1080 (not the social image's rect crop), then scaled to 1200×675, padded left 0px, right 0px, top 62px, bottom 63px from the edge pixels, to a 1200×800 WebP; nothing cropped, no text added. A different 1200×630 image on the site shows the North wordmark and was not used. Dedupe: cohere-transcribe-2 and cohere.com/blog/transcribe-2 are absent from data on main 1d9a250 and from the data trees of all 50 open PRs. MAI Transcribe 2.5 is in open draft #200, is not this card, and is not added in this file. Not done: weights were not downloaded, the Hugging Face Space demo was not opened, the API was not called, vLLM was not run, transcription was not tried in Superwhisper, Handy, Spokenly, or the other apps on the model card, and no leaderboard was reproduced."
+    },
     {
       "id": "gpt-6-2-astra-sol",
       "slug": "gpt-6-2-astra-sol",
