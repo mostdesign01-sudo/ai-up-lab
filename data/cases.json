@@ -1,6 +1,143 @@
 {
   "cases": [
     {
+      "id": "minimail",
+      "slug": "minimail",
+      "title": "Minimail：多个 Gmail 收进一个键盘驱动的收件箱",
+      "titleEn": "Minimail: several Gmail accounts in one keyboard-driven inbox",
+      "kind": "tool",
+      "hook": "多个 Gmail 收进一个键盘驱动的收件箱。",
+      "hookEn": "Several Gmail accounts, one keyboard-driven inbox, on your Mac.",
+      "summary": "Minimail（https://github.com/riseandignite/minimail ）是跑在本机 Mac 上的 Gmail 客户端，把多个账号收成一个键盘驱动的收件箱。许可证是 MIT，LICENSE 写 Copyright (c) 2026 Nikita (riseandignite)。README 写：⌘K 按名字找命令；x 选中线程，一起归档或延后；z 先撤销上一次改动，再撤销更早的一次。可以回复线程里的所有人，转发时带上附件；草稿一边打一边存回 Gmail；发出去之后有十秒可以撤销。可以延后一封线程，也可以让自己发出、却没人回复的信再弹回来：Minimail 开着就会回来，否则等下次启动。摘要、回复草稿、标签和语法修改来自 Claude，README 写 no api key。Mac 应用在程序坞里数未读对话，并提醒新来的信，不提醒新闻通讯和收据，这需要打开打标签。Claude Code、Codex 和其他 agent 可以搜索和阅读邮件、发送，或留下草稿给人检查再发。邮件以纯文本打开，发件人看不到你打开过。新闻通讯可以一键退订；⌘K 里的订阅能列出过去六个月的发件人，一次退出选中的那些，并记住你退出过谁。它跑在你的 Mac 上，没有 Minimail 的服务器、账号或统计。试用是 bun install 之后 bun run demo，打开 http://localhost:8787 ，用的是虚构邮件，没有连接任何账号。要连自己的信，README 写设置会带你走完，向 Google 要的权限是 gmail.modify；也可以 bun run app 装成 Mac 应用，或 bun start 在浏览器里开。Show HN（https://news.ycombinator.com/item?id=50807502 ）里作者另写：没有手机版，只支持 Gmail，没有本地模型，AI 走 Claude CLI，所以这些文字会送到 Anthropic；接真实邮箱要自己建一个 Google Cloud OAuth 客户端。这是邮件和个人助手，不是角色卡。本库没有安装，没有跑演示，没有连接真实 Gmail，也没有让任何 agent 读信或发信。",
+      "summaryEn": "Minimail (https://github.com/riseandignite/minimail ) is a Gmail client that runs on your own Mac and folds several accounts into one keyboard-driven inbox. The license is MIT, and the LICENSE file says Copyright (c) 2026 Nikita (riseandignite). The README says: ⌘K finds a command by name; x selects threads to archive or snooze together; z undoes the last change, then the one before. You can reply to everyone on a thread and forward with attachments; drafts save back to Gmail as you type; a send can be undone for ten seconds. You can snooze a thread, or have a message you sent come back if nobody replies: it returns while Minimail is running, or the next time it starts. Summaries, reply drafts, tags, and grammar fixes come from Claude, and the README says no api key. The Mac app counts unread conversations in the dock and notifies you of new ones, not of newsletters or receipts, and that needs tagging on. Claude Code, Codex, and other agents can search and read mail, send it, or leave drafts for a person to check and send. Mail opens as plain text, and senders cannot see that you opened it. A newsletter can be unsubscribed in one click; subscriptions under ⌘K list every sender from the last six months so the ones you pick can be left at once, and it remembers who you left. It runs on your Mac. There is no Minimail server, account, or analytics. The trial is bun install, then bun run demo, then http://localhost:8787 , with invented mail and nothing connected. To use your own mail, the README says Settings walks you through it and the permission asked of Google is gmail.modify; bun run app installs a Mac app, or bun start opens it in the browser. On Show HN (https://news.ycombinator.com/item?id=50807502 ) the author also says there is no mobile version, it is Gmail only, there are no local models, and AI features use the Claude CLI so that text goes to Anthropic; connecting a real mailbox means creating your own Google Cloud OAuth client. This is a mail and personal-assistant client, not a character card. This library did not install it, did not run the demo, did not connect a real Gmail account, and did not let any agent read or send mail.",
+      "categories": [
+        "productivity",
+        "automation"
+      ],
+      "role": "邮件助手",
+      "sourceUrl": "https://github.com/riseandignite/minimail",
+      "secondaryUrls": [
+        "https://news.ycombinator.com/item?id=50807502",
+        "https://github.com/riseandignite/minimail/blob/main/LICENSE",
+        "https://github.com/riseandignite/minimail/blob/main/README.md"
+      ],
+      "previewImage": "/previews/minimail.webp",
+      "sourceType": "community",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "连接真实 Gmail，或让 Claude Code、Codex 和其他 agent 发送邮件之前，先确认这是你自己的账号，并先看留给你检查的草稿。演示用的是虚构邮件。本库没有安装，也没有连接 Gmail。",
+      "approvalBoundaryEn": "Before you connect a real Gmail account, or let Claude Code, Codex, or another agent send mail, confirm it is your account and read any draft left for you to check. The demo uses invented mail. This library did not install Minimail and did not connect Gmail.",
+      "connectors": [
+        "Gmail",
+        "Claude",
+        "Claude Code",
+        "Codex"
+      ],
+      "publishedAt": "2026-12-08",
+      "updatedAt": "2026-12-11T12:15:13Z",
+      "qualityNote": "收录理由：多个 Gmail 账号可以收进同一个键盘驱动的收件箱，归档、延后、撤销和十秒内撤回发送都在本机完成，Claude 负责摘要、回复草稿、标签和语法修改，Claude Code、Codex 等 agent 可以读信或把草稿留给人再发。方向是邮件和个人助手，不是 Grok Bot 角色卡。许可证是 MIT，版权声明为 2026 Nikita (riseandignite)。README 写 no api key，演示是虚构邮件。Show HN 另写没有手机版、只支持 Gmail、没有本地模型，AI 文字会送到 Anthropic。本库没有安装，没有跑演示，没有连接真实 Gmail，也没有让任何 agent 读信或发信。",
+      "qualityNoteEn": "Why listed: several Gmail accounts can sit in one keyboard-driven inbox, with archive, snooze, undo, and a ten-second undo on send, all on the machine; Claude does summaries, reply drafts, tags, and grammar fixes, and agents such as Claude Code and Codex can read mail or leave a draft for a person to send. It is a mail and personal-assistant client, not a Grok Bot character card. The license is MIT, and the copyright line is 2026 Nikita (riseandignite). The README says no api key, and the demo is invented mail. Show HN adds that there is no mobile version, it is Gmail only, there are no local models, and the AI text goes to Anthropic. This library did not install it, did not run the demo, did not connect a real Gmail account, and did not let any agent read or send mail.",
+      "verifyLog": "2026-12-11 晚间（Asia/Shanghai，20:15 前后）：GitHub API https://api.github.com/repos/riseandignite/minimail HTTP 200，description gmail client for multiple accounts and ai agents，created_at 2026-12-04T09:37:48Z，pushed_at 2026-12-10T12:05:51Z，default_branch main，license MIT，stargazers_count 92，forks_count 8。raw LICENSE 全文开头为 MIT License、Copyright (c) 2026 Nikita (riseandignite)。raw README 与任务里的要点一致，并多写了：程序坞未读计数和通知需要打标签；bun run app 会把 Minimail.app 装进 /Applications；bun start 在终端开着时用浏览器；设置里连接 Gmail，权限是 gmail.modify；每 10 分钟若和 Gmail 通过话，会往 ~/.minimail/gmail-calls.log 加一行，保留最后 1000 行。package.json version 0.0.1，license MIT，scripts.demo 为 MINIMAIL_DEMO=1 bun --hot server/index.ts。README 图片是 docs/screenshot-light.png（另有 screenshot-dark.png，预览用浅色）。HN https://hacker-news.firebaseio.com/v0/item/50807502.json ：title Show HN: Minimail – A Gmail client for multiple accounts and AI agents，by nick_wolf，time 1796734056（2026-12-08T12:47:36Z，上海 2026-12-08 20:47:36），url 即该仓库，score 54，descendants 35。作者正文写 multiple Gmail accounts、local、Claude Code subscription、Claude/Codex over MCP、free and open source、bun i && bun run demo、Google Cloud OAuth client、no mobile、Gmail only、no local models、Claude CLI so that text goes to Anthropic。publishedAt 用 Show HN 的 2026-12-08，仓库创建日更早，不把它当成对外发布日。预览：raw docs/screenshot-light.png HTTP 200，2496×1774，缩到 1126×800，左右各补 37px 边缘像素，成 1200×800 WebP，未裁切，未加字。去重：main 1d9a250 的 data 与 94 个打开 PR 的 diff（files API 的 patch，没有被截断的 patch）里没有 minimail、qwen-svg、nano-banana-3 或这三个 HN id。未做：没有 bun install，没有 bun run demo，没有打开 localhost:8787，没有创建 OAuth 客户端，没有连接 Gmail，没有运行 claude，没有接 MCP。",
+      "verifyLogEn": "2026-12-11 evening (Asia/Shanghai, around 20:15): GitHub API https://api.github.com/repos/riseandignite/minimail HTTP 200, description gmail client for multiple accounts and ai agents, created_at 2026-12-04T09:37:48Z, pushed_at 2026-12-10T12:05:51Z, default_branch main, license MIT, stargazers_count 92, forks_count 8. The raw LICENSE opens with MIT License and Copyright (c) 2026 Nikita (riseandignite). The raw README matches the points in the brief and also says: dock unread counts and notifications need tagging on; bun run app installs Minimail.app into /Applications; bun start keeps a browser session while the terminal is open; Settings walks through Gmail and the permission is gmail.modify; every 10 minutes that it talked to Gmail it appends a line to ~/.minimail/gmail-calls.log and keeps the last 1000 lines. package.json version is 0.0.1, license MIT, and scripts.demo is MINIMAIL_DEMO=1 bun --hot server/index.ts. The README image is docs/screenshot-light.png (screenshot-dark.png also exists; the preview uses the light one). HN https://hacker-news.firebaseio.com/v0/item/50807502.json : title Show HN: Minimail – A Gmail client for multiple accounts and AI agents, by nick_wolf, time 1796734056 (2026-12-08T12:47:36Z, 20:47:36 Shanghai on 2026-12-08), url is the repo, score 54, descendants 35. The author’s text says multiple Gmail accounts, local, Claude Code subscription, Claude/Codex over MCP, free and open source, bun i && bun run demo, a Google Cloud OAuth client, no mobile, Gmail only, no local models, and Claude CLI so that text goes to Anthropic. publishedAt uses the Show HN date 2026-12-08; the repo was created earlier and that earlier date is not treated as the public announcement. Preview: raw docs/screenshot-light.png HTTP 200, 2496×1774, scaled to 1126×800, padded 37px on the left and right with edge pixels, to a 1200×800 WebP; nothing cropped, no text added. Dedupe: minimail, qwen-svg, nano-banana-3, and these three HN ids are absent from data on main 1d9a250 and from the diffs of 94 open PRs (files API patches; none of those patches were truncated). Not done: no bun install, no bun run demo, localhost:8787 was not opened, no OAuth client was created, Gmail was not connected, claude was not run, and MCP was not connected.",
+      "landing": {
+        "what": "给同时用好几个 Gmail、又想用键盘而不是在账号之间切换的人。程序在你自己的 Mac 上，收件箱、草稿和发送都走 Gmail，本机没有另一套 Minimail 账号。演示不连接任何邮箱。",
+        "whatEn": "For someone who uses several Gmail accounts and wants a keyboard instead of switching between them. The program runs on your own Mac; the inbox, drafts, and sending go through Gmail, and there is no separate Minimail account. The demo connects to nothing.",
+        "contrast": {
+          "caption": "左列是 README 里的演示。右列是同一份 README 和 Show HN 里连接真实邮箱时要做的事。",
+          "captionEn": "Left: the demo in the README. Right: what the same README and the Show HN say you do to connect real mail.",
+          "leftLabel": "演示",
+          "leftLabelEn": "Demo",
+          "rightLabel": "自己的 Gmail",
+          "rightLabelEn": "Your Gmail",
+          "rows": [
+            {
+              "aspect": "数据",
+              "aspectEn": "Data",
+              "left": "bun run demo 打开的是虚构邮件，没有连接账号。",
+              "leftEn": "bun run demo opens invented mail. Nothing is connected.",
+              "right": "设置里连接 Gmail，向 Google 要 gmail.modify。Show HN 写要自己建 Google Cloud OAuth 客户端。",
+              "rightEn": "Settings connects Gmail and asks Google for gmail.modify. Show HN says you create your own Google Cloud OAuth client."
+            },
+            {
+              "aspect": "AI",
+              "aspectEn": "AI",
+              "left": "演示页没有接上 Claude。",
+              "leftEn": "The demo page is not signed in to Claude.",
+              "right": "摘要、草稿、标签和语法修改走本机的 claude，README 写 no api key。Show HN 写这些文字会送到 Anthropic，并且没有本地模型。",
+              "rightEn": "Summaries, drafts, tags, and grammar fixes go through claude on the machine, and the README says no api key. Show HN says that text goes to Anthropic, and that there are no local models."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先读 README 和 MIT 许可证",
+            "titleEn": "Read the README and the MIT license first",
+            "body": "仓库说明键盘命令、Claude 不需要单独的 API key、以及 agent 可以发信或把草稿留给人。LICENSE 是 MIT，版权人为 Nikita (riseandignite)。",
+            "bodyEn": "The README covers the keyboard commands, Claude without a separate API key, and agents that can send or leave a draft for a person. The LICENSE is MIT, copyright Nikita (riseandignite).",
+            "links": [
+              {
+                "href": "https://github.com/riseandignite/minimail",
+                "label": "riseandignite/minimail",
+                "labelEn": "riseandignite/minimail"
+              },
+              {
+                "href": "https://github.com/riseandignite/minimail/blob/main/LICENSE",
+                "label": "MIT LICENSE",
+                "labelEn": "MIT LICENSE"
+              }
+            ]
+          },
+          {
+            "title": "用虚构邮件看界面",
+            "titleEn": "Look at the interface with invented mail",
+            "body": "README 的命令是 bun install，然后 bun run demo，浏览器打开 http://localhost:8787 。页面上的信是编的。本库没有执行这两条命令。",
+            "bodyEn": "The README’s commands are bun install, then bun run demo, then open http://localhost:8787 in a browser. The mail on that page is invented. This library did not run either command.",
+            "links": [
+              {
+                "href": "https://github.com/riseandignite/minimail/blob/main/README.md",
+                "label": "README 的 try it",
+                "labelEn": "README, try it"
+              }
+            ]
+          },
+          {
+            "title": "连接自己的邮箱之前先看发送边界",
+            "titleEn": "Read the send boundary before connecting your own mail",
+            "body": "真实使用要在设置里走完 Gmail 连接。agent 可以搜索、阅读和发送，也可以只留下草稿。Show HN 写它只支持 Gmail、没有手机版，AI 文字会离开本机。这些步骤本库没有做。",
+            "bodyEn": "Real use means finishing the Gmail connection in Settings. An agent can search, read, and send, or only leave a draft. Show HN says it is Gmail only, there is no mobile app, and the AI text leaves the machine. This library did not do those steps.",
+            "links": [
+              {
+                "href": "https://news.ycombinator.com/item?id=50807502",
+                "label": "Show HN: Minimail",
+                "labelEn": "Show HN: Minimail"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "程序在你的 Mac 上，没有 Minimail 服务器。演示是虚构邮件。本库没有安装，没有打开 localhost:8787，没有连接真实 Gmail。",
+            "textEn": "The program runs on your Mac. There is no Minimail server. The demo is invented mail. This library did not install it, did not open localhost:8787, and did not connect a real Gmail account."
+          },
+          {
+            "text": "Show HN 写没有手机版、只支持 Gmail、没有本地模型。摘要和草稿走 Claude CLI，文字会送到 Anthropic。README 写语法修改只发送你写下的文字，不发送整封线程。",
+            "textEn": "Show HN says there is no mobile version, it is Gmail only, and there are no local models. Summaries and drafts go through the Claude CLI, so the text goes to Anthropic. The README says a grammar fix sends only what you wrote, not the thread."
+          },
+          {
+            "text": "agent 可以发送邮件。需要人看的时候，让它留下草稿。这不是 Grok Bot 角色卡。",
+            "textEn": "An agent can send mail. When a person should look first, have it leave a draft. This is not a Grok Bot character card."
+          }
+        ],
+        "previewCredit": "预览：仓库 README 里的浅色界面图，等比缩进 3:2，左右用画面边缘补齐，没有裁切，没有加字",
+        "previewCreditEn": "Preview: the light-mode screenshot from the repository README, scaled into 3:2 and padded left and right with the image’s own edge, not cropped and with no text added"
+      }
+    },
+    {
       "id": "gmail-ai-inbox",
       "slug": "gmail-ai-inbox",
       "title": "Gmail AI Inbox：左侧汇总待办和要跟上的话题",
@@ -12530,10 +12667,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-07T01:07:08Z",
+    "updatedAt": "2026-12-11T12:15:13Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.83",
-    "count": 224,
+    "version": "1.4.84",
+    "count": 225,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12882,7 +13019,21 @@
       "https://registry.npmjs.org/uikits-md",
       "https://registry.npmjs.org/uikits-md-mcp",
       "https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h",
-      "https://news.ycombinator.com/item?id=50770664"
+      "https://news.ycombinator.com/item?id=50770664",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "https://news.ycombinator.com/item?id=50810966",
+      "https://github.com/QwenLM/Qwen-SVG",
+      "https://github.com/QwenLM/Qwen-SVG/blob/main/README.md",
+      "https://github.com/QwenLM/Qwen-SVG/blob/main/README.zh-CN.md",
+      "https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf",
+      "https://qwen.ai/blog?id=qwen-svg",
+      "https://arxiv.org/abs/2612.15631",
+      "https://docs.qwenlm.ai/resources/qwen-svg/project.f2f6a7f8/project.html",
+      "https://news.ycombinator.com/item?id=50837516",
+      "https://github.com/riseandignite/minimail",
+      "https://github.com/riseandignite/minimail/blob/main/README.md",
+      "https://github.com/riseandignite/minimail/blob/main/LICENSE",
+      "https://news.ycombinator.com/item?id=50807502"
     ]
   }
 }

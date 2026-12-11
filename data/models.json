@@ -1,11 +1,164 @@
 {
   "meta": {
-    "updatedAt": "2026-11-18T12:20:00Z",
+    "updatedAt": "2026-12-11T12:15:13Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.32",
-    "count": 42
+    "version": "1.1.33",
+    "count": 44
   },
   "models": [
+    {
+      "id": "qwen-svg",
+      "slug": "qwen-svg",
+      "name": "Qwen-SVG",
+      "vendor": "Qwen",
+      "title": "Qwen-SVG：同一份代码写出画面、字幕和声音",
+      "titleEn": "Qwen-SVG: one code file for the picture, the subtitles, and the sound",
+      "summary": "Qwen-SVG 是阿里 Qwen 团队在 2026-12-09 公开的一份工作：用同一套代码表示并生成视觉、语言和音频。博客（https://qwen.ai/blog?id=qwen-svg ）页首日期是 2026/12/09，署名 QwenTeam；正文和仓库 README 是同一套说明。官方说法是，图像和视频用 path 画形状、用渐变表示光影、用 animateTransform 做动作；文字用 text 排版，也用 path 勾字形；音频用 cosine 存量化后的余弦系数，用 band 表示低幅噪声，再由写在 SVG 里的 JavaScript 解出语音、音效或音乐。喝茶的例子是一份 SVG 同时放着哆啦 A 梦和茶杯的画面、举杯的动作、中文字幕和语音：浏览器渲染画面，JavaScript 解码声音。README 提供这段例子的 MP4 和 SVG 下载。论文是 https://arxiv.org/abs/2612.15631 ，标题 Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation。仓库 https://github.com/QwenLM/Qwen-SVG 在核对时只有技术报告 PDF 和中英文 README，没有许可证文件，没有 release，没有权重文件，也没有推理代码。博客正文和交互示例页的静态 HTML 里同样没有权重下载或可输入提示词的模型。所以这里写明：权重和可运行模型未见公开，不能写成已经开源可用。社区里有人看完博客、论文和仓库仍分不清放出的是模型还是格式说明；另有一条评论把它说成开源权重，和仓库里的文件对不上，本条不采用。本库没有运行该模型，没有打开示例 SVG，也没有播放语音。",
+      "summaryEn": "Qwen-SVG is a release from Alibaba’s Qwen team, dated 2026-12-09 on the blog: one code representation for vision, language, and audio. The blog (https://qwen.ai/blog?id=qwen-svg ) is dated 2026/12/09 and signed QwenTeam; the body matches the repository README. The official account is that images and video use path for shapes, gradients for light, and animateTransform for motion; text uses text for typesetting and path for letterforms; audio stores quantized cosine coefficients in cosine and low-level noise in band, and JavaScript inside the SVG decodes speech, effects, or music. The tea example is one SVG that holds Doraemon and his teacup, the motion of lifting the cup, Chinese subtitles, and his voice: the browser renders the scene and JavaScript decodes the audio. The README links an MP4 and the SVG for that example. The paper is https://arxiv.org/abs/2612.15631 , titled Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation. At the check, https://github.com/QwenLM/Qwen-SVG contained only the technical-report PDF and the Chinese and English READMEs: no license file, no release, no weight file, and no inference code. The blog body and the static HTML of the linked example page also had no weight download and no prompt box for a model. So this card says the weights and a runnable model were not publicly found, and it does not call the work already open and usable. Some readers of the blog, the paper, and the repo still could not tell whether a model or only the format had been published; one comment calls it open-weight, which does not match the files in the repo, and this card does not adopt that. This library did not run the model, did not open the example SVG, and did not play the audio.",
+      "announcedAt": "2026-12-09",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11T12:15:13Z",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Qwen 博客：Qwen-SVG（页首日期 2026/12/09）",
+          "labelEn": "Qwen blog: Qwen-SVG (dated 2026/12/09 on the page)",
+          "url": "https://qwen.ai/blog?id=qwen-svg",
+          "by": "QwenTeam",
+          "date": "2026-12-09"
+        },
+        {
+          "kind": "official",
+          "label": "GitHub 仓库：QwenLM/Qwen-SVG（README 与技术报告）",
+          "labelEn": "GitHub repository: QwenLM/Qwen-SVG (README and technical report)",
+          "url": "https://github.com/QwenLM/Qwen-SVG",
+          "by": "QwenLM",
+          "date": "2026-12-09"
+        },
+        {
+          "kind": "official",
+          "label": "中文 README",
+          "labelEn": "Chinese README",
+          "url": "https://github.com/QwenLM/Qwen-SVG/blob/main/README.zh-CN.md",
+          "by": "QwenLM"
+        },
+        {
+          "kind": "official",
+          "label": "技术报告 PDF",
+          "labelEn": "Technical report PDF",
+          "url": "https://github.com/QwenLM/Qwen-SVG/blob/main/Qwen-SVG-tech-report.pdf",
+          "by": "QwenLM"
+        },
+        {
+          "kind": "official",
+          "label": "arXiv：2612.15631",
+          "labelEn": "arXiv: 2612.15631",
+          "url": "https://arxiv.org/abs/2612.15631",
+          "by": "Zekai Zhang et al.",
+          "date": "2026-12-09"
+        },
+        {
+          "kind": "official",
+          "label": "博客链出的交互示例页（静态 HTML 没有权重下载）",
+          "labelEn": "Interactive example page linked from the blog (static HTML has no weight download)",
+          "url": "https://docs.qwenlm.ai/resources/qwen-svg/project.f2f6a7f8/project.html",
+          "by": "Qwen"
+        },
+        {
+          "kind": "community",
+          "label": "Hacker News：Qwen-SVG",
+          "labelEn": "Hacker News: Qwen-SVG",
+          "url": "https://news.ycombinator.com/item?id=50837516",
+          "by": "theanonymousone",
+          "date": "2026-12-10"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "官方 README 与博客：视觉、语言和音频写成同一份代码。图像和视频用 path、渐变和 animateTransform；文字用 text 和 path；音频用 cosine 系数和 band 噪声，由 SVG 里的 JavaScript 解码。",
+          "textEn": "Official README and blog: vision, language, and audio are written as one body of code. Images and video use path, gradients, and animateTransform; text uses text and path; audio uses cosine coefficients and band noise, decoded by JavaScript in the SVG."
+        },
+        {
+          "text": "喝茶的例子（官方配图和 README）：一份 SVG 里同时有哆啦 A 梦与茶杯的画面、举杯动作、中文字幕和语音。浏览器渲染画面，JavaScript 解码声音。README 给了这段例子的 MP4 和 SVG，本库没有打开。",
+          "textEn": "The tea example (official figure and README): one SVG holds Doraemon and his teacup, the motion of lifting the cup, Chinese subtitles, and the voice. The browser renders the scene and JavaScript decodes the audio. The README links an MP4 and the SVG for this example; this library did not open them."
+        },
+        {
+          "text": "仓库现状：main 上只有 Qwen-SVG-tech-report.pdf、README.md 和 README.zh-CN.md。没有许可证文件，没有 GitHub release，没有权重，没有推理代码。博客正文也没有权重下载。权重和可运行模型未见公开。",
+          "textEn": "What the repo holds: on main, only Qwen-SVG-tech-report.pdf, README.md, and README.zh-CN.md. No license file, no GitHub release, no weights, and no inference code. The blog body has no weight download either. Weights and a runnable model were not publicly found."
+        }
+      ],
+      "qualityNote": "收录理由：这是把画面、文字和声音写进同一份 SVG 代码的公开说明，喝茶例子把路径、中文字幕和语音放在一个文件里。边界要写清楚：仓库目前是技术报告 PDF 和中英文 README，权重和可运行模型未见公开，不能写成已经开源可用。社区里有人读完博客、论文和仓库仍分不清这是模型还是格式；另有评论直接把它叫作开源权重，和仓库文件不符，本条不采用。示例 SVG、论文里的样例和任何分数都没有在这里复现。本库没有运行该模型，没有打开示例 SVG，也没有播放语音。",
+      "qualityNoteEn": "Why listed: a public write-up that puts picture, text, and sound in one SVG document; the tea example keeps paths, Chinese subtitles, and speech in a single file. The limit has to stay explicit: the repository is a technical-report PDF plus Chinese and English READMEs, weights and a runnable model were not publicly found, and this is not written up as already open and usable. Some readers of the blog, the paper, and the repo still could not tell a model from a format; another comment calls it open-weight, which does not match the files, and this card does not adopt that. Example SVGs, samples in the paper, and any scores were not reproduced here. This library did not run the model, did not open the example SVG, and did not play the audio.",
+      "relatedCaseIds": [],
+      "relatedModelIds": [],
+      "previewImage": "/previews/qwen-svg.webp",
+      "previewCredit": "预览：官方 README 与博客里喝茶示例的动图，取画面上标着 t = 3.19 s 的一帧，等比缩进 3:2，上下用画面边缘补齐，没有裁切，没有重绘",
+      "previewCreditEn": "Preview: one frame marked t = 3.19 s from the official tea-scene animation in the README and on the blog, scaled into 3:2 and padded top and bottom with the image’s own edge, not cropped and not redrawn",
+      "featured": false,
+      "verifyLog": "2026-12-11 晚间（Asia/Shanghai，20:15 前后）：GitHub API https://api.github.com/repos/QwenLM/Qwen-SVG HTTP 200，full_name QwenLM/Qwen-SVG，description 为空，created_at 2026-12-08T14:10:15Z，pushed_at 2026-12-11T06:28:27Z，default_branch main，license 为 null，stargazers_count 2228，forks_count 72。contents 与 git trees/main?recursive=1 都只有三个 blob：Qwen-SVG-tech-report.pdf（37459476 字节）、README.md（15729）、README.zh-CN.md（14847）。releases 为空数组。没有权重文件名，没有推理脚本。英文 README 与中文 README 的概要一致：path、linearGradient、animateTransform；text 与 path；cosine 与 band，JavaScript 解码。喝茶段写 CodeImage 画哆啦 A 梦和茶杯，CodeVideo 驱动举杯，CodeLanguage 写对白字幕，CodeAudio 写语音，四类代码在同一份 SVG。结论里的 “By releasing Qwen-SVG” / “我们希望通过发布 Qwen-SVG” 没有指向权重地址。普通话样例写 16 kHz、64 ms 窗、32 ms 步长；另有一句 107 lines of code reconstruct 73,168 audio samples。这些数字只作 README 原文，未复现。arXiv API https://export.arxiv.org/api/query?id_list=2612.15631 HTTP 200，title Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation，published 2026-12-09T18:28:08Z，authors Zekai Zhang, Yanran Zhang, Shengming Yin, Kun Yan, Xiao Xu, Dayiheng Liu, Bo Zheng, Chenfei Wu。摘要指向 GitHub 主页，没有 Hugging Face 或权重。PDF 文本抽取里 huggingface、checkpoint、model weights 均未出现，唯一的 github.com 链接是摘要里的仓库地址。博客 https://qwen.ai/blog?id=qwen-svg curl HTTP 200，title 与 og:title 为 Qwen-SVG：以纯代码表示统一生成视觉、语言与音频，meta description 与中文 README 开篇相同。无头 Chrome 渲染后的正文是英文 README，页首写 2026/12/09 · 5 minute · 983 words · QwenTeam，并有 GITHUB、技术报告 Read on GitHub / Download PDF。渲染正文里没有权重、Hugging Face 模型页或推理代码；页面关键词区里的 huggingface 是全站 SEO 词，不是这篇文章的下载链接。交互页 https://docs.qwenlm.ai/resources/qwen-svg/project.f2f6a7f8/project.html HTTP 200，title Qwen-SVG，无脚本时只写 Loading Qwen-SVG / Please enable JavaScript to explore Qwen-SVG，HTML 中没有 huggingface、weight、checkpoint、prompt。该页脚本没有执行。HN https://hacker-news.firebaseio.com/v0/item/50837516.json ：title Qwen-SVG，by theanonymousone，time 1796907021（2026-12-10T12:50:21Z，上海 2026-12-10 20:50:21），url 即该仓库，score 732，descendants 104。评论 50841531（dragonwriter）写读完博客、论文和 GitHub 仍分不清这是格式、模型、提示词还是渲染库，并指出 “we release” 时态含糊。50838533（octoberfranklin）写找不到参数量。50839101（iosjunkie）问在哪里可以拿到或使用。50837872（rvz）称它是 open weight model，与仓库文件不符，未采用。预览：README 动图 tea-scene.webp（1600×613，163 帧）的第 130 帧，帧上文字为 t = 3.19 s，缩到 1200×460，上下各补 170px 边缘像素，成 1200×800 WebP，未裁切，未重绘，未加字。未打星。未做：没有运行模型，没有打开示例 SVG 或 MP4，没有播放语音，没有下载 PDF 以外的生成结果。",
+      "verifyLogEn": "2026-12-11 evening (Asia/Shanghai, around 20:15): GitHub API https://api.github.com/repos/QwenLM/Qwen-SVG HTTP 200, full_name QwenLM/Qwen-SVG, description empty, created_at 2026-12-08T14:10:15Z, pushed_at 2026-12-11T06:28:27Z, default_branch main, license null, stargazers_count 2228, forks_count 72. The contents API and git trees/main?recursive=1 both list only three blobs: Qwen-SVG-tech-report.pdf (37459476 bytes), README.md (15729), and README.zh-CN.md (14847). Releases is an empty array. No weight filename and no inference script. The English and Chinese READMEs agree: path, linearGradient, animateTransform; text and path; cosine and band, decoded by JavaScript. The tea section says CodeImage draws Doraemon and the teacup, CodeVideo lifts the cup, CodeLanguage writes the dialogue as subtitles, and CodeAudio writes the voice, all in one SVG. “By releasing Qwen-SVG” / “我们希望通过发布 Qwen-SVG” in the conclusion does not point at a weight URL. The Mandarin sample is given as 16 kHz, a 64 ms window, and a 32 ms hop; another sentence says 107 lines of code reconstruct 73,168 audio samples. Those figures are the README’s words and were not reproduced. arXiv API https://export.arxiv.org/api/query?id_list=2612.15631 HTTP 200, title Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation, published 2026-12-09T18:28:08Z, authors Zekai Zhang, Yanran Zhang, Shengming Yin, Kun Yan, Xiao Xu, Dayiheng Liu, Bo Zheng, Chenfei Wu. The abstract points at the GitHub homepage and does not mention Hugging Face or weights. Extracted PDF text has no huggingface, checkpoint, or model weights; the only github.com link is the repository in the abstract. Blog https://qwen.ai/blog?id=qwen-svg curl HTTP 200; title and og:title are Qwen-SVG：以纯代码表示统一生成视觉、语言与音频; the meta description matches the opening of the Chinese README. Headless Chrome rendered the English README, with 2026/12/09 · 5 minute · 983 words · QwenTeam at the top, plus GITHUB and the technical report as Read on GitHub / Download PDF. The rendered article has no weights, no Hugging Face model page, and no inference code; huggingface strings in the keyword area are site-wide SEO terms, not a download for this post. The interactive page https://docs.qwenlm.ai/resources/qwen-svg/project.f2f6a7f8/project.html HTTP 200, title Qwen-SVG; without scripts it only says Loading Qwen-SVG / Please enable JavaScript to explore Qwen-SVG, and the HTML has no huggingface, weight, checkpoint, or prompt. That page’s script was not executed. HN https://hacker-news.firebaseio.com/v0/item/50837516.json : title Qwen-SVG, by theanonymousone, time 1796907021 (2026-12-10T12:50:21Z, 20:50:21 Shanghai on 2026-12-10), url is the repo, score 732, descendants 104. Comment 50841531 (dragonwriter) says that after the blog, the paper, and GitHub it is still unclear whether this is a format, a model, a prompt, or a renderer, and that “we release” is ambiguous. 50838533 (octoberfranklin) says no parameter count was found. 50839101 (iosjunkie) asks where it is released or accessible. 50837872 (rvz) calls it an open-weight model, which does not match the files and is not adopted. Preview: frame 130 of 163 from the README animation tea-scene.webp (1600×613); the frame is marked t = 3.19 s; scaled to 1200×460 and padded 170px top and bottom with edge pixels to a 1200×800 WebP; nothing cropped, not redrawn, no text added. Unrated. Not done: the model was not run, the example SVG and MP4 were not opened, the audio was not played, and no generated file other than the PDF was downloaded."
+    },
+    {
+      "id": "nano-banana-3",
+      "slug": "nano-banana-3",
+      "name": "Nano Banana 3",
+      "vendor": "Google",
+      "title": "Nano Banana 3：点选、涂鸦或一句话，只改一个物体",
+      "titleEn": "Nano Banana 3: tap, doodle, or describe one object, and leave the rest of the scene",
+      "summary": "Nano Banana 3 是 Google DeepMind 的新一代图像模型，博客 https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ 的页面日期是 Dec 08, 2026，并写 Last updated on December 9, 2026，作者是 Bea Alessio 与 Nicole Segaran。它是 Nano Banana 2.1 之后的一代，库里的 2.1 条目不动，本条不覆盖它。博客称它是目前最强、最精确的图像模型，可以直接回应过去一年里最常被提到的需求：更细的控制、透明背景、可靠的角色一致，以及经得起多轮的修改。点一下、涂几笔或用文字描述，就能按像素边界隔离一个物体再编辑，其余画面不动；也可以把一张平面图拆成背景、物体和文字图层，并补上原来被挡住的部分。可以用指定的 hex 改一个物体的颜色，或点名一种字体改文字。可以做透明背景的贴纸、图标和素材，或从已有图里抽出主体。在 API 或 Google Flow 里可以请求 SVG，文字可以在矢量文件里改写、改样式或挪位置；阴影会跟着场景变，标签会贴合曲面，倒影会跟着水面这类背景元素变。改进项包括多轮编辑时其余构图保持不动、角色和产品在不同场景里仍可认出、文字渲染和本地化，以及原生 1K 和 2K，并可放大到 4K 和 8K。多张参考图用来保持同一套品牌风格。博客还写它借助 Gemini 的现实知识和网页搜索来画具体对象，并适应不同宽高比。开头的试用入口是 Gemini app、Google AI Studio / Gemini API、Gemini for business、Google Flow 等，并写明具体功能因产品而异。后文的全球铺开把人群拆开：所有人可在 Gemini app、Google Search 和 Gemini Notebook 试，Google AI Pro、Ultra 或 AI Pro for Education 还可在 Google Pics 以及 Docs、Slides、Drive 里试；创作者在 Google Flow（Pro 和 Ultra 有更多工具）或 Adobe、Comfy、Figma Weave 等；开发者在 Google Antigravity、Gemini API 付费档，以及带付费 API key 或 Pro / Ultra 的 Google AI Studio；企业在 Gemini for business 的 API（并正在铺到 agent）、部分 Workspace Business 和 Enterprise 的 Pics 与 Docs / Slides / Drive，以及 Google Ads。“For everyone” 那一行带脚注，页末声明是 Available to users 18+ in certain products。生成或编辑过的图带 SynthID 水印和 C2PA Content Credentials。博客写开始接入 Adobe、Figma Weave、Comfy 和 Unreal Engine。这些都是博客原文，本库没有生成图片，也没有编辑图片。",
+      "summaryEn": "Nano Banana 3 is Google DeepMind’s next image model. The blog https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ is dated Dec 08, 2026, says Last updated on December 9, 2026, and names Bea Alessio and Nicole Segaran. It is the generation after Nano Banana 2.1; the 2.1 card stays as it is and this card does not replace it. The blog calls it the best and most precise image model yet, aimed at the past year’s most common requests: finer control, transparent backgrounds, reliable character consistency, and edits that hold up over many turns. A tap, a doodle, or a text description isolates one object on its pixel boundary so it can be edited while the rest of the scene stays untouched. A flat image can be split into background, objects, and text, and the model fills in what was hidden behind each piece. An object can be recolored with a specific hex code, or text restyled by naming a font. Stickers, icons, and assets can be made on transparent backgrounds, or a subject pulled out of an existing image. SVG can be requested in the API or Google Flow: text can be rewritten, restyled, or repositioned inside the vector file; shadows shift with the scene, labels conform to curved surfaces, and reflections react to background elements such as water. The improved list covers multi-turn edits that keep the rest of the composition, characters and products that stay recognizable from scene to scene, text rendering and localization, and native 1K and 2K with upscaling to 4K and 8K. Multiple reference images keep one brand style. The blog also says real-world knowledge and web search from Gemini help it render specific subjects, and that images can adapt to different aspect ratios. The opening try-list is the Gemini app, Google AI Studio / the Gemini API, Gemini for business, Google Flow, and more, and it says availability and specific features vary by product. The later global rollout splits the audience: everyone can try it in the Gemini app, Google Search, and Gemini Notebook, and Google AI Pro, Ultra, or AI Pro for Education subscribers can also try it in the Google Pics app and inside Docs, Slides, and Drive; creatives in Google Flow (more tools for Pro and Ultra) or in Adobe, Comfy, Figma Weave, and others; builders in Google Antigravity, on the Gemini API paid tier, and in Google AI Studio with a paid API key or a Pro or Ultra subscription; enterprises in Gemini for business via the API and rolling out to the agent, in Pics and Docs, Slides, and Drive for select Workspace Business and Enterprise subscriptions, and in Google Ads. The “For everyone” line carries a footnote, and the page ends with Available to users 18+ in certain products. Images generated or edited with it carry a SynthID watermark and C2PA Content Credentials. The blog says integrations are starting in Adobe, Figma Weave, Comfy, and Unreal Engine. All of that is the blog’s wording. This library did not generate an image and did not edit one.",
+      "announcedAt": "2026-12-08",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11T12:15:13Z",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Google 博客：Introducing Nano Banana 3",
+          "labelEn": "Google blog: Introducing Nano Banana 3",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "by": "Bea Alessio and Nicole Segaran, Google DeepMind",
+          "date": "2026-12-08"
+        },
+        {
+          "kind": "community",
+          "label": "Hacker News：Nano Banana 3",
+          "labelEn": "Hacker News: Nano Banana 3",
+          "url": "https://news.ycombinator.com/item?id=50810966",
+          "by": "ollin",
+          "date": "2026-12-08"
+        }
+      ],
+      "highlights": [
+        {
+          "text": "官方博客：点选、涂鸦或文字描述可以隔离一个物体的像素边界，只改它，其余画面不动。平面图可以拆成背景、物体和文字图层，并补上被挡住的部分。可以用指定 hex 改色，或点名字体改文字。可以输出透明背景。",
+          "textEn": "Official blog: a tap, a doodle, or a text description isolates one object’s pixel boundary so only that object changes and the rest of the scene stays untouched. A flat image can be split into background, objects, and text, with the hidden parts filled in. Recolor with a specific hex code, or restyle text by naming a font. Output can be on a transparent background."
+        },
+        {
+          "text": "官方博客：在 API 或 Google Flow 里请求 SVG 后，文字可在矢量文件里改写、改样式或挪位置。阴影随场景变化，标签贴合曲面，倒影会跟着水面这类背景元素变。",
+          "textEn": "Official blog: after an SVG is requested in the API or Google Flow, text can be rewritten, restyled, or repositioned inside the vector file. Shadows shift with the scene, labels conform to curved surfaces, and reflections react to background elements such as water."
+        },
+        {
+          "text": "官方博客写的改进：多轮修改时其余构图保持不动；角色和产品跨场景仍可认出；文字渲染和本地化；原生 1K 与 2K，可放大到 4K 和 8K；多张参考图保持同一套品牌风格。",
+          "textEn": "Improvements named on the official blog: multi-turn edits keep the rest of the composition; characters and products stay recognizable across scenes; text rendering and localization; native 1K and 2K, with upscaling to 4K and 8K; multiple reference images keep one brand style."
+        },
+        {
+          "text": "哪里能试（博客原文，功能因产品而异）：Gemini app、Google AI Studio / Gemini API、Gemini for business、Google Flow。铺开名单另写 Google Search、Gemini Notebook、Google Pics、Docs、Slides、Drive、Google Antigravity、Adobe、Comfy、Figma Weave、部分 Workspace 方案和 Google Ads。For everyone 带脚注，声明是 18 岁以上、且只在部分产品。开始接入 Adobe、Figma Weave、Comfy、Unreal Engine。",
+          "textEn": "Where to try it (the blog’s own list; features vary by product): the Gemini app, Google AI Studio / the Gemini API, Gemini for business, and Google Flow. The rollout list also names Google Search, Gemini Notebook, Google Pics, Docs, Slides, Drive, Google Antigravity, Adobe, Comfy, Figma Weave, select Workspace plans, and Google Ads. The For everyone line is footnoted; the disclaimer says 18+ and only in certain products. Integrations are starting in Adobe, Figma Weave, Comfy, and Unreal Engine."
+        }
+      ],
+      "qualityNote": "收录理由：这是 Nano Banana 2.1 之后的新一代图像模型，博客把单物体隔离、分层补全、hex 改色、点名改字体、透明背景和可编辑 SVG 写成这一版的控制能力。2.1 的卡片保持原样，只在同板相关里互指，本条不替换它。博客写具体功能因产品而异，For everyone 那一行有脚注，页末声明部分产品限 18 岁以上。页面上还有一段由 Google AI 生成的摘要，本条不拿它当功能清单，只跟文章正文。分层、改色、SVG、多轮一致、放大和各产品是否已经打开，都没有在这里试过。本库没有生成图片，没有编辑图片，没有调用 API，也没有登录 Gemini、Flow、AI Studio 或任何合作方工具。",
+      "qualityNoteEn": "Why listed: this is the image model after Nano Banana 2.1. The blog presents single-object isolation, layer split with fill-in, hex recolor, named fonts, transparent backgrounds, and editable SVG as this version’s controls. The 2.1 card is left as written and the two cards only point at each other; this one does not replace it. The blog says features vary by product, the For everyone line has a footnote, and the page disclaimer limits some products to people 18 and older. The page also shows a summary generated by Google AI; this card does not use that summary as the feature list and follows the article body. Layer split, recolor, SVG, multi-turn consistency, upscaling, and whether each product already has the model were not tried here. This library did not generate an image, did not edit an image, did not call the API, and did not sign in to Gemini, Flow, AI Studio, or any partner tool.",
+      "relatedCaseIds": [],
+      "relatedModelIds": [
+        "nano-banana-2-1"
+      ],
+      "previewImage": "/previews/nano-banana-3.webp",
+      "previewCredit": "预览：Google 官方博客这篇文章的分享图，等比缩进 3:2，上下用画面边缘补齐，没有裁切，没有加字",
+      "previewCreditEn": "Preview: the share image of this post on Google’s blog, scaled into 3:2 and padded top and bottom with the image’s own edge, not cropped and with no text added",
+      "featured": false,
+      "verifyLog": "2026-12-11 晚间（Asia/Shanghai，20:15 前后）：博客 https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ curl HTTP 200，title Introducing Nano Banana 3，og:title Nano Banana 3 brings precise creative control to your images，og:image https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png ，article:published_time 2026-12-08。可见日期 Dec 08, 2026。作者 Bea Alessio, Group Product Manager, Google DeepMind；Nicole Segaran, Associate Product Manager, Google DeepMind。正文在 “Today we’re introducing” 之前写 Last updated on December 9, 2026。能力句按正文摘：Isolate anything with a tap or prompt（tap, doodle, or prompt description；pixel boundaries；rest of the scene completely untouched）；Split any image into layers（background, the objects, and the text；fills in what was hidden）；Color and font control（specific hex code；naming a font）；Make any background transparent；Request SVG outputs in the API or Google Flow；Fully editable text；Adaptive scene effects（Shadows shift dynamically, labels conform to curved surfaces, and reflections react to background elements like water）；Multi-turn consistency；Subject consistency；Text rendering and localization；native 1K and 2K，upscale up to 4K and 8K；multiple reference images；Real-world knowledge and web search；Aspect ratios。开头试用句：Gemini app, Google AI Studio / the Gemini API, Gemini for business, Google Flow, and more. Availability and specific features will vary by product. Starting today 的铺开段把 For everyone、creatives、builders、enterprises 分开，For everyone 带脚注 1，页末 1 Disclaimer: Available to users 18+ in certain products。SynthID watermark 与 C2PA Content Credentials 按 Providing clear ways to verify content 一节。接入句：starting with integrations rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine。页面另有 Summaries were generated by Google AI，本条不把它当正文。没有写 API 模型 id，也没有写价格，所以这两项不编。HN https://hacker-news.firebaseio.com/v0/item/50810966.json ：title Nano Banana 3，by ollin，time 1796749435（2026-12-08T17:03:55Z，上海 2026-12-09 01:03:55），url 即该博客，score 1309，descendants 592。与 nano-banana-2-1 只互加 relatedModelIds，2.1 的标题、摘要和要点未改。预览即上述 og 图，1300×731，缩到 1200×675，上补 62px、下补 63px 边缘像素，成 1200×800 WebP，未裁切，未加字。未打星。未做：没有生成或编辑图片，没有调用 API，没有登录 Gemini、Flow、AI Studio、Search、Docs 或任何合作方。",
+      "verifyLogEn": "2026-12-11 evening (Asia/Shanghai, around 20:15): blog https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ curl HTTP 200, title Introducing Nano Banana 3, og:title Nano Banana 3 brings precise creative control to your images, og:image https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png , article:published_time 2026-12-08. The visible date is Dec 08, 2026. Authors: Bea Alessio, Group Product Manager, Google DeepMind; Nicole Segaran, Associate Product Manager, Google DeepMind. Immediately before “Today we’re introducing” the body says Last updated on December 9, 2026. Capability lines are taken from the body: Isolate anything with a tap or prompt (tap, doodle, or prompt description; pixel boundaries; rest of the scene completely untouched); Split any image into layers (background, the objects, and the text; fills in what was hidden); Color and font control (specific hex code; naming a font); Make any background transparent; Request SVG outputs in the API or Google Flow; Fully editable text; Adaptive scene effects (Shadows shift dynamically, labels conform to curved surfaces, and reflections react to background elements like water); Multi-turn consistency; Subject consistency; Text rendering and localization; native 1K and 2K, upscale up to 4K and 8K; multiple reference images; real-world knowledge and web search; aspect ratios. The opening try sentence: Gemini app, Google AI Studio / the Gemini API, Gemini for business, Google Flow, and more. Availability and specific features will vary by product. The Starting today rollout splits For everyone, creatives, builders, and enterprises. For everyone carries footnote 1, and the page ends with 1 Disclaimer: Available to users 18+ in certain products. SynthID watermark and C2PA Content Credentials follow the section Providing clear ways to verify content. The integration sentence: starting with integrations rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine. The page also says Summaries were generated by Google AI; this card does not treat that summary as the body. No API model id and no price appear, so neither is invented. HN https://hacker-news.firebaseio.com/v0/item/50810966.json : title Nano Banana 3, by ollin, time 1796749435 (2026-12-08T17:03:55Z, 01:03:55 Shanghai on 2026-12-09), url is the blog, score 1309, descendants 592. Only relatedModelIds was added between this card and nano-banana-2-1; the 2.1 title, summary, and highlights were not edited. Preview is that og image, 1300×731, scaled to 1200×675, padded 62px above and 63px below with edge pixels, to a 1200×800 WebP; nothing cropped, no text added. Unrated. Not done: no image was generated or edited, the API was not called, and there was no sign-in to Gemini, Flow, AI Studio, Search, Docs, or any partner."
+    },
     {
       "id": "gpt-6-2-astra-sol",
       "slug": "gpt-6-2-astra-sol",
@@ -1697,7 +1850,8 @@
       "qualityNoteEn": "This library leans AI × design, and this is an update to Google’s main image model with layout design and editing as headline features. The release notes mark it GA on 6 October and say the older gemini-3.1-flash-image is deprecated with no shutdown date announced (S5 Labs and others reported 29 October, which does not match the official page’s current wording, so it is not used). Prices follow the official pricing page (about $0.113 per 4K image). No launch post was found on blog.google, so the official sources are the X post, the model card, and developer docs. Whether a given Gemini app account has switched to 2.1 was not checked (no sign-in). This library did not generate images, call the API, or re-run model-card scores; masked editing, 14 reference images, and search grounding were not tested. Featured, unrated.",
       "relatedCaseIds": [],
       "relatedModelIds": [
-        "gemini-4-argon"
+        "gemini-4-argon",
+        "nano-banana-3"
       ],
       "previewImage": "/previews/nano-banana-2-1.webp",
       "previewCredit": "预览：Google 官方 X 帖宣传短片，2 倍速、裁 3:2 动图（样片由 Google 挑选）",
