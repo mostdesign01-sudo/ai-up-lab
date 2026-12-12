@@ -1,6 +1,421 @@
 {
   "cases": [
     {
+      "id": "lobsterai",
+      "slug": "lobsterai",
+      "title": "LobsterAI（有道龙虾）：本机办公助手，读文件、改 Office，手机也能下任务",
+      "titleEn": "LobsterAI: a local office agent that reads files, edits Office docs, and takes tasks from your phone",
+      "kind": "tool",
+      "hook": "本机办公助手，读文件、改 Office，也能从手机下任务。",
+      "hookEn": "A local agent that reads files, edits Office docs, and takes tasks from your phone.",
+      "summary": "LobsterAI（有道龙虾）是网易有道做的桌面办公助手，装在你自己的电脑上，底座是 DeepSeek Harness。官网写它能整理文档、读本地表格、做演示，也能用浏览器做重复的网页操作；GitHub 仓库写它能打开 Word、Excel、PowerPoint 并在旁边一起改，权限有只读、工作区可写和完全访问，敏感步骤要你点头。聊天软件可以远程下任务：官网常见问题只写微信、企业微信、钉钉、飞书；仓库功能表还写了 QQ、Telegram、Discord；2026.12.9 的发布说明把飞书、微信、钉钉、企微、QQ、Telegram、Discord 和 POPO 列成八个平台。三处名单不一样，这里不收成一句。2026 年 12 月 11 日发出的 2026.12.9 和 2026.12.11 两个版本，说明里写仓库带上了原生 iOS 和 Android 伴侣应用。GitHub 上这两个版本附带的安装包仍是 macOS 和 Windows，没有手机安装包。官网首页当天仍把“最新版本”写成 2026.11.27。手机下载页的脚本指向中国区 App Store 和腾讯应用宝；App Store 页面能打开，结构化数据里的价格是 0 元人民币。仓库说明写，公开源码编出来的手机端默认是访客模式，要连上真机远程桌面还得接他们的登录后端。客户端可以免费下载，代码是 MIT。自己的 API Key 按服务商用量计费；官网写另有积分和订阅，首页横幅是新用户 0.01 元领 1000 积分。完整价目没有在这次打开的页面上读完。本库没有安装桌面版或手机版，没有登录，没有改过任何文件。",
+      "summaryEn": "LobsterAI is NetEase Youdao’s desktop office agent. It installs on your own computer and runs on DeepSeek Harness. The site says it can organize documents, read local spreadsheets, build decks, and repeat browser work. The GitHub repo says it opens Word, Excel, and PowerPoint for side-by-side editing, with read-only, workspace-write, and full-access presets, and that sensitive steps wait for your approval. Chat apps can send it tasks. The site FAQ names only WeChat, WeCom, DingTalk, and Feishu. The repo’s feature table also names QQ, Telegram, and Discord. The 2026.12.9 release notes list eight platforms: Feishu, Weixin, DingTalk, WeCom, QQ, Telegram, Discord, and POPO. Those lists are not the same sentence, and they are not merged here. The 2026.12.9 and 2026.12.11 releases, both published on 11 December 2026, say the repo now includes native iOS and Android companion apps. The files attached to those two GitHub releases are still macOS and Windows installers, not phone packages. The site homepage that day still labeled the latest version 2026.11.27. The mobile download page’s script points at the China App Store and Tencent Yingyongbao. The App Store page opens, and its structured data lists a price of 0 CNY. The repo says public phone builds start in guest mode, and a live remote-desktop session still needs their signed-in backend. The desktop client is free to download and the code is MIT. Your own API key is billed by the model provider. The site says there are also points and a subscription, and the homepage banner offers new users 1,000 points for 0.01 yuan. A full price table was not read on the pages opened this time. This library did not install the desktop or phone app, did not sign in, and did not edit any file.",
+      "categories": [
+        "productivity",
+        "automation",
+        "multi-agent"
+      ],
+      "role": "桌面办公助手",
+      "sourceUrl": "https://lobsterai.youdao.com/",
+      "secondaryUrls": [
+        "https://github.com/netease-youdao/LobsterAI",
+        "https://github.com/netease-youdao/LobsterAI/releases/tag/2026.12.11",
+        "https://github.com/netease-youdao/LobsterAI/releases/tag/2026.12.9",
+        "https://c.youdao.com/dict/hardware/lobsterai/m-download.html",
+        "https://apps.apple.com/cn/app/lobsterai/id6812988856",
+        "https://github.com/deepseek-ai/deepseek-harness"
+      ],
+      "previewImage": "/previews/lobsterai.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": true,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "让它改本地文件、操作电脑、或通过聊天软件把结果发出去之前，先看权限预设和逐项确认。本库没有代为安装或批准任何一步。",
+      "approvalBoundaryEn": "Before it edits local files, drives the computer, or sends a result out through a chat app, read the permission preset and the per-step confirmation. This library did not install it or approve any step.",
+      "connectors": [
+        "DeepSeek",
+        "Microsoft Office",
+        "WeChat",
+        "Feishu",
+        "DingTalk",
+        "MCP"
+      ],
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-12T12:45:00Z",
+      "qualityNote": "收录理由：文件、表格和 Office 文档还在自己电脑上，这个助手就装在那台电脑里做完，而不是只回一段文字。仓库写了本机编辑 Word、Excel、PowerPoint，浏览器和电脑操作，定时任务，技能与 MCP，以及从手机或聊天软件下任务。边界：官网常见问题、仓库功能表和 12 月 9 日发布说明里的聊天平台名单不是同一句。官网首页仍写最新版本 2026.11.27，GitHub 上 12 月 11 日发出的安装包是 macOS 和 Windows。手机端写进了源码和发布说明，公开编译默认是访客模式，真机远程还要他们的登录后端。首页有 0.01 元领 1000 积分的横幅，完整订阅价没有读完。图上的销售数字是官方示例图里的演示数据。本库没有安装，没有登录，没有改文件，也没有从手机连上电脑。",
+      "qualityNoteEn": "Why listed: the files, spreadsheets, and Office documents stay on your computer, and this agent is installed there to finish the work instead of only replying with text. The repo describes local editing of Word, Excel, and PowerPoint, browser and computer use, scheduled tasks, skills and MCP, and sending tasks from a phone or a chat app. Limits: the chat-app list in the site FAQ, the repo feature table, and the December 9 release notes are not the same sentence. The site homepage still says the latest version is 2026.11.27, and the installers published on GitHub on December 11 are macOS and Windows. The phone apps are in the source and the release notes; a public build starts in guest mode, and a live remote session still needs their signed-in backend. The homepage has a banner for 1,000 points at 0.01 yuan, and a full subscription price list was not read. The sales figures on the preview are demo data inside the official sample image. This library did not install it, did not sign in, did not edit a file, and did not connect a phone to a computer.",
+      "verifyLog": "2026-12-12 晚间（Asia/Shanghai）：https://lobsterai.youdao.com/ curl HTTP 200。首页可见“最新版本：2026.11.27”。横幅原文：新用户 ¥0.01 领 1000积分，免配 Key 直享国内顶级大模型。链接是 /portal#/?banner=penny&pinBanner=1&tab=subscription 。https://lobsterai.youdao.com/pricing curl HTTP 404，没有当成价目页。JSON-LD FAQ：官方套餐已接入 DeepSeek、Kimi、GLM、MiniMax，也可填 DeepSeek、Anthropic、OpenAI 的 API Key，或用 Ollama。远程指挥 FAQ 只写微信、企业微信、钉钉、飞书。数据 FAQ：会话、配置和记忆目前保存在电脑上，后续将支持同步到云端；自定义 API Key 只存本地；用云端模型时任务内容会发给对应服务。收费 FAQ：客户端可以免费下载，代码开源；自己的 Key 由服务商按用量收取；官方另提供积分与订阅方案，详见定价页面。门户里的完整价目这次没有打开。gh api repos/netease-youdao/LobsterAI：license MIT，created_at 2026-02-12T09:56:20Z，pushed_at 2026-12-11T16:22:03Z，stargazers_count 6597，forks 1051，homepage https://lobsterai.youdao.com ，description 含 WeChat, WeCom, Feishu, DingTalk, QQ, Telegram & Discord。release 2026.12.11 name LobsterAI 2026.12.11，published_at 2026-12-11T15:22:08Z，prerelease false，assets 只有 LobsterAI--mac-arm64.dmg、LobsterAI--mac-x64.dmg、LobsterAI--win-x64.exe、SHA256SUMS。正文写 redesigned in-app update，以及 mobile v1.0.2 parity across iOS and Android。release 2026.12.9 published_at 2026-12-11T14:49:43Z，assets 同样只有三份桌面安装包。Highlights 写 Native Android & iOS mobile apps，以及 slash commands across Feishu, Weixin, DingTalk, WeCom, QQ, Telegram, Discord, and POPO。更早的 2026.12.3 发布于 2026-12-04，2026.11.27 发布于 2026-11-27，与首页“最新版本”一致，但不是 GitHub 最新标签。README 平台表：macOS 13+（Apple Silicon / Intel）、Windows 10/11 x64、iOS 15.0+、Android 7.0+（API 24）。手机段写 apps/ios SwiftUI、apps/android Jetpack Compose，并写 public builds run in guest mode，live device discovery and remote desktop sessions require an authenticated backend integration。功能表写 permission presets read-only、workspace-write、full access，以及 .docx / .xlsx / .pptx。移动下载页 https://c.youdao.com/dict/hardware/lobsterai/m-download.html HTTP 200。脚本里的 APP_STORE_URL 是 https://apps.apple.com/cn/app/lobsterai/id6812988856 ，YINGYONGBAO_URL 的 pkgname 是 com.youdao.lobsterai。应用宝链接没有打开。App Store 页 curl HTTP 200，标题 LobsterAI App - App Store，描述写卖方 Beijing NetEase Youdao Computer System Co.,Ltd，并写移动端是电脑端的移动控制台。JSON-LD SoftwareApplication offers.price 0，priceCurrency CNY。没有安装，没有登录 App Store。预览：README 图 docs/res/screenshots/hero-en.png（raw.githubusercontent.com，HTTP 200，PNG 2000×1300），等比缩到 1200×780，用原图上下边缘像素各补 10px，成 1200×800 WebP，未裁切，未加字。图内有 “AI-generated for reference only.” 和一份 Q3 销售仪表盘，数字只属于这张官方示例图。去重：main 1d9a250 的 data/cases.json、html-items.json、agent-ui.json、models.json 没有 LobsterAI、lobsterai.youdao.com 或 netease-youdao/LobsterAI；95 个打开的 PR 头同样没有。未做：没有下载 dmg 或 exe，没有编译 iOS 或 Android，没有登录有道账号，没有配置 IM，没有改 Office 文件，没有付 0.01 元。",
+      "verifyLogEn": "2026-12-12 evening (Asia/Shanghai): https://lobsterai.youdao.com/ curl HTTP 200. The homepage shows 最新版本：2026.11.27. Banner text: 新用户 ¥0.01 领 1000积分，免配 Key 直享国内顶级大模型. The link is /portal#/?banner=penny&pinBanner=1&tab=subscription. https://lobsterai.youdao.com/pricing curl HTTP 404, so it is not treated as a price page. JSON-LD FAQ: the official model bundle includes DeepSeek, Kimi, GLM, and MiniMax; you can also add a DeepSeek, Anthropic, or OpenAI API key, or use Ollama. The remote-control FAQ names only WeChat, WeCom, DingTalk, and Feishu. The data FAQ says sessions, config, and memory currently stay on the computer, with cloud sync planned later; a custom API key stays on the device; using a cloud model sends the task to that provider. The pricing FAQ says the client is free to download and the code is open source; your own key is billed by the provider; Youdao also offers points and a subscription, and points to a pricing page. The full price table inside the portal was not opened. gh api repos/netease-youdao/LobsterAI: license MIT, created_at 2026-02-12T09:56:20Z, pushed_at 2026-12-11T16:22:03Z, stargazers_count 6597, forks 1051, homepage https://lobsterai.youdao.com, description names WeChat, WeCom, Feishu, DingTalk, QQ, Telegram, and Discord. Release 2026.12.11, name LobsterAI 2026.12.11, published_at 2026-12-11T15:22:08Z, prerelease false, assets only LobsterAI--mac-arm64.dmg, LobsterAI--mac-x64.dmg, LobsterAI--win-x64.exe, and SHA256SUMS. The body mentions a redesigned in-app update and mobile v1.0.2 parity across iOS and Android. Release 2026.12.9 published_at 2026-12-11T14:49:43Z, with the same three desktop installers. Highlights name native Android and iOS apps, and slash commands across Feishu, Weixin, DingTalk, WeCom, QQ, Telegram, Discord, and POPO. The earlier 2026.12.3 release was published 2026-12-04, and 2026.11.27 was published 2026-11-27, which matches the homepage label but is not the newest GitHub tag. README platform table: macOS 13+ (Apple Silicon / Intel), Windows 10/11 x64, iOS 15.0+, Android 7.0+ (API 24). The mobile section names apps/ios in SwiftUI and apps/android in Jetpack Compose, and says public builds run in guest mode, while live device discovery and remote desktop sessions require an authenticated backend integration. The feature table names permission presets read-only, workspace-write, and full access, and .docx / .xlsx / .pptx. Mobile download page https://c.youdao.com/dict/hardware/lobsterai/m-download.html HTTP 200. Its script sets APP_STORE_URL to https://apps.apple.com/cn/app/lobsterai/id6812988856 and YINGYONGBAO_URL pkgname com.youdao.lobsterai. The Yingyongbao URL was not opened. The App Store page curl HTTP 200, title LobsterAI App - App Store, description names seller Beijing NetEase Youdao Computer System Co.,Ltd, and says the phone app is a remote console for the desktop app. JSON-LD SoftwareApplication offers.price is 0, priceCurrency CNY. Nothing was installed and nobody signed in to the App Store. Preview: README image docs/res/screenshots/hero-en.png (raw.githubusercontent.com, HTTP 200, PNG 2000×1300), scaled to 1200×780 and padded 10px above and below by extending the image’s own top and bottom edge pixels, to a 1200×800 WebP; nothing cropped, no text added. The image contains “AI-generated for reference only.” and a Q3 sales dashboard; those figures belong only to the official sample image. Dedupe: data/cases.json, html-items.json, agent-ui.json, and models.json on main 1d9a250 do not contain LobsterAI, lobsterai.youdao.com, or netease-youdao/LobsterAI; the heads of all 95 open PRs do not either. Not done: no dmg or exe download, iOS and Android were not built, no Youdao sign-in, IM was not configured, no Office file was edited, and the 0.01 yuan offer was not purchased.",
+      "landing": {
+        "what": "一个装在你电脑上的办公助手，不是又一个只能聊天的网页。它读本机文件，在应用里打开 Word、Excel、PowerPoint，也能按你设好的时间跑任务。12 月 11 日的两个 GitHub 版本把原生 iPhone 和 Android 伴侣应用写进了仓库说明，但这两次发布附带的文件仍是电脑安装包。官网首页当天写的最新版本还是 2026.11.27。",
+        "whatEn": "An office agent that installs on your computer, not another chat-only web page. It reads local files, opens Word, Excel, and PowerPoint inside the app, and can run tasks on a schedule you set. The two GitHub releases on December 11 put native iPhone and Android companion apps in the repo notes, but the files attached to those releases are still computer installers. The site homepage that day still called 2026.11.27 the latest version.",
+        "contrast": {
+          "caption": "左列是官网常见问题和首页当天能看见的句子。右列是 GitHub 仓库和 12 月 11 日发出的两个版本。两列都留着。",
+          "captionEn": "Left: sentences visible that day in the site FAQ and on the homepage. Right: the GitHub repo and the two releases published on December 11. Both columns stay.",
+          "leftLabel": "官网",
+          "leftLabelEn": "Official site",
+          "rightLabel": "GitHub 12 月 11 日",
+          "rightLabelEn": "GitHub on December 11",
+          "rows": [
+            {
+              "aspect": "版本",
+              "aspectEn": "Version",
+              "left": "首页写最新版本 2026.11.27。",
+              "leftEn": "The homepage says the latest version is 2026.11.27.",
+              "right": "2026.12.9 和 2026.12.11 都在 12 月 11 日发布。附带文件是 macOS 和 Windows 安装包。",
+              "rightEn": "2026.12.9 and 2026.12.11 were both published on December 11. The attached files are macOS and Windows installers."
+            },
+            {
+              "aspect": "从别处下任务",
+              "aspectEn": "Sending tasks from elsewhere",
+              "left": "常见问题写微信、企业微信、钉钉、飞书。",
+              "leftEn": "The FAQ names WeChat, WeCom, DingTalk, and Feishu.",
+              "right": "功能表另有 QQ、Telegram、Discord。2026.12.9 的说明再加 POPO，一共八个。",
+              "rightEn": "The feature table also names QQ, Telegram, and Discord. The 2026.12.9 notes add POPO, eight in all."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先对一下官网和 12 月 11 日的发布说明",
+            "titleEn": "Read the site and the December 11 release notes first",
+            "body": "首页的最新版本、常见问题里的聊天软件名单，和 GitHub 上 2026.12.11 的说明不是同一句。下载之前先看你要的是官网写的 2026.11.27，还是 GitHub 上更新的桌面安装包。",
+            "bodyEn": "The homepage’s latest-version line, the chat apps in the FAQ, and the 2026.12.11 notes on GitHub are not the same sentence. Before you download, decide whether you want the 2026.11.27 build the site names or the newer desktop installer on GitHub.",
+            "links": [
+              {
+                "href": "https://lobsterai.youdao.com/",
+                "label": "LobsterAI 官网",
+                "labelEn": "LobsterAI site"
+              },
+              {
+                "href": "https://github.com/netease-youdao/LobsterAI/releases/tag/2026.12.11",
+                "label": "GitHub 版本 2026.12.11",
+                "labelEn": "GitHub release 2026.12.11"
+              }
+            ]
+          },
+          {
+            "title": "电脑版从 GitHub 的安装包开始",
+            "titleEn": "Start the desktop app from the GitHub installers",
+            "body": "2026.12.11 附带的是 macOS（Apple 芯片和 Intel）和 Windows x64 的安装包。仓库写 macOS 要 13 或更新，Windows 是 10 或 11。本库没有下载。",
+            "bodyEn": "The 2026.12.11 release attaches macOS installers for Apple silicon and Intel, and a Windows x64 installer. The repo says macOS 13 or newer, and Windows 10 or 11. This library did not download them.",
+            "links": [
+              {
+                "href": "https://github.com/netease-youdao/LobsterAI",
+                "label": "源码和 README",
+                "labelEn": "Source and README"
+              },
+              {
+                "href": "https://github.com/deepseek-ai/deepseek-harness",
+                "label": "DeepSeek Harness 仓库",
+                "labelEn": "DeepSeek Harness repository"
+              }
+            ]
+          },
+          {
+            "title": "手机端先看下载页和仓库里的限制",
+            "titleEn": "For the phone app, read the download page and the repo limits",
+            "body": "下载页会把 iPhone 指到中国区 App Store，把其他手机指到应用宝。App Store 页面能打开，标价 0 元。仓库写公开源码编译默认只能以访客看界面，真机远程还要登录他们的后端。本库没有安装，也没有登录。",
+            "bodyEn": "The download page sends an iPhone to the China App Store and other phones to Yingyongbao. The App Store page opens and lists a price of 0 yuan. The repo says a public build starts in guest mode, and a live remote session still needs their signed-in backend. This library did not install it or sign in.",
+            "links": [
+              {
+                "href": "https://c.youdao.com/dict/hardware/lobsterai/m-download.html",
+                "label": "手机下载页",
+                "labelEn": "Phone download page"
+              },
+              {
+                "href": "https://apps.apple.com/cn/app/lobsterai/id6812988856",
+                "label": "中国区 App Store 页面",
+                "labelEn": "China App Store page"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "改文件、操作电脑、从聊天软件发出结果之前，仓库写要经过权限预设和逐项确认。只读、工作区可写和完全访问不是同一档。",
+            "textEn": "Before it edits files, drives the computer, or sends a result out through chat, the repo says permission presets and per-step confirmation apply. Read-only, workspace-write, and full access are not the same setting."
+          },
+          {
+            "text": "用官方套餐模型或你自己的云端 Key 时，任务内容会发给那个模型服务。官网写自定义 Key 留在本机；会话以后可能会同步到云端，现在写的是留在电脑上。",
+            "textEn": "When you use the official model bundle or your own cloud key, the task is sent to that model service. The site says a custom key stays on the machine. It says sessions stay on the computer for now, and that cloud sync may come later."
+          },
+          {
+            "text": "0.01 元领 1000 积分是首页横幅上的句子。/pricing 打开是 404。完整订阅价格没有在这次读完，不要把横幅当成全部价目。",
+            "textEn": "The 0.01 yuan for 1,000 points is the sentence on the homepage banner. /pricing opened as a 404. A full subscription price list was not read this time, so the banner is not the whole price list."
+          },
+          {
+            "text": "本库没有安装桌面版或手机版，没有登录，没有配置聊天机器人，没有改过 Office 文件。预览图里的销售额是官方示例，不是这里跑出来的结果。",
+            "textEn": "This library did not install the desktop or phone app, did not sign in, did not configure a chat bot, and did not edit an Office file. The sales figures in the preview are the official sample, not a result produced here."
+          }
+        ],
+        "previewCredit": "预览：GitHub README 里的官方界面图，左侧是任务，右侧是它生成的示例仪表盘，等比缩小后上下补边成 3:2，未裁切",
+        "previewCreditEn": "Preview: the official interface image in the GitHub README, a task on the left and the sample dashboard it shows on the right, scaled down and padded top and bottom to 3:2, not cropped"
+      }
+    },
+    {
+      "id": "gemini-workspace-agent",
+      "slug": "gemini-workspace-agent",
+      "title": "Workspace 里的 Gemini agent：跨应用把事做完，对外动作先等你批准",
+      "titleEn": "Gemini agent in Workspace: it works across apps, and external actions wait for your approval",
+      "kind": "tool",
+      "hook": "跨邮件、文档和表格把事交给 Gemini，对外发送先等你批准。",
+      "hookEn": "Hand Gemini a job across Gmail, Docs, and Sheets, and approve anything it sends outside.",
+      "summary": "2026 年 12 月 9 日，Google Workspace 博客介绍了装在 Workspace 应用里的 Gemini agent，以及叫 minis 的专门助手。博客写你给的是目标，不是一步步指令，它在 Gmail、Chat、Docs、Sheets、Slides、Drive 之间做多步工作。Gmail 和 Chat 用来交接和确认，对外动作发出去之前要你批准。博客举的例子包括：从 AI Inbox 一键把多步工作交给 Gemini，把一个月的供应商邮件收成表格，把两周的项目邮件收成幻灯片，以及起草对外会议邮件、等你点批准再发出、再跟踪回复。minis 分两种。个人的 Gemini agent 和个人 mini 用你自己的 Workspace 身份，不能在你明确批准前对外发信。团队 mini 有自己的 Workspace 账号、地址（博客写的形式是 name@agents.yourcompany.com）、Drive、日历和一台云端电脑，一开始看不到你的私人数据，要像新同事一样把指定文件夹、邮件或 Chat 空间分给它。博客写团队 mini 开始预览，个人 mini 以及在 Chat、Docs 和邮件里的多人协作会在随后几周分批出现。谁能用，博客的原句是：即日起向新的自助客户逐步开放，Business Standard 和 Business Plus 能在 Workspace 应用里和独立的网页、移动端 Gemini agent 里用；Business Starter 只有独立的网页和移动端。已有的 Business 和 Enterprise 客户在随后几周分批开放，或从 Plus 方案起加入 Gemini Beta。这次不包括 Enterprise Starter、Workspace for Education 和个人 Google One。这不是库里那条 Gmail AI Inbox。那一条是收件箱左侧的待办和话题栏；这一条是博客写的、可以从那一栏把整件事交出去的跨应用执行，两者的方案和状态也不要合成一句。本库没有登录 Google，没有把任何邮件交给 Gemini。",
+      "summaryEn": "On 9 December 2026 the Google Workspace blog introduced a Gemini agent inside Workspace apps, and specialized agents it calls minis. The blog says you give an objective rather than step-by-step instructions, and it does multi-step work across Gmail, Chat, Docs, Sheets, Slides, and Drive. Gmail and Chat are where you hand work over and confirm it, and external actions wait for your approval before they go out. The blog’s examples include handing multi-step work to Gemini in one click from AI Inbox, turning a month of vendor email into a spreadsheet, turning two weeks of project threads into slides, and drafting an external meeting email that waits for you to click approve before it is sent, then tracking the replies. Minis come in two kinds. Your Gemini agent and personal minis use your own Workspace identity and cannot send external mail without your explicit approval. A team mini gets its own Workspace account, an address (the blog’s form is name@agents.yourcompany.com), Drive, Calendar, and a cloud computer. It starts with no access to your private data, and you share specific folders, threads, or a Chat space the way you would onboard a new teammate. The blog says team minis are starting in preview, and that personal minis and multi-user collaboration in Chat, Docs, and email follow in waves over the coming weeks. Who can use it, in the blog’s own sentence: from that day, a gradual rollout to new self-service customers. Business Standard and Business Plus get it inside Workspace apps and in the standalone Gemini agent on web and mobile. Business Starter gets only the standalone agent on web and mobile. Existing Business and Enterprise customers phase in over the coming weeks, or can join the Gemini Beta program starting with Plus plans. This rollout excludes Enterprise Starter, Workspace for Education, and personal Google One accounts. This is not the Gmail AI Inbox entry already in the library. That entry is the left-hand column of to-dos and topics. This entry is the cross-app execution the blog describes, including handing a whole job off from that column. The plan lists and the status lines are not merged into one sentence. This library did not sign in to Google and did not hand any mail to Gemini.",
+      "categories": [
+        "productivity",
+        "automation",
+        "multi-agent"
+      ],
+      "role": "跨应用助手",
+      "sourceUrl": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+      "secondaryUrls": [
+        "https://support.google.com/mail/answer/16845247?hl=en"
+      ],
+      "previewImage": "/previews/gemini-workspace-agent.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "intermediate",
+      "featured": false,
+      "hasMultiAgent": true,
+      "hasRoutine": true,
+      "hasSkill": true,
+      "requiresApproval": true,
+      "approvalBoundary": "对外发信、发出日历邀请，或让团队 mini 看到某个文件夹之前，先在确认步骤上点头。本库没有代为登录或批准。",
+      "approvalBoundaryEn": "Before it sends mail outside, sends a calendar invite, or a team mini is shown a folder, approve that step. This library did not sign in or approve anything.",
+      "connectors": [
+        "Gmail",
+        "Google Docs",
+        "Google Sheets",
+        "Google Slides",
+        "Google Drive",
+        "Google Chat",
+        "MCP"
+      ],
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-12T12:45:00Z",
+      "qualityNote": "收录理由：邮件、文档、表格和幻灯片还是分开点的时候，这篇博客写 Gemini 可以按一个目标跨这些应用做完，对外发出去之前停下来等你批准。团队 mini 有自己的账号，一开始看不到你的私人邮件。边界：新的自助客户里，Business Starter 只有独立的网页和移动端，应用内的 agent 博客写给 Standard 和 Plus。已有客户是随后几周，教育版、Enterprise Starter 和个人 Google One 这次不包括。个人 mini 还没在这篇里写成已经开放。这不是库里的 Gmail AI Inbox 左栏。管理台配图下半部分还有 Google Antigravity，正文没有写这一节，不记成这个 agent 的功能。本库没有登录，没有把邮件交给 Gemini，也没有打开管理台。",
+      "qualityNoteEn": "Why listed: while mail, documents, spreadsheets, and slides are still separate places to click, this blog says Gemini can finish a job across those apps from one objective, and stop for your approval before anything goes outside. A team mini has its own account and starts without your private mail. Limits: among new self-service customers, Business Starter gets only the standalone web and mobile agent; the in-app agent is written for Standard and Plus. Existing customers come over the following weeks. Education, Enterprise Starter, and personal Google One are excluded from this rollout. Personal minis are not described as already available in this post. This is not the Gmail AI Inbox column already in the library. The lower half of the admin-console figure also shows Google Antigravity, which the article text does not describe, so it is not recorded as a feature of this agent. This library did not sign in, did not hand mail to Gemini, and did not open the admin console.",
+      "verifyLog": "2026-12-12 晚间（Asia/Shanghai）：博客 https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace curl HTTP 200。页面可见日期 December 9, 2026。meta track-metadata-page_first_published 与 page_last_published 均为 2026-12-09 17:12:00。JSON-LD datePublished 2026-12-09。publishedAt 用 2026-12-09。作者栏是 Yulie Kwon Kim 与 Chandu Thota。正文写 optimized for Gemini 4 Neon，并写 Gmail、Google Chat、Docs、Sheets、Slides、Drive，以及经 MCP 连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack。AI Inbox 段写 one click has Gemini pull the latest timeline from Drive and stage a contextual reply，以及把供应商邮件收成 Sheets、把项目线程收成 Slides。会议例子写 pauses at a clear confirmation gate，review the draft and click approve。minis 段写 personal boundary cannot send external communications without explicit approval；team mini 地址形式 name@agents.yourcompany.com，starts with zero access。Rollout 原句：gradually rolling out to new self-service customers on Google Workspace Business Standard and Business Plus plans (inside Workspace apps and the standalone Gemini agent on web and mobile), and to customers on Business Starter plans (standalone Gemini agent on web and mobile only). Existing customers on eligible Business and Enterprise plans will phase in over the coming weeks, or can join the Gemini Beta program starting with Plus plans. Excludes Enterprise Starter, Google Workspace for Education, and personal Google One accounts. Team minis are starting to roll out in preview; personal minis and multi-user collaboration follow in waves. 管理台地址写的是 gemini.admin.google.com，该站这次没有打开。企业创建团队 mini 默认关闭这句在正文里。配图：视频海报 01_Start_on_tasks 和 02_Schedule_meetings 打开后是标题卡，不是界面。OG 图是四色星形和 Workspace 图标，不是界面。采用正文里的静态图 Admin_console_for_Gemini.max-2200x2200.png（HTTP 200，PNG 2200×1303）。图上有 Welcome to Gemini, Frank、Acme Inc.、enterprise.gemini.google.com，下半是 Get started with Google Antigravity。正文检索 Antigravity 无匹配，所以不把这一节写进功能。预览把该图等比缩到 1200×711，上下用原图边缘像素补到 1200×800 WebP，未裁切，未加字。图中的 Frank 和 Acme 是这张官方配图里的名字。去重：main 1d9a250 已有 gmail-ai-inbox（帮助中心 16845247，publishedAt 2026-12-02），没有本篇博客 URL，也没有 gemini-workspace-agent。95 个打开的 PR 头没有这篇 URL 或这条 id。两条的差别写在正文：AI Inbox 是左栏待办和话题；这一条是跨应用执行，博客写可以从 AI Inbox 一键把多步工作交出去。未做：没有登录 Google，没有打开 gemini.admin.google.com，没有批准任何对外邮件，没有创建 mini。",
+      "verifyLogEn": "2026-12-12 evening (Asia/Shanghai): blog https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace curl HTTP 200. The visible date is December 9, 2026. Meta track-metadata-page_first_published and page_last_published are both 2026-12-09 17:12:00. JSON-LD datePublished is 2026-12-09. publishedAt uses 2026-12-09. The byline is Yulie Kwon Kim and Chandu Thota. The body says optimized for Gemini 4 Neon, and names Gmail, Google Chat, Docs, Sheets, Slides, Drive, plus MCP connections to Jira, Microsoft 365, Salesforce, ServiceNow, and Slack. The AI Inbox passage says one click has Gemini pull the latest timeline from Drive and stage a contextual reply, and gives the vendor-mail-to-Sheets and project-threads-to-Slides examples. The meeting example says it pauses at a clear confirmation gate, and you review the draft and click approve. The minis passage says a personal boundary cannot send external communications without explicit approval; a team mini address has the form name@agents.yourcompany.com and starts with zero access. Rollout, in the page’s words: gradually rolling out to new self-service customers on Google Workspace Business Standard and Business Plus plans (inside Workspace apps and the standalone Gemini agent on web and mobile), and to customers on Business Starter plans (standalone Gemini agent on web and mobile only). Existing customers on eligible Business and Enterprise plans will phase in over the coming weeks, or can join the Gemini Beta program starting with Plus plans. Excludes Enterprise Starter, Google Workspace for Education, and personal Google One accounts. Team minis are starting to roll out in preview; personal minis and multi-user collaboration follow in waves. The admin URL in the text is gemini.admin.google.com, which was not opened. The sentence that creating team minis is off by default for enterprise is in the body. Figures: the video posters 01_Start_on_tasks and 02_Schedule_meetings opened as title cards, not a product UI. The OG image is the four-color spark and Workspace icons, not a UI. The still used is Admin_console_for_Gemini.max-2200x2200.png from the article (HTTP 200, PNG 2200×1303). It shows Welcome to Gemini, Frank, Acme Inc., enterprise.gemini.google.com, and a lower section Get started with Google Antigravity. A search of the article text found no Antigravity, so that section is not written up as a feature. The preview scales the figure to 1200×711 and pads it to 1200×800 WebP with the image’s own edge pixels; nothing cropped, no text added. Frank and Acme are names inside that official figure. Dedupe: main 1d9a250 already has gmail-ai-inbox (help center 16845247, publishedAt 2026-12-02) and does not have this blog URL or gemini-workspace-agent. The heads of all 95 open PRs do not have this URL or this id. The difference is in the entry: AI Inbox is the left-hand column of to-dos and topics; this entry is cross-app execution, and the blog says multi-step work can be handed off from AI Inbox in one click. Not done: no Google sign-in, gemini.admin.google.com was not opened, no external mail was approved, and no mini was created.",
+      "landing": {
+        "what": "Workspace 里按一个目标跨应用做完事情的 Gemini，加上可以单独干活或给团队用的 minis。它和库里那条 Gmail AI Inbox 不是同一张卡。AI Inbox 是收件箱左侧的待办和话题；这篇博客写的是可以从那一栏把整件事交出去，并在文档、表格、幻灯片和云端硬盘之间做完，对外发出去之前停下来。",
+        "whatEn": "A Gemini that finishes a Workspace job across apps from one objective, plus minis that can work privately or with a team. It is not the same card as the Gmail AI Inbox entry in this library. AI Inbox is the left-hand column of to-dos and topics. This blog describes handing a whole job off from that column and finishing it across documents, spreadsheets, slides, and Drive, stopping before anything is sent outside.",
+        "contrast": {
+          "caption": "左列是库里已有的 Gmail AI Inbox，依据帮助中心和 12 月 2 日那篇博客。右列只写 12 月 9 日这一篇。",
+          "captionEn": "Left: the Gmail AI Inbox entry already in the library, from the help center and the December 2 blog. Right: only this December 9 post.",
+          "leftLabel": "已收录的 AI Inbox",
+          "leftLabelEn": "AI Inbox already listed",
+          "rightLabel": "12 月 9 日的 agent",
+          "rightLabelEn": "The December 9 agent",
+          "rows": [
+            {
+              "aspect": "做什么",
+              "aspectEn": "What it does",
+              "left": "Gmail 左侧一栏，汇总待办和要跟上的话题。",
+              "leftEn": "A column on the left of Gmail for suggested to-dos and topics to catch up on.",
+              "right": "按一个目标跨 Gmail、文档、表格、幻灯片和云端硬盘做多步工作，对外动作先等批准。",
+              "rightEn": "Multi-step work across Gmail, Docs, Sheets, Slides, and Drive from one objective, with approval before external actions."
+            },
+            {
+              "aspect": "谁能用",
+              "aspectEn": "Who can use it",
+              "left": "帮助中心、方案页和 12 月 2 日博客不是同一句，那条卡里分开写着。",
+              "leftEn": "The help center, the plans page, and the December 2 blog are not the same sentence. That card keeps them separate.",
+              "right": "这篇写新客户的 Standard 和 Plus 含应用内，Starter 只有独立网页和移动端；教育版、Enterprise Starter 和个人 Google One 这次不包括。",
+              "rightEn": "This post says new Standard and Plus customers get it inside the apps, Starter gets only the standalone web and mobile agent, and Education, Enterprise Starter, and personal Google One are excluded this time."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "title": "先读 12 月 9 日这篇，再看自己的方案",
+            "titleEn": "Read the December 9 post, then look at your own plan",
+            "body": "应用里能不能看见 agent，博客按新客户的 Business Standard、Plus 和 Starter 分开写。已有客户是随后几周或 Beta。不要用库里 AI Inbox 那条的方案名单代替这一篇。",
+            "bodyEn": "Whether the agent shows up inside the apps is split in the blog across new Business Standard, Plus, and Starter customers. Existing customers are the following weeks or the beta. Do not reuse the plan list from the AI Inbox entry in place of this post.",
+            "links": [
+              {
+                "href": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+                "label": "12 月 9 日 Workspace 博客",
+                "labelEn": "December 9 Workspace blog"
+              }
+            ]
+          },
+          {
+            "title": "把它和 AI Inbox 看成两件事",
+            "titleEn": "Treat it as separate from AI Inbox",
+            "body": "帮助中心写的 AI Inbox 仍是左侧的待办和话题。这篇博客写的新动作，是从那一栏把多步工作交给 Gemini。先确认你的账号里实际出现的是哪一个入口。",
+            "bodyEn": "The help center’s AI Inbox is still the left-hand to-dos and topics. The new action in this blog is handing multi-step work from that column to Gemini. Check which entry your own account actually shows.",
+            "links": [
+              {
+                "href": "https://support.google.com/mail/answer/16845247?hl=en",
+                "label": "Gmail 帮助：AI Inbox",
+                "labelEn": "Gmail Help: AI Inbox"
+              }
+            ]
+          },
+          {
+            "title": "对外发送之前看确认，团队 mini 从零权限开始",
+            "titleEn": "Check the confirmation before anything is sent, and start a team mini with no access",
+            "body": "博客写对外邮件和日历邀请会停在确认。团队 mini 有自己的账号，你再把需要的文件夹或 Chat 空间分给它。企业里创建团队 mini 默认关闭，要管理员打开。本库没有登录，也没有创建。",
+            "bodyEn": "The blog says external mail and calendar invites stop at a confirmation. A team mini has its own account, and you then share the folders or Chat space it needs. Creating team minis is off by default for enterprise until an admin turns it on. This library did not sign in or create one.",
+            "links": [
+              {
+                "href": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+                "label": "博客：批准和 minis",
+                "labelEn": "Blog: approval and minis"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "Business Starter 在这篇里只有独立的网页和移动端 agent，没有写进应用内。Enterprise Starter、Workspace 教育版和个人 Google One 这次不包括。",
+            "textEn": "In this post, Business Starter gets only the standalone web and mobile agent, not the in-app one. Enterprise Starter, Workspace for Education, and personal Google One are excluded from this rollout."
+          },
+          {
+            "text": "个人 mini 和团队 mini 在 Chat、文档、邮件里的多人协作，博客写的是随后几周。现在写成已经开始预览的是团队 mini。",
+            "textEn": "Personal minis, and multi-user collaboration for team minis in Chat, Docs, and email, are described as the following weeks. What the post says is starting in preview now is team minis."
+          },
+          {
+            "text": "配图下半是 Google Antigravity 的设置项。正文没有 Antigravity 这几个字，本条不把它写成 Gemini agent 的功能。图上的 Frank 和 Acme 是官方示例。",
+            "textEn": "The lower half of the figure is Google Antigravity setup. The article text does not contain Antigravity, so this entry does not record it as a Gemini agent feature. Frank and Acme in the figure are the official sample."
+          },
+          {
+            "text": "本库没有登录任何 Google 账号，没有打开管理台，没有把邮件交给 Gemini，也没有点过批准。",
+            "textEn": "This library did not sign in to any Google account, did not open the admin console, did not hand mail to Gemini, and did not click approve."
+          }
+        ],
+        "previewCredit": "预览：这篇博客里的 Gemini 管理台配图，等比缩小后上下补边成 3:2，未裁切。图的下半还有 Antigravity，正文没有写，不记成功能",
+        "previewCreditEn": "Preview: the Gemini admin-console figure in this blog, scaled down and padded top and bottom to 3:2, not cropped. The lower half also shows Antigravity, which the article text does not describe and which is not recorded as a feature"
+      }
+    },
+    {
+      "id": "fudge",
+      "slug": "fudge",
+      "title": "Fudge：问清你要做什么，再把量好的字体、颜色和间距交给 AI",
+      "titleEn": "Fudge: it asks what you are making, then hands measured type, color, and spacing to your AI",
+      "kind": "tool",
+      "hook": "问清你要做什么，再把真实网站上量好的字体和间距交给 AI。",
+      "hookEn": "It asks what you are making, then hands measured type and spacing to your AI.",
+      "summary": "Fudge 把设计参考收成一套能交给 AI 的测量结果。官网写：你告诉它要做什么，它找合适的真实网站，做成 moodboard，再把字体、颜色、间距、版面和动效量出来给你的 AI。定价页写库里当时有 13,848 张截图、来自 2,333 个网站；同一页的筛选示意里另有一个 13,449，浏览页这次也画出了截图和搜索框，但那个小数字没有从页面结构里读出来，所以不跟 13,848 合成一个数。找参考和保存是免费的，收藏数量不限，不需要信用卡。免费账号的 AI 每个月有 15 次请求，自己动手保存不算进这 15 次。付费按请求量分档：常见问题写独自使用时 Solo 是每月 1,000 次，Pro 是 5,000 次，Studio 是 15,000 次；两人起每人减 20%，请求并进共享额度；Lifetime 一次付清、每月 15,000 次，总共限 100 人。页面默认停在每年付、5,000 次这一档，显示每月 41 美元，每年收取 490 美元、少 98 美元。结构化数据里的标价是 Solo 19、Pro 49、Studio 99、Team 78、Lifetime 399 美元，没有写清是按月还是按年，所以不把 49 和页面上的 41 收成一个价。接入的工具，定价页写 Claude、ChatGPT、Claude Code、Codex、Cursor、Gemini CLI，以及别的支持 MCP 的工具。安装命令写的是 npx -y @withfudge/design@latest setup。用扩展抓下来的页面会进入公共库；邮箱、电话和卡号会先藏起来，姓名不会自动藏。本库没有注册，没有保存收藏，没有安装扩展，也没有运行那条命令。",
+      "summaryEn": "Fudge turns design references into measurements an AI can use. The site says you tell it what you are making, it finds real websites that fit, builds a moodboard, and measures fonts, colors, spacing, layout, and motion for your AI. The pricing page said the library then held 13,848 screenshots from 2,333 sites. A filter illustration on the same page shows a different figure, 13,449, and the browse page this time also drew screenshots and a search box, but that small number was not read out of the page structure, so it is not merged with 13,848. Finding and saving references is free, with as many collections as you like and no card. A free account’s AI gets 15 requests a month, and saving something yourself does not count toward those 15. Paid tiers follow request volume. The FAQ says that working alone, Solo is 1,000 requests a month, Pro is 5,000, and Studio is 15,000. From two members, each person is 20% off and their requests are added to a shared pool. Lifetime is pay once, 15,000 requests a month, limited to 100 people in total. The page opens on the yearly, 5,000-request choice and shows $41 a month, $490 billed yearly, save $98. The structured-data prices are Solo 19, Pro 49, Studio 99, Team 78, and Lifetime 399 US dollars, without a billing period on the offer, so 49 and the $41 on the page are not merged into one price. The tools named on the pricing page are Claude, ChatGPT, Claude Code, Codex, Cursor, Gemini CLI, and any other tool that supports MCP. The install command printed there is npx -y @withfudge/design@latest setup. A page you capture joins the public library. Email addresses, phone numbers, and card numbers are hidden first; names are not hidden automatically. This library did not create an account, did not save a collection, did not install the extension, and did not run that command.",
+      "categories": [
+        "design"
+      ],
+      "role": "设计参考",
+      "sourceUrl": "https://withfudge.com/",
+      "secondaryUrls": [
+        "https://withfudge.com/pricing",
+        "https://app.fudge.design/",
+        "https://news.ycombinator.com/item?id=50859515",
+        "https://chromewebstore.google.com/detail/fudge-capture-design-insp/lklcifanokbdbllonclebeohlgkdpflb?hl=en"
+      ],
+      "previewImage": "/previews/fudge.webp",
+      "sourceType": "official-launch",
+      "language": "zh",
+      "difficulty": "starter",
+      "featured": false,
+      "hasMultiAgent": false,
+      "hasRoutine": false,
+      "hasSkill": false,
+      "requiresApproval": true,
+      "approvalBoundary": "用扩展抓一个页面之前，先知道它会进入公共库。把 MCP 接到编程助手之前，先看每个月的请求额度。本库没有代为抓取或安装。",
+      "approvalBoundaryEn": "Before the extension captures a page, know that the capture joins the public library. Before you connect MCP to a coding agent, read the monthly request allowance. This library did not capture a page or install it.",
+      "connectors": [
+        "Claude",
+        "ChatGPT",
+        "Cursor",
+        "MCP"
+      ],
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-12T12:45:00Z",
+      "qualityNote": "收录理由：做网页时，AI 常常只有一句“做得像某某”，没有量过的字体、颜色和间距。Fudge 把真实网站的这些数交给助手。找和存是免费的，不需要信用卡；助手每个月有 15 次免费请求。边界：默认显示的每年 41 美元，和结构化数据里的 19、49、99、78、399 美元不是同一套句子，不合成一个价。抓来的页面会公开，姓名不会自动打码。npm 上的包 6 月就有了，公开的 Show HN 在 12 月 11 日，publishedAt 用后面这一天。这不是画布，也不是库里的 kalka 或 openpencil。本库没有注册，没有保存收藏，没有安装扩展，没有运行安装命令，也没有付费。",
+      "qualityNoteEn": "Why listed: when an AI builds a page it often only has “make it like that one,” without measured type, color, and spacing. Fudge hands the agent those numbers from real sites. Finding and saving is free and needs no card; the agent gets 15 free requests a month. Limits: the $41 a month shown for yearly billing and the 19, 49, 99, 78, and 399 dollar amounts in the structured data are not the same sentence, and they are not merged into one price. A captured page becomes public, and names are not masked automatically. The npm package existed in June; the public Show HN is December 11, and publishedAt uses the later date. This is not a design canvas, and it is not the kalka or openpencil entry already in the library. This library did not create an account, did not save a collection, did not install the extension, did not run the setup command, and did not pay.",
+      "verifyLog": "2026-12-12 晚间（Asia/Shanghai）：https://withfudge.com/ curl HTTP 200，标题 Fudge: The design research, done for you. 描述写 finds real websites，measures fonts, colours, spacing, layout and motion。正文有 2,333 sites crowdsourced by members。OG 图 https://storage.fontofweb.com/collage_fow.jpeg HTTP 200，JPEG 500×640，是竖向拼贴，没有用作预览。https://withfudge.com/pricing HTTP 200，标题 Fudge Pricing — Solo, Pro, Studio and Team Plans。可见默认档 data-plan=pro，5,000 requests 为按下，Yearly 为按下，金额 $41 / month，$490 billed yearly, save $98，按钮文案 Subscribe, $41 a month，且带 disabled，旁边有 Loading your plan。FAQ：Finding and saving references is free, with as many collections as you like and no card；AI 每月 15 次；Solo 1,000、Pro 5,000、Studio 15,000；from 2 members each one is 20% off；Lifetime 15,000 a month，limited to 100 people；取消后收藏还在，AI 回到 15 次；付款不退。抓取会进入公共库，邮箱、电话、卡号会藏，姓名不自动藏。JSON-LD Offer 价格 USD：Solo 19、Pro 49、Studio 99、Team 78、Lifetime 399，offer 上没有 billing period。定价页还写 13,848 screenshots from 2,333 sites，筛选示意里另有 13,449。这两个数和 13,848 同时留在这里，不取平均。https://app.fudge.design/ curl HTTP 200，HTML 很短。无头 Chrome 打开后，未登录就能看到网站截图网格、搜索框和 Sign in。截图角落的计数没有从 DOM 读出，不写进正文。Chrome 扩展链接在官网：chromewebstore.google.com/detail/fudge-capture-design-insp/lklcifanokbdbllonclebeohlgkdpflb ，扩展页没有打开，也没有安装。registry.npmjs.org/@withfudge/design HTTP 200，latest 2.0.10，license UNLICENSED，time.created 2026-06-30T14:14:32.473Z，time.modified 2026-10-19T17:15:47.375Z。没有运行 npx。Show HN https://news.ycombinator.com/item?id=50859515 HTTP 200。Firebase item 50859515：by sim04ful，time 1797024475 即 2026-12-11T21:27:55Z，title Show HN: Fudge Researcher – interviews you, then builds moodboards，url https://withfudge.com/ ，当时 score 1、descendants 0，text 为空。publishedAt 用 2026-12-11。npm 创建早于这一天，写在本段，不改 publishedAt。预览是无头 Chrome 打开 https://withfudge.com/ 的窗口，1200×800 PNG 直接存成 WebP，未裁切，未加字。去重：main 1d9a250 与 95 个打开的 PR 头没有 withfudge、fudge.design 或 fudge。未做：没有注册，没有登录，没有保存收藏，没有点订阅（按钮在抓到的 HTML 里是禁用的），没有安装扩展，没有运行 npx。",
+      "verifyLogEn": "2026-12-12 evening (Asia/Shanghai): https://withfudge.com/ curl HTTP 200, title Fudge: The design research, done for you. The description says it finds real websites and measures fonts, colours, spacing, layout, and motion. The body includes 2,333 sites crowdsourced by members. OG image https://storage.fontofweb.com/collage_fow.jpeg HTTP 200, JPEG 500×640, a portrait collage, not used as the preview. https://withfudge.com/pricing HTTP 200, title Fudge Pricing — Solo, Pro, Studio and Team Plans. The visible default is data-plan=pro, with 5,000 requests pressed and Yearly pressed, the amount $41 / month, $490 billed yearly, save $98, button text Subscribe, $41 a month, and the button is disabled next to Loading your plan. FAQ: Finding and saving references is free, with as many collections as you like and no card; the AI gets 15 requests a month; Solo 1,000, Pro 5,000, Studio 15,000; from 2 members each one is 20% off; Lifetime is 15,000 a month, limited to 100 people; after cancel, collections remain and the AI returns to 15; payments are not refunded. Captures join the public library; email, phone, and card numbers are hidden; names are not hidden automatically. JSON-LD Offer prices in USD: Solo 19, Pro 49, Studio 99, Team 78, Lifetime 399, with no billing period on the offer. The pricing page also says 13,848 screenshots from 2,333 sites, and a filter illustration shows 13,449. Both stay here and are not averaged. https://app.fudge.design/ curl HTTP 200 with a short HTML shell. Headless Chrome then showed a grid of website screenshots, a search box, and Sign in without an account. The count painted in the corner of that capture was not read from the DOM and is not copied into the entry. The Chrome extension link on the site is chromewebstore.google.com/detail/fudge-capture-design-insp/lklcifanokbdbllonclebeohlgkdpflb. That store page was not opened and the extension was not installed. registry.npmjs.org/@withfudge/design HTTP 200, latest 2.0.10, license UNLICENSED, time.created 2026-06-30T14:14:32.473Z, time.modified 2026-10-19T17:15:47.375Z. npx was not run. Show HN https://news.ycombinator.com/item?id=50859515 HTTP 200. Firebase item 50859515: by sim04ful, time 1797024475 which is 2026-12-11T21:27:55Z, title Show HN: Fudge Researcher – interviews you, then builds moodboards, url https://withfudge.com/, score 1 and descendants 0 at the check, text empty. publishedAt is 2026-12-11. The npm package was created earlier; that is recorded here and does not change publishedAt. The preview is a headless Chrome window of https://withfudge.com/, a 1200×800 PNG saved as WebP, nothing cropped, no text added. Dedupe: main 1d9a250 and the heads of all 95 open PRs do not contain withfudge, fudge.design, or fudge. Not done: no account, no sign-in, no saved collection, subscribe was not clicked (the button in the fetched HTML is disabled), the extension was not installed, and npx was not run.",
+      "landing": {
+        "what": "一套给 AI 用的网站测量，不是另一个画布。你说要做什么样的页面，它从已经上线的网站里找参考，把字体字号、颜色角色、段落间距和动效记下来，再交给 Claude、ChatGPT 或编程助手。库里的 kalka 和 openpencil 是在画布上改设计；Fudge 不打开画布。",
+        "whatEn": "Measurements of real websites for an AI, not another canvas. You say what kind of page you are making, it finds references among sites that are already live, records type size, color roles, spacing, and motion, and hands those to Claude, ChatGPT, or a coding agent. The kalka and openpencil entries in this library are canvases you edit. Fudge does not open a canvas.",
+        "steps": [
+          {
+            "title": "先在官网和定价页看免费能做什么",
+            "titleEn": "Read the site and the pricing page for what is free",
+            "body": "找参考和保存不收费，也不要信用卡。助手每个月 15 次请求，自己保存不算次数。付费档的请求量和页面上的 41 美元，跟结构化数据里的另一组美元数字不是同一句，两套都留着。",
+            "bodyEn": "Finding and saving references is free and needs no card. The agent gets 15 requests a month, and saving something yourself does not count. The paid request sizes and the $41 on the page are not the same sentence as the other dollar amounts in the structured data. Both stay.",
+            "links": [
+              {
+                "href": "https://withfudge.com/",
+                "label": "Fudge 首页",
+                "labelEn": "Fudge homepage"
+              },
+              {
+                "href": "https://withfudge.com/pricing",
+                "label": "定价页",
+                "labelEn": "Pricing page"
+              }
+            ]
+          },
+          {
+            "title": "浏览页可以先看，保存要账号",
+            "titleEn": "The browse page can be opened first; saving needs an account",
+            "body": "app.fudge.design 在未登录时画出了截图和搜索框，角上有 Sign in。定价页写保存和收藏属于免费账号。本库没有注册，也没有把任何一张图存进收藏。",
+            "bodyEn": "app.fudge.design drew screenshots and a search box while signed out, with Sign in in the corner. The pricing page says saving and collections belong to a free account. This library did not create an account and did not save any image into a collection.",
+            "links": [
+              {
+                "href": "https://app.fudge.design/",
+                "label": "Fudge 浏览",
+                "labelEn": "Fudge browse"
+              }
+            ]
+          },
+          {
+            "title": "要交给编程助手时，用页面上的 MCP 命令",
+            "titleEn": "To hand it to a coding agent, use the MCP command on the page",
+            "body": "定价页写 Claude、ChatGPT、Claude Code、Codex、Cursor、Gemini CLI，以及别的 MCP 客户端。命令是 npx -y @withfudge/design@latest setup。npm 上这个包的许可证是 UNLICENSED，不是开源声明。本库没有运行。",
+            "bodyEn": "The pricing page names Claude, ChatGPT, Claude Code, Codex, Cursor, Gemini CLI, and other MCP clients. The command is npx -y @withfudge/design@latest setup. On npm that package’s license is UNLICENSED, which is not an open-source grant. This library did not run it.",
+            "links": [
+              {
+                "href": "https://withfudge.com/pricing",
+                "label": "定价页上的安装命令",
+                "labelEn": "The install command on the pricing page"
+              },
+              {
+                "href": "https://www.npmjs.com/package/@withfudge/design",
+                "label": "npm 上的 @withfudge/design",
+                "labelEn": "@withfudge/design on npm"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "用扩展抓到的页面会进入公共库。邮箱、电话和卡号会先藏起来，姓名不会自动藏。收藏本身不公开，除非你把链接分出去。",
+            "textEn": "A page the extension captures joins the public library. Email addresses, phone numbers, and card numbers are hidden first. Names are not hidden automatically. The collection itself stays private unless you share the link."
+          },
+          {
+            "text": "页面默认的每年 41 美元，和结构化数据里的 Solo 19、Pro 49、Studio 99、Team 78、Lifetime 399 美元，没有写成同一句。订阅按钮在抓到的页面上是禁用的，本库没有付款。",
+            "textEn": "The $41 a month shown for yearly billing and the structured-data amounts Solo 19, Pro 49, Studio 99, Team 78, and Lifetime 399 dollars are not written as one sentence. The subscribe button on the fetched page is disabled, and this library did not pay."
+          },
+          {
+            "text": "这不是开源画布。npm 包标明 UNLICENSED。库里的 kalka 和 openpencil 是另一类工具。",
+            "textEn": "This is not an open-source canvas. The npm package is marked UNLICENSED. The kalka and openpencil entries in the library are a different kind of tool."
+          },
+          {
+            "text": "本库没有注册，没有登录，没有保存收藏，没有安装 Chrome 扩展，没有运行 npx，也没有把测量结果送进任何设计工具。",
+            "textEn": "This library did not create an account, did not sign in, did not save a collection, did not install the Chrome extension, did not run npx, and did not send the measurements into any design tool."
+          }
+        ],
+        "previewCredit": "预览：Fudge 首页打开后的窗口，能看到它收集的网站和交给 AI 的入口，1200×800，未加字",
+        "previewCreditEn": "Preview: a window of the Fudge homepage after it opened, showing sites it collects and the handoff to an AI, 1200×800, no text added"
+      }
+    },
+    {
       "id": "gmail-ai-inbox",
       "slug": "gmail-ai-inbox",
       "title": "Gmail AI Inbox：左侧汇总待办和要跟上的话题",
@@ -12530,10 +12945,10 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-07T01:07:08Z",
+    "updatedAt": "2026-12-12T12:45:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.83",
-    "count": 224,
+    "version": "1.4.84",
+    "count": 227,
     "sourcesCrawled": [
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
@@ -12882,7 +13297,27 @@
       "https://registry.npmjs.org/uikits-md",
       "https://registry.npmjs.org/uikits-md-mcp",
       "https://dev.to/uikitstech/why-ai-coding-agents-ship-generic-uis-and-how-we-built-84-open-source-ui-skill-packs-mcp--550h",
-      "https://news.ycombinator.com/item?id=50770664"
+      "https://news.ycombinator.com/item?id=50770664",
+      "https://lobsterai.youdao.com/",
+      "https://github.com/netease-youdao/LobsterAI",
+      "https://github.com/netease-youdao/LobsterAI/releases/tag/2026.12.11",
+      "https://github.com/netease-youdao/LobsterAI/releases/tag/2026.12.9",
+      "https://c.youdao.com/dict/hardware/lobsterai/m-download.html",
+      "https://apps.apple.com/cn/app/lobsterai/id6812988856",
+      "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+      "https://withfudge.com/",
+      "https://withfudge.com/pricing",
+      "https://app.fudge.design/",
+      "https://news.ycombinator.com/item?id=50859515",
+      "https://chromewebstore.google.com/detail/fudge-capture-design-insp/lklcifanokbdbllonclebeohlgkdpflb?hl=en",
+      "https://raw.githubusercontent.com/netease-youdao/LobsterAI/main/docs/res/screenshots/hero-en.png",
+      "https://storage.googleapis.com/gweb-cloudblog-publish/images/Admin_console_for_Gemini.max-2200x2200.png",
+      "https://registry.npmjs.org/@withfudge/design",
+      "https://github.com/Arnob1998/Kavero-Studio",
+      "https://www.kavero.studio/",
+      "https://news.ycombinator.com/item?id=50858219",
+      "https://getopposable.com/",
+      "https://news.ycombinator.com/item?id=50854589"
     ]
   }
 }
