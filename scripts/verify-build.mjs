@@ -1,5 +1,6 @@
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { LOG_PATTERN, SUMMARY_LOG_PATTERN } from "./quality-note-rules.mjs";
 
 const dataset = JSON.parse(await readFile(new URL("../data/cases.json", import.meta.url), "utf8"));
@@ -30,7 +31,10 @@ const requiredPages = [
   "changelog/index.html",
   "search/index.html",
   "search-index.json",
-  "search-terms.json",
+  "search-worker.js",
+  "pagefind/pagefind.js",
+  "pagefind/pagefind-worker.js",
+  "pagefind/pagefind-entry.json",
   "favorites/index.html",
   "data.json",
   "html-items.json",
@@ -650,10 +654,34 @@ if (new Set(actualKeys).size !== actualKeys.length || actualKeys.length !== expe
 }
 const sectionIds = ["learn", "tools", "design", "models", "prompts"];
 const searchPage = await readFile(new URL("../dist/search/index.html", import.meta.url), "utf8");
-const searchIndex = JSON.parse(await readFile(new URL("../dist/search-index.json", import.meta.url), "utf8"));
-const terms = JSON.parse(await readFile(new URL("../dist/search-terms.json", import.meta.url), "utf8"));
+const cardJson = await readFile(new URL("../dist/search-index.json", import.meta.url), "utf8");
+const searchIndex = JSON.parse(cardJson);
+if (existsSync(new URL("../dist/search-terms.json", import.meta.url)) || searchPage.includes("search-terms.json")) {
+  throw new Error("Legacy full-text download is still present.");
+}
+const bundle = new URL("../dist/pagefind/", import.meta.url);
+const { cardHash, checksums } = JSON.parse(await readFile(new URL("../.astro/pagefind-checksums.json", import.meta.url), "utf8"));
+const { languages } = JSON.parse(await readFile(new URL("pagefind-entry.json", bundle), "utf8"));
+const files = (await readdir(bundle, { recursive: true, withFileTypes: true })).filter(file => file.isFile());
+const fragments = Object.keys(checksums).filter(path => path.startsWith("fragment/"));
+const chunks = Object.keys(checksums).filter(path => path.endsWith(".pf_index"));
+if (createHash("sha256").update(cardJson).digest("hex") !== cardHash ||
+    Object.keys(languages).length !== 1 || languages.zh?.page_count !== expectedKeys.length ||
+    !checksums[`pagefind.${languages.zh.hash}.pf_meta`] || !checksums[`wasm.${languages.zh.wasm ?? "unknown"}.pagefind`] ||
+    !chunks.length || fragments.length !== expectedKeys.length || Object.keys(checksums).length !== files.length ||
+    new Set(searchIndex.map(row => row.pf)).size !== expectedKeys.length ||
+    searchIndex.some(row => !checksums[`fragment/${row.pf}.pf_fragment`])) {
+  throw new Error("Pagefind bundle does not match the public directory.");
+}
+for (const [name, checksum] of Object.entries(checksums)) {
+  const bytes = await readFile(new URL(name, bundle));
+  if (!bytes.length || createHash("sha256").update(bytes).digest("hex") !== checksum) {
+    throw new Error("Damaged Pagefind file: " + name);
+  }
+}
+console.log("Pagefind verified: %d chunks, %d fragments, %d files.", chunks.length, fragments.length, files.length);
 const indexed = new Map(searchIndex.map(entry => [entry.key, entry]));
-if (searchIndex.length !== expectedKeys.length || indexed.size !== expectedKeys.length || Object.keys(terms).length !== expectedKeys.length ||
+if (searchIndex.length !== expectedKeys.length || indexed.size !== expectedKeys.length ||
     searchIndex.some((row, i) => row.key !== actualKeys[i])) {
   throw new Error("Search index duplicates or loses an entry.");
 }
@@ -662,7 +690,7 @@ const searchKeys = [...searchPage.matchAll(/ data-key="([^"]+)"/g)].map(match =>
 const favoriteKeys = [...searchPage.matchAll(/ data-fav-key="([^"]+)"/g)].map(match => match[1]);
 const bytes = Buffer.byteLength(searchPage);
 if (bytes >= 200_000 || searchPage.includes(" data-text=") || !searchPage.includes('data-index="/ai-up-lab/search-index.json"') ||
-    !searchPage.includes('data-terms="/ai-up-lab/search-terms.json"') ||
+    !searchPage.includes('data-worker="/ai-up-lab/search-worker.js"') ||
     JSON.stringify(searchKeys) !== JSON.stringify(firstPage) || JSON.stringify(favoriteKeys) !== JSON.stringify(firstPage)) {
   throw new Error(`Search HTML needs exactly the first 24 cards and favorite buttons, a separate index and less than 200 KB (got ${bytes} bytes).`);
 }
@@ -690,7 +718,7 @@ for (const [lib, path, list] of sources) {
         row.difficulty !== item.difficulty || row.stars !== item.stars || !!row.featured !== !!item.featured ||
         JSON.stringify(row.title) !== JSON.stringify(entry.title) || JSON.stringify(row.line) !== JSON.stringify(entry.summary) ||
         JSON.stringify(row.sections) !== JSON.stringify(entry.sections) || JSON.stringify(row.tasks) !== JSON.stringify(entry.tasks) ||
-        !row.kind.zh || !row.kind.en || typeof terms[entry.key] !== "string" || !row.host ||
+        !row.kind.zh || !row.kind.en || !row.host ||
         row.tasks.some(id => !taskIds.includes(id)) || new Set(row.tasks).size !== row.tasks.length ||
         (item.tasks?.length && (item.tasks.length !== row.tasks.length || item.tasks.some(id => !row.tasks.includes(id)))) ||
         (item.previewImage && !row.thumb?.endsWith(item.previewImage)) ||

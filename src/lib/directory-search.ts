@@ -1,7 +1,7 @@
 import type { SearchItem } from "../pages/search-index.json";
 import { withBase } from "./paths";
 
-type Indexed = SearchItem & { heading: string; keywords: string };
+type Indexed = SearchItem & { pf: string; heading: string };
 type Favorites = { __favorites?: { list(): string[] } };
 const english = () => document.documentElement.dataset.locale === "en";
 
@@ -21,11 +21,10 @@ async function loadJson<T>(path: string): Promise<T> {
 }
 
 async function loadIndex(path: string): Promise<Indexed[]> {
-  const items = await loadJson<SearchItem[]>(path);
+  const items = await loadJson<(SearchItem & { pf: string })[]>(path);
   return items.map(item => {
     const heading = `${item.title.zh} ${item.title.en}`.toLowerCase();
-    const keywords = [heading, item.line.zh, item.line.en].join(" ").toLowerCase();
-    return { ...item, heading, keywords, href: localPath(item.href), thumb: item.thumb && localPath(item.thumb) };
+    return { ...item, heading, href: localPath(item.href), thumb: item.thumb && localPath(item.thumb) };
   });
 }
 
@@ -85,8 +84,34 @@ export function initSearch(root: HTMLElement) {
   const pageSize = Number(root.dataset.limit);
   let total = Number(root.dataset.total);
   let request: Promise<Indexed[]> | undefined;
-  let terms: Promise<Record<string, string>> | undefined;
+  let worker: Worker | undefined;
+  const pending = new Map<number, { resolve(groups: Set<string>[]): void; reject(): void }>();
   let revision = 0;
+
+  function findIds(id: number, tokens: string[]) {
+    if (!worker) {
+      const search = new Worker(localPath(root.dataset.worker!), { type: "module" });
+      const failed = () => {
+        if (worker !== search) return;
+        search.terminate();
+        worker = undefined;
+        for (const job of pending.values()) job.reject();
+        pending.clear();
+      };
+      search.onerror = failed;
+      search.onmessageerror = failed;
+      search.onmessage = ({ data }) => {
+        if (data.failed) return failed();
+        pending.get(data.id)?.resolve(data.groups);
+        pending.delete(data.id);
+      };
+      worker = search;
+    }
+    return new Promise<Set<string>[]>((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      worker!.postMessage({ id, tokens });
+    });
+  }
 
   function announce() {
     const shown = grid.childElementCount;
@@ -95,15 +120,17 @@ export function initSearch(root: HTMLElement) {
     more.hidden = !error.hidden || shown >= total;
   }
 
-  async function apply(sync = true, append = false) {
+  async function apply(sync = true, append = false, typing = false) {
     const current = ++revision;
     const data = new FormData(form);
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(location.search);
     for (const [key, value] of data) {
       if (value && !(key === "sort" && value === "relevance")) params.set(key, String(value));
+      else params.delete(key);
     }
     if (sync) history.replaceState(null, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
-    const tokens = (params.get("q") ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    const query = (params.get("q") ?? "").trim().toLowerCase();
+    const tokens = [...new Set(query.match(/\p{Script=Han}+|[^\s\p{Script=Han}]+/gu))];
     const section = root.dataset.section || params.get("section");
     const task = params.get("task");
     const difficulty = params.get("difficulty");
@@ -114,16 +141,20 @@ export function initSearch(root: HTMLElement) {
     more.disabled = true;
     error.hidden = true;
     try {
-      request ??= loadIndex(root.dataset.index!);
-      if (tokens.length) terms ??= loadJson<Record<string, string>>(root.dataset.terms!);
-      const [items, extra] = await Promise.all([request, tokens.length ? terms : undefined]);
+      if (tokens.length && typing) {
+        await new Promise(resolve => setTimeout(resolve, 160));
+        if (current !== revision) return;
+      }
+      request ??= loadIndex(root.dataset.index!).catch(error => { request = undefined; throw error; });
+      const hits = tokens.length ? findIds(current, tokens) : [];
+      const [items, groups] = await Promise.all([request, hits]);
       if (current !== revision) return;
       const matches = items.filter(item =>
         (!section || item.sections.some(id => id === section)) &&
         (!task || item.tasks.includes(task)) &&
         (!difficulty || item.difficulty === difficulty) &&
         (!lib || item.lib === lib) &&
-        tokens.every(token => item.keywords.includes(token) || extra?.[item.key].includes(token))
+        groups.every(group => group.has(item.pf))
       );
       // Stable sort preserves the index's latest-first order (then key) on ties.
       if (sort === "featured") {
@@ -142,8 +173,6 @@ export function initSearch(root: HTMLElement) {
       if (append) cards[0]?.querySelector("a")?.focus();
     } catch {
       if (current !== revision) return;
-      request = undefined;
-      terms = undefined;
       error.hidden = false;
       announce();
     } finally {
@@ -165,13 +194,16 @@ export function initSearch(root: HTMLElement) {
         if ([...field.options].some(option => option.value === value)) field.value = value;
       }
     }
-    if (params.size || request) void apply(false);
+    if (params.size || request || revision) void apply(false);
     else announce();
   }
 
-  form.addEventListener("input", () => void apply());
+  form.addEventListener("input", event => void apply(true, false, event.target instanceof HTMLInputElement));
   form.addEventListener("submit", event => { event.preventDefault(); void apply(); });
-  form.addEventListener("reset", () => requestAnimationFrame(() => void apply()));
+  form.addEventListener("reset", () => {
+    revision++;
+    requestAnimationFrame(() => void apply());
+  });
   more.addEventListener("click", () => void apply(false, true));
   root.querySelector("[data-directory-retry]")!.addEventListener("click", () => void apply(false));
   document.addEventListener("localechange", announce);

@@ -9,7 +9,7 @@ const { section } = Astro.props;
 const listed = section ? entries.filter(entry => entry.sections.includes(section)) : entries;
 const pageSize = 24;
 ---
-<section class="directory-explorer" data-directory data-section={section} data-index={withBase("search-index.json")} data-terms={withBase("search-terms.json")} data-total={listed.length} data-limit={pageSize}>
+<section class="directory-explorer" data-directory data-section={section} data-index={withBase("search-index.json")} data-worker={withBase("search-worker.js")} data-total={listed.length} data-limit={pageSize}>
   <form class="directory-filters" data-directory-form role="search">
     <label class="directory-query"><span><Loc zh="搜索" en="Search" /></span><input type="search" name="q" placeholder="工具、模型、任务或关键词" data-ph-zh="工具、模型、任务或关键词" data-ph-en="Tool, model, task, or keyword" autocomplete="off" /></label>
     {!section && <label><span><Loc zh="目录" en="Section" /></span><select name="section"><option value="" data-label-zh="全部目录" data-label-en="All sections">全部目录</option>{sections.map(item => <option value={item.id} data-label-zh={item.title.zh} data-label-en={item.title.en}>{item.title.zh}</option>)}</select></label>}
