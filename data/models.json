@@ -1,8 +1,8 @@
 {
   "meta": {
-    "updatedAt": "2026-12-11T12:15:13Z",
+    "updatedAt": "2026-12-27T15:04:59Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.51",
+    "version": "1.1.52",
     "count": 63,
     "sourcesCrawled": [
       "https://prismml.com/news/bonsai-2-5-27b",
@@ -5263,8 +5263,8 @@
           "textEn": "Early access via the site waitlist; fits classify / route / score / extract decisions inside code — not a general chat or open-ended writing model."
         }
       ],
-      "qualityNote": "收录理由：9/15 新一类 frontier 决策模型公告，HN 热议，适合 Models 看板。边界：速度 / 成本 / 评测倍率均为厂商自述（取自官方博文与官网），本库未独立核实；早期访问，本库未实测 API。三条来源 URL 于 2026-09-16 核到 200。无预览图。",
-      "qualityNoteEn": "Why: a 9/15 announcement of a new class of frontier decision model with strong HN interest; fits the Models board. Boundary: speed / cost / eval multipliers are vendor claims taken from the official blog post and homepage, not independently verified here; early access, API not tested by this library. All three source URLs returned 200 on 2026-09-16. No preview image.",
+      "qualityNote": "适合对比软件决策模型与聊天模型的输出方式。速度、成本和评测倍率为厂商自述，早期访问条件以官网为准。本库未实测 API。",
+      "qualityNoteEn": "Compare how a decision model and a chat model return results. Performance and cost claims come from TypeSafe AI. Check its site for current access terms. The API was not tested.",
       "relatedCaseIds": [],
       "relatedModelIds": [
         "strands-decider-2b",
@@ -5276,7 +5276,12 @@
         "clef"
       ],
       "featured": true,
-      "stars": 4
+      "stars": 4,
+      "previewImage": "/previews/typesafe-jev.webp",
+      "previewCredit": "TypeSafe AI 发布 Jev 的官方文章截图",
+      "previewCreditEn": "Screenshot of the official Jev announcement by TypeSafe AI",
+      "verifyLog": "原收录记录于 2026-09-16 核对三个来源。2026-12-27 通过 Playwright 打开 TypeSafe AI 的 Jev 发布文章，截取标题和主图，按 3:2 等比缩成 900×600 WebP。",
+      "verifyLogEn": "The original review checked three sources on 2026-09-16. On 2026-12-27 the Jev announcement was captured in Playwright and resized to 900×600 WebP with the original aspect ratio."
     }
   ]
 }
