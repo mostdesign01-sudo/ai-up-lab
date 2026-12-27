@@ -1,11 +1,50 @@
 {
   "meta": {
-    "updatedAt": "2026-09-14T12:00:00Z",
+    "updatedAt": "2026-09-15T05:30:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.0.0",
-    "count": 1
+    "version": "1.0.2",
+    "count": 2
   },
   "items": [
+    {
+      "id": "promptlabcn-selfie-pro-10",
+      "slug": "promptlabcn-selfie-pro-10",
+      "title": "PromptLabCN：10 个自拍人像提示词的原帖",
+      "titleEn": "PromptLabCN: a thread of ten selfie portrait prompts",
+      "summary": "作者介绍了用 ChatGPT 将自拍转为摄影风人像的做法。主帖展示封面，作者称十条可编辑提示词在回复中，需到原帖查看。",
+      "summaryEn": "The author describes using ChatGPT to turn a selfie into a studio-style portrait. The cover is in the main post and the author points to ten editable prompts in the replies.",
+      "modelTag": "chatgpt-images",
+      "sourceUrl": "https://x.com/PromptLabCN/status/2099034604485443713",
+      "sourceLabel": "作者 X 帖：自拍→专业摄影 10 条可编辑提示词（提示词在跟帖里）",
+      "sourceLabelEn": "Author’s X post: 10 editable selfie→pro photo prompts (prompts are in the replies)",
+      "sourceBy": "安娜 AI｜每日干货铺 / @PromptLabCN",
+      "previewImage": "/previews/promptlabcn-selfie-pro-10.webp",
+      "previewCredit": "预览：@PromptLabCN X 帖附图（ChatGPT 标志 + 一张人像的封面图，上下补白底成 3:2）",
+      "previewCreditEn": "Preview: the image attached to @PromptLabCN’s X post (ChatGPT logo + one portrait cover, padded with white to 3:2)",
+      "tags": [
+        "selfie",
+        "portrait",
+        "prompt",
+        "chatgpt-images"
+      ],
+      "publishedAt": "2026-09-13",
+      "updatedAt": "2026-09-15T05:30:00Z",
+      "highlights": [
+        {
+          "text": "用法形态：图生图 — 先上传自己的清晰自拍作参考，再贴一条提示词；作者称 10 条都「可编辑」，即按自己的场景改措辞。「专业摄影级别」「不用影棚」是作者自述，本库未上传自拍复现。",
+          "textEn": "Workflow shape: image-to-image — upload your own clear selfie as the reference, then paste a prompt; the author says all ten are “editable,” i.e. meant to be reworded for your scene. “Professional-photography grade” and “no studio needed” are the author’s claims; this library did not upload a selfie to reproduce them."
+        },
+        {
+          "text": "10 条提示词在哪：主楼只有导语和封面图，提示词在作者的跟帖里；本库不复制提示词原文，请到原帖抄。作者只写「ChatGPT」，未点名 GPT-Image-2.5 / API 模型名，故本卡模型标签写 chatgpt-images，不替作者补模型版本。",
+          "textEn": "Where the ten prompts are: the head post holds only the intro and the cover image; the prompts are in the author’s follow-up replies. This library does not copy the prompt text — take it from the post. The author names only “ChatGPT,” not GPT-Image-2.5 or an API model name, so the model badge here reads chatgpt-images rather than filling in a version the author never stated."
+        }
+      ],
+      "qualityNote": "适合寻找头像拍摄风格参考。作者只注明 ChatGPT。未逐条核实跟帖数量或复现人像效果，封面不能当作前后对比。",
+      "qualityNoteEn": "A starting point for portrait styles. The author names only ChatGPT. The reply count and output quality were not independently verified. The cover shows no before-and-after comparison.",
+      "featured": true,
+      "verifyLog": "原收录记录显示，2026-09-15 已核对主帖和作者附图，未展开全部跟帖。2026-12-27 复查时 X 拒绝访问。",
+      "verifyLogEn": "The original reviewer checked the main post and cover on 2026-09-15 without expanding the full thread. X blocked the 2026-12-27 recheck."
+    },
     {
       "id": "dsxzai-image-25-gallery",
       "slug": "dsxzai-image-25-gallery",
