@@ -18,6 +18,7 @@ export interface ImagePromptHighlight {
 }
 
 export interface ImagePromptItem {
+  tasks?: string[];
   id: string;
   slug: string;
   title: string;

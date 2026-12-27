@@ -21,10 +21,10 @@ export type SectionId = typeof sections[number]["id"];
 export type LibraryId = "grok" | "html" | "agent-ui" | "models" | "image-prompts";
 
 export const tasks = [
-  { id: "research", title: { zh: "研究与学习", en: "Research & learning" }, categories: ["research", "daily-digest", "getting-started"] },
-  { id: "create", title: { zh: "内容与创作", en: "Content & creation" }, categories: ["content", "prompts", "templates"] },
+  { id: "research", title: { zh: "研究与学习", en: "Research & learning" }, categories: ["research", "daily-digest", "getting-started", "directory"] },
+  { id: "create", title: { zh: "内容与创作", en: "Content & creation" }, categories: ["content", "prompts", "templates", "design"] },
   { id: "code", title: { zh: "编程与开发", en: "Coding & development" }, categories: ["coding", "engineering"] },
-  { id: "automate", title: { zh: "自动化与协作", en: "Automation & teamwork" }, categories: ["automation", "multi-agent", "project-management", "productivity", "skills", "sharing"] },
+  { id: "automate", title: { zh: "自动化与协作", en: "Automation & teamwork" }, categories: ["automation", "multi-agent", "project-management", "productivity", "skills", "sharing", "assistant"] },
   { id: "business", title: { zh: "业务与运营", en: "Business & operations" }, categories: ["sales", "marketing", "finance", "recruiting", "ops", "support", "customer-success"] },
 ] as const;
 
@@ -66,6 +66,50 @@ const typeKind = (types: readonly string[], table: [string, Copy][], fallback: C
 // A news case that a model page links to also belongs under Models.
 const modelCaseIds = new Set(models.flatMap(model => model.relatedCaseIds ?? []));
 
+type TaskId = typeof tasks[number]["id"];
+interface TaskHints {
+  id: string;
+  title: string;
+  summary: string;
+  types?: readonly string[];
+  tags?: readonly string[];
+  tasks?: readonly string[];
+}
+
+function resourceTasks(lib: Exclude<LibraryId, "grok">, item: TaskHints): TaskId[] {
+  if (item.tasks?.length) {
+    const selected = tasks.filter(task => item.tasks!.includes(task.id)).map(task => task.id);
+    if (selected.length !== item.tasks.length) throw new Error(`Unknown or duplicate task on ${lib}:${item.id}`);
+    return selected;
+  }
+
+  const selected = new Set<TaskId>();
+  const labels = [...(item.types ?? []), ...(item.tags ?? [])].join(" ").toLowerCase();
+  if (lib === "image-prompts") selected.add("create");
+  if (lib === "agent-ui") selected.add("code");
+  if (lib === "html" && membership.htmlLearning.includes(item.id)) selected.add("research");
+  if (lib === "html" && membership.htmlPrompts.includes(item.id)) selected.add("create");
+
+  if (/\b(docs|tutorial|education|learning|research|explainer|science|visualization)\b/.test(labels)) selected.add("research");
+  if (lib !== "image-prompts" && /\b(component|library|api|css|html|webgl|webgpu|threejs|react|vue|javascript|wasm|developer)\b/.test(labels)) selected.add("code");
+  if (/\b(design|interactive|motion|animation|3d|game|template|portfolio|background|hero|shader|svg|typography|prompts?|color)\b/.test(labels)) selected.add("create");
+  if (/\b(mcp|agent-api|multi-agent|workflow|automation|productivity|skills?)\b/.test(labels)) selected.add("automate");
+  if (/\b(marketing|analytics|sales|finance|business|dashboard|ecommerce)\b/.test(labels)) selected.add("business");
+
+  // Model records rarely have tags. Use the stated capabilities, never an assumed level.
+  if (lib === "models") {
+    const description = `${item.title} ${item.summary}`;
+    if (/图像|图片|视觉生成|绘图|视频|音频|语音|转写|创作|设计|写作|音乐|3D|SVG|图形界面|交互界面|image|video/i.test(description)) selected.add("create");
+    if (/代码|编程|软件工程|开发者|前端|coding/i.test(description)) selected.add("code");
+    if (/智能体|代理|自动化|工具调用|工作流|决策|agent/i.test(description)) selected.add("automate");
+    if (/搜索|检索|推理|数学|科研|研究|嵌入|理解|问答|embedding/i.test(description)) selected.add("research");
+    if (/商业|金融|运营|销售|客服|企业应用|企业流程|时间序列|需求预测/i.test(description)) selected.add("business");
+  }
+  // Web examples without a recognizable tag are implementation references.
+  if (!selected.size) selected.add(lib === "html" ? "code" : "research");
+  return [...selected];
+}
+
 const inList = (list: string[], id: string) => list.includes(id);
 const caseTaskIds = (categories: string[]) => tasks.filter(task => task.categories.some(category => categories.includes(category))).map(task => task.id);
 const base = (lib: LibraryId, item: { id: string; slug: string; title: string; titleEn?: string; summary: string; summaryEn?: string; hook?: string; hookEn?: string; updatedAt: string; stars?: number; featured?: boolean; previewImage?: string }, path: string) => ({
@@ -89,11 +133,11 @@ export const entries: DirectoryEntry[] = [
     if (item.types.some(type => type !== "tool" && type !== "docs") || !sectionIds.length) sectionIds.push("design");
     if (inList(membership.htmlLearning, item.id)) sectionIds.push("learn");
     if (inList(membership.htmlPrompts, item.id) || item.tags.some(tag => tag.startsWith("prompt"))) sectionIds.push("prompts");
-    return { ...base("html", item, "html"), kind: typeKind(item.types, htmlKinds, { zh: "网页", en: "Web page" }), sections: sectionIds, tasks: [], searchText: htmlSearchText(item), sourceUrl: item.sourceUrl };
+    return { ...base("html", item, "html"), kind: typeKind(item.types, htmlKinds, { zh: "网页", en: "Web page" }), sections: sectionIds, tasks: resourceTasks("html", item), searchText: htmlSearchText(item), sourceUrl: item.sourceUrl };
   }),
-  ...agentUiItems.map(item => ({ ...base("agent-ui", item, "agent-ui"), kind: typeKind(item.types, agentUiKinds, { zh: "界面件", en: "UI piece" }), sections: ["design"] as SectionId[], tasks: [], searchText: agentUiSearchText(item), sourceUrl: item.sourceUrl })),
-  ...models.map(item => ({ ...base("models", item, "models"), kind: { zh: `${item.vendor} · 模型`, en: `${item.vendor} · Model` }, sections: ["models"] as SectionId[], tasks: [], searchText: [item.title, item.titleEn, item.name, item.vendor, item.summary, item.summaryEn, item.qualityNote, item.qualityNoteEn, ...(item.highlights?.flatMap(x => [x.text, x.textEn]) ?? [])].join(" "), sourceUrl: item.sources.find(source => source.kind === "official")!.url })),
-  ...imagePrompts.map(item => ({ ...base("image-prompts", item, "image-prompts"), kind: { zh: "提示词画廊", en: "Prompt gallery" }, sections: ["prompts"] as SectionId[], tasks: [], searchText: [item.title, item.titleEn, item.summary, item.summaryEn, item.tags.join(" "), item.modelTag ?? "gpt-image-2.5", item.qualityNote, item.qualityNoteEn].join(" "), sourceUrl: item.sourceUrl })),
+  ...agentUiItems.map(item => ({ ...base("agent-ui", item, "agent-ui"), kind: typeKind(item.types, agentUiKinds, { zh: "界面件", en: "UI piece" }), sections: ["design"] as SectionId[], tasks: resourceTasks("agent-ui", item), searchText: agentUiSearchText(item), sourceUrl: item.sourceUrl })),
+  ...models.map(item => ({ ...base("models", item, "models"), kind: { zh: `${item.vendor} · 模型`, en: `${item.vendor} · Model` }, sections: ["models"] as SectionId[], tasks: resourceTasks("models", item), searchText: [item.title, item.titleEn, item.name, item.vendor, item.summary, item.summaryEn, item.qualityNote, item.qualityNoteEn, ...(item.highlights?.flatMap(x => [x.text, x.textEn]) ?? [])].join(" "), sourceUrl: item.sources.find(source => source.kind === "official")!.url })),
+  ...imagePrompts.map(item => ({ ...base("image-prompts", item, "image-prompts"), kind: { zh: "提示词画廊", en: "Prompt gallery" }, sections: ["prompts"] as SectionId[], tasks: resourceTasks("image-prompts", item), searchText: [item.title, item.titleEn, item.prompt, item.promptEn, item.summary, item.summaryEn, item.tags.join(" "), item.modelTag ?? "gpt-image-2.5", item.qualityNote, item.qualityNoteEn].join(" "), sourceUrl: item.sourceUrl })),
 ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.key.localeCompare(b.key));
 
 export function sectionEntries(id: SectionId) {

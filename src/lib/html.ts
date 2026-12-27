@@ -11,6 +11,7 @@ export type HtmlType =
   | "other";
 
 export interface HtmlItem {
+  tasks?: string[];
   id: string;
   slug: string;
   title: string;

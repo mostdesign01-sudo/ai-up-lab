@@ -19,6 +19,7 @@ export interface ModelHighlight {
 }
 
 export interface ModelItem {
+  tasks?: string[];
   id: string;
   slug: string;
   name: string;

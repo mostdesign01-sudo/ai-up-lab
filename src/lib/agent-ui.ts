@@ -12,6 +12,7 @@ export type AgentUiType =
   | "section";
 
 export interface AgentUiItem {
+  tasks?: string[];
   id: string;
   slug: string;
   title: string;
