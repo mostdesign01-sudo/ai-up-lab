@@ -145,7 +145,7 @@ export function initSearch(root: HTMLElement) {
       request = undefined;
       terms = undefined;
       error.hidden = false;
-      more.hidden = true;
+      announce();
     } finally {
       if (current === revision) {
         more.disabled = false;
