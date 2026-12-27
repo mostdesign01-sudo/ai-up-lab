@@ -90,7 +90,7 @@ export function initSearch(root: HTMLElement) {
 
   function announce() {
     const shown = grid.childElementCount;
-    count.textContent = english() ? `${shown} shown · ${total} matches` : `已显示 ${shown} 条 · 共 ${total} 条匹配`;
+    count.textContent = english() ? `${shown} shown · ${total} ${total === 1 ? "match" : "matches"}` : `已显示 ${shown} 条 · 共 ${total} 条匹配`;
     empty.hidden = total > 0;
     more.hidden = !error.hidden || shown >= total;
   }

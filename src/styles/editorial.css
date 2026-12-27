@@ -16,6 +16,7 @@ html[data-theme="dark"][data-collection="lab"] { --accent-ink: var(--lab-color-o
 .directory-header .brand-text strong { font-size: 1em; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
 @supports (text-box: trim-both cap alphabetic) { .directory-header .brand-text strong { text-box: trim-both cap alphabetic; } }
 .directory-nav { gap: 22px; }
+@media (min-width: 1201px) { html[data-locale="en"] .directory-nav { gap: 14px; } }
 .directory-nav a { font-size: 14px; }
 .directory-nav a[aria-current="page"] { color: var(--brass); text-decoration: underline; text-underline-offset: 10px; text-decoration-thickness: 2px; }
 .directory-header-more summary { min-height: 36px; }
