@@ -29,6 +29,8 @@ const requiredPages = [
   "docs/index.html",
   "changelog/index.html",
   "search/index.html",
+  "search-index.json",
+  "search-terms.json",
   "favorites/index.html",
   "data.json",
   "html-items.json",
@@ -648,6 +650,30 @@ if (new Set(actualKeys).size !== actualKeys.length || actualKeys.length !== expe
 }
 const sectionIds = ["learn", "tools", "design", "models", "prompts"];
 const searchPage = await readFile(new URL("../dist/search/index.html", import.meta.url), "utf8");
+const searchIndex = JSON.parse(await readFile(new URL("../dist/search-index.json", import.meta.url), "utf8"));
+const terms = JSON.parse(await readFile(new URL("../dist/search-terms.json", import.meta.url), "utf8"));
+const indexed = new Map(searchIndex.map(entry => [entry.key, entry]));
+if (searchIndex.length !== expectedKeys.length || indexed.size !== expectedKeys.length || Object.keys(terms).length !== expectedKeys.length ||
+    searchIndex.some((row, i) => row.key !== actualKeys[i])) {
+  throw new Error("Search index duplicates or loses an entry.");
+}
+const firstPage = actualKeys.slice(0, 24);
+const searchKeys = [...searchPage.matchAll(/ data-key="([^"]+)"/g)].map(match => match[1]);
+const favoriteKeys = [...searchPage.matchAll(/ data-fav-key="([^"]+)"/g)].map(match => match[1]);
+const bytes = Buffer.byteLength(searchPage);
+if (bytes >= 200_000 || searchPage.includes(" data-text=") || !searchPage.includes('data-index="/ai-up-lab/search-index.json"') ||
+    !searchPage.includes('data-terms="/ai-up-lab/search-terms.json"') ||
+    JSON.stringify(searchKeys) !== JSON.stringify(firstPage) || JSON.stringify(favoriteKeys) !== JSON.stringify(firstPage)) {
+  throw new Error(`Search HTML needs exactly the first 24 cards and favorite buttons, a separate index and less than 200 KB (got ${bytes} bytes).`);
+}
+const taskIds = directory.tasks.map(task => task.id);
+for (const [lib, , list] of sources) {
+  const rows = searchIndex.filter(row => row.lib === lib);
+  const coverage = taskIds.map(task => [task, rows.filter(row => row.tasks.includes(task)).length]);
+  if (!rows.some(row => row.tasks.length)) throw new Error(`Search cannot filter ${lib} by task.`);
+  console.log(`Search tasks: ${lib} ${rows.filter(row => row.tasks.length).length}/${list.length} with tasks`, Object.fromEntries(coverage));
+}
+console.log(`Search verified: ${bytes} bytes, ${firstPage.length} static cards and ${indexed.size} indexed keys.`);
 const sitemap = await readFile(new URL("../dist/sitemap.xml", import.meta.url), "utf8");
 for (const section of sectionIds) {
   if (!directory.entries.some(entry => entry.sections.includes(section))) throw new Error(`Empty section: ${section}`);
@@ -659,7 +685,20 @@ for (const [lib, path, list] of sources) {
     const entry = directory.entries.find(entry => entry.key === `${lib}:${item.id}`);
     if (!entry.href.endsWith(`/${path}/${item.slug}/`)) throw new Error(`Legacy URL changed: ${entry.key}`);
     if (!entry.sections.length || entry.sections.some(id => !sectionIds.includes(id))) throw new Error(`Invalid section membership: ${entry.key}`);
-    if (!searchPage.includes(`data-key="${entry.key}"`) || !searchPage.includes(`data-fav-key="${entry.key}"`)) throw new Error(`Missing search or favorite entry: ${entry.key}`);
+    const row = indexed.get(entry.key);
+    if (!row || row.lib !== lib || row.href !== entry.href || row.updatedAt !== entry.updatedAt ||
+        row.difficulty !== item.difficulty || row.stars !== item.stars || !!row.featured !== !!item.featured ||
+        JSON.stringify(row.title) !== JSON.stringify(entry.title) || JSON.stringify(row.line) !== JSON.stringify(entry.summary) ||
+        JSON.stringify(row.sections) !== JSON.stringify(entry.sections) || JSON.stringify(row.tasks) !== JSON.stringify(entry.tasks) ||
+        !row.kind.zh || !row.kind.en || typeof terms[entry.key] !== "string" || !row.host ||
+        row.tasks.some(id => !taskIds.includes(id)) || new Set(row.tasks).size !== row.tasks.length ||
+        (item.tasks?.length && (item.tasks.length !== row.tasks.length || item.tasks.some(id => !row.tasks.includes(id)))) ||
+        (item.previewImage && !row.thumb?.endsWith(item.previewImage)) ||
+        (row.thumb && !existsSync(new URL(`../dist/${row.thumb.replace(/^\/ai-up-lab\//, "")}`, import.meta.url)))) {
+      throw new Error(`Incomplete or inconsistent search result: ${entry.key}`);
+    }
+    const detail = await readFile(new URL(`../dist/${path}/${item.slug}/index.html`, import.meta.url), "utf8");
+    if (!detail.includes(`data-fav-key="${entry.key}"`)) throw new Error(`Missing detail favorite key: ${entry.key}`);
     if (!sitemap.includes(entry.href)) throw new Error(`Missing detail URL in sitemap: ${entry.key}`);
   }
 }
