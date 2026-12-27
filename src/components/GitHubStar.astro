@@ -103,7 +103,8 @@ const GITHUB_MARK =
     const cached = readCache();
     if (cached !== null) {
       paint(cached);
-    } else {
+    } else if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+      // Keep local preview independent of GitHub availability and API quotas.
       fetch(repoApiUrl, { headers: { Accept: "application/vnd.github+json" } })
         .then((res) => (res.ok ? res.json() : null))
         .then((json: { stargazers_count?: unknown } | null) => {
