@@ -2,6 +2,13 @@
   "notes": [
     {
       "date": "2026-11-04",
+      "title": "晚间收录 2026-11-04：Cases +1（TemPad Dev）",
+      "titleEn": "Evening catalog 2026-11-04: Cases +1 (TemPad Dev)",
+      "body": "AI×设计：tempad-dev（MIT，ecomfe/tempad-dev，约 644★，作者 Justineo）— Chrome 扩展 + 本机 MCP，把 Figma 接给 Codex / Claude Code / Cursor / VS Code 等编程助手：读设计系统、在可编辑文件里建原生图层（Auto Layout / 变量 / 组件）、按项目组件落代码；不接助手也可手动 inspect。作者 2026-11-04 在 X 宣布 1.0，npm @tempad-dev/mcp 1.0.1。预览 3:2 WebP。本库未装扩展、未开 MCP、未接助手、未写入 Figma。cases 215→216（1.4.77→1.4.78）。未改 HTML / Agent UI / Models / 首页精选。未合并、未叠加仍打开的 catalog-hold PR（#144/#143/#142/#141/#139…）。",
+      "bodyEn": "AI×design: tempad-dev (MIT, ecomfe/tempad-dev, ~644★, by Justineo) — Chrome extension plus local MCP connecting Figma to Codex / Claude Code / Cursor / VS Code and other coding agents: read the design system, create native layers in editable files (Auto Layout / variables / components), and implement with project components; manual inspect works without an agent. Author announced 1.0 on X on 2026-11-04; npm @tempad-dev/mcp 1.0.1. Preview is a 3:2 WebP. This library did not install the extension, enable MCP, connect an agent, or write to Figma. cases 215→216 (1.4.77→1.4.78). HTML / Agent UI / Models / home picks unchanged. Did not merge or stack on still-open catalog-hold PRs (#144/#143/#142/#141/#139…)."
+    },
+    {
+      "date": "2026-11-04",
       "title": "日更 2026-11-04：Cases +4、Models +1（Shot Butcher / Designsystemet Elm / SimReady / vanilla-web / P-H3-Image）",
       "titleEn": "Daily catalog 2026-11-04: Cases +4, Models +1 (Shot Butcher / Designsystemet Elm / SimReady / vanilla-web / P-H3-Image)",
       "body": "早上日更，五条都收，均未实测。Cases：shot-butcher（graphicmeat.com/shot-butcher，MIT Claude Code skill，落地页 25 套 App Store 风格与可复制 prompt）；designsystemet-elm（ensolabs.github.io/designsystemet-elm，挪威 Designsystemet 的 Elm 移植，LICENSE 文件为 MIT；showcase 首页写 266 stories / 42 chapters，博文写 41 个组件模块）；simready-gallery（simready.geronimo-labs.com，页面描述 2,677 个 NVIDIA SimReady 资产；数据集 nvidia/simready-assets 为 CC-BY-4.0。没有逐条清点，也没有下载）；vanilla-web（baalimago/skills 里的 MIT skill，静态多页 HTML + custom elements，2026-11-03 提交）。Models：p-h3-image（PrunaAI/P-H3-Image。模型卡写 8 MP、最多 8 张编辑图；Comfy 卡写约 21 GB 显存。MiniMax H3 社区许可排除欧盟、英国、大韩民国、美国。分发必须附协议；“Powered by MiniMax H3” 在协议里是 encouraged，不是 must。博文另写最多 9 张和 2–16 MP，与模型卡不一致，正文跟模型卡）。本库未装 skill、未跑 Elm、未下载三维资产、未出图。cases 215→219（1.4.77→1.4.78），models 40→41（1.1.30→1.1.31）。写入前核对 main 与全部 open PR diff，这些 id 和域名都不在其中。未改站点代码。未合并，等「合」。",
