@@ -1,6 +1,13 @@
 {
   "notes": [
     {
+      "date": "2026-11-01",
+      "title": "收录 Stageshow（agent 假 UI skill）",
+      "titleEn": "Catalog Stageshow (agent faux-UI skill)",
+      "body": "cases +1；1.4.77→1.4.78；215→216；未改 HTML/Agent UI/Models/首页；PR 已贴 catalog-hold，等 Hao「合」.",
+      "bodyEn": "cases +1; 1.4.77→1.4.78; 215→216; HTML / Agent UI / Models / home unchanged; PR labelled catalog-hold, waiting for Hao to say 「合」."
+    },
+    {
       "date": "2026-12-07",
       "title": "日更 2026-12-07：Cases +3（Gmail AI Inbox / Figma Design in ChatGPT / uikits）",
       "titleEn": "Morning catalog 2026-12-07: Cases +3 (Gmail AI Inbox / Figma Design in ChatGPT / uikits)",
