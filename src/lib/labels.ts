@@ -26,6 +26,10 @@ export const categoryLabels: Record<string, string> = {
   community: "社区",
   skills: "技能",
   design: "设计",
+  assistant: "个人助手",
+  files: "文件",
+  browser: "浏览器",
+  desktop: "桌面",
 };
 
 export const categoryLabelsEn: Record<string, string> = {
@@ -53,6 +57,10 @@ export const categoryLabelsEn: Record<string, string> = {
   community: "Community",
   skills: "Skills",
   design: "Design",
+  assistant: "Personal assistant",
+  files: "Files",
+  browser: "Browser",
+  desktop: "Desktop",
 };
 
 export const categoryIntros: Record<string, string> = {
@@ -69,6 +77,10 @@ export const categoryIntros: Record<string, string> = {
   coding: "建站、代码审查与工程工厂相邻用法。",
   ops: "日常运营与流程卫生相关用法。",
   design: "界面、视觉与设计工具相关用法。",
+  assistant: "装在自己的电脑或工作区里，能跨文件、浏览器、桌面或其它应用干活的个人助手。",
+  files: "读、写或整理文档、表格和本机文件的用法。",
+  browser: "用浏览器搜索、打开页面或在页面里操作的用法。",
+  desktop: "在桌面程序或本机桌面里操作的用法。",
 };
 
 export const categoryIntrosEn: Record<string, string> = {
@@ -85,6 +97,10 @@ export const categoryIntrosEn: Record<string, string> = {
   coding: "Site launches, code review, and engineering-factory adjacent uses.",
   ops: "Day-to-day operations and process hygiene.",
   design: "Interface, visual, and design-tool uses.",
+  assistant: "A personal assistant on your own computer or workspace that can work across files, a browser, the desktop, or other apps.",
+  files: "Uses that read, write, or organize documents, spreadsheets, and local files.",
+  browser: "Uses that search, open pages, or act inside a browser.",
+  desktop: "Uses that work in desktop programs or on the local desktop.",
 };
 
 export const sourceTypeLabels: Record<SourceType, string> = {
