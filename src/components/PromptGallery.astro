@@ -313,8 +313,9 @@ const catalogJson = JSON.stringify(
         (b.dataset.updated ?? "").localeCompare(a.dataset.updated ?? "")
       );
     });
-    if (masonry) {
-      for (const card of cards) masonry.append(card);
+    // Back from the lightbox replays filters. Moving the focused link would blur it.
+    if (masonry && cards.some((card, i) => masonry.children[i] !== card)) {
+      masonry.replaceChildren(...cards);
     }
     let shown = 0;
     for (const card of cards) {
@@ -343,9 +344,9 @@ const catalogJson = JSON.stringify(
 
   const readUrl = (board: HTMLElement) => {
     const params = new URLSearchParams(location.search);
-    press(board, "[data-prompt-model]", params.get("model"));
-    press(board, "[data-prompt-tag]", params.get("tag"));
-    press(board, "[data-prompt-order]", params.get("order"));
+    press(board, "[data-prompt-model]", params.get("model") ?? "");
+    press(board, "[data-prompt-tag]", params.get("tag") ?? "");
+    press(board, "[data-prompt-order]", params.get("order") ?? "featured");
     apply(board, false);
   };
 
@@ -581,6 +582,8 @@ const catalogJson = JSON.stringify(
         const requested = Number(new URLSearchParams(location.search).get("frame") ?? "0");
         frame = Number.isFinite(requested) ? requested : 0;
       } else frame = 0;
+      returnFocus ??= [...board.querySelectorAll<HTMLElement>("[data-prompt-open]")]
+        .find(link => link.dataset.promptOpen === key) ?? null;
       currentKey = key;
       paint();
       sheet.hidden = false;
