@@ -15,6 +15,15 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
+// Only decode the raster formats accepted for catalog previews. Never send
+// untrusted files (even renamed AVIFs) through the HEIF loader. SVGs are
+// limited to the fixed in-memory masks and frames constructed below.
+sharp.block({ operation: ["VipsForeignLoad"] });
+sharp.unblock({ operation: [
+  "VipsForeignLoadJpegFile", "VipsForeignLoadPngFile", "VipsForeignLoadWebpFile",
+  "VipsForeignLoadPngBuffer", "VipsForeignLoadSvgBuffer",
+] });
+
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const dist = path.join(root, "dist");
 const W = 1200;
