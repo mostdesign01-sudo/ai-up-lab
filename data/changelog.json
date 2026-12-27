@@ -1010,6 +1010,13 @@
     },
     {
       "date": "2026-09-16",
+      "title": "Image 2.5 提示词 +1：DeepBlue「竖版 3×3 失败照片×{角色}」",
+      "titleEn": "Image 2.5 prompts +1: DeepBlue’s “vertical 3×3 fail-photo grid × {character}”",
+      "body": "收录 @DeepBlueX0 的一行竖版九宫格提示词和空乘主题样图。可在灯箱复制原文，再替换角色。",
+      "bodyEn": "Added the single-line grid prompt from @DeepBlueX0 with the flight attendant sample. Copy the line in the lightbox and change the character."
+    },
+    {
+      "date": "2026-09-16",
       "title": "晚间：Models +1（TypeSafe Jev）",
       "titleEn": "Evening: Models +1 (TypeSafe Jev)",
       "body": "最新模型：新开 /models/typesafe-jev/ — TypeSafe AI 9 月 15 日发布的首个公开 System One Model「Jev」，面向软件内决策而非聊天：输入非结构化状态，输出类型安全的结构化决策并附校准置信度；官方称新架构 + 并行采样 + RLCD。目前早期访问（官网 Join Waitlist）。官方源为 TypeSafe 博文与官网，社区源为 HN 帖（item 49717558）。约 70–500ms、$0.042 / MTok 输入、193.6× / 444.6× 等数字一律标官方称，本库未复跑、未实测 API。精选、4 星，无预览图。models 6→7，数据版本 1.1.4。Grok Bot / HTML / Agent UI 晚间无新增。",

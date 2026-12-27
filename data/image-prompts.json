@@ -1,11 +1,48 @@
 {
   "meta": {
-    "updatedAt": "2026-09-15T05:30:00Z",
+    "updatedAt": "2026-09-16T01:30:00Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.0.2",
-    "count": 2
+    "version": "1.0.3",
+    "count": 3
   },
   "items": [
+    {
+      "id": "deepblue-fail-3x3",
+      "slug": "deepblue-fail-3x3",
+      "title": "DeepBlue：竖版九宫格抓拍模板",
+      "titleEn": "DeepBlue: a vertical grid of nine candid outtakes",
+      "summary": "把模板中的角色换成想拍的人物，让失焦、遮挡和过曝成为一组抓拍的共同风格。作者只公开了一行提示词，附图为其中一张空乘主题样图。",
+      "summaryEn": "Swap in a character and use blur, obstructions and overexposure as the style for a nine-frame grid. The preview shows the author’s flight attendant example.",
+      "modelTag": "gpt-image-2.5",
+      "sourceUrl": "https://x.com/DeepBlueX0/status/2099481521983995971",
+      "sourceLabel": "作者原帖：GPT image 2.5 Prompt「竖版3×3失败照片× ｛角色｝」（X 帖，附 3 张样图）",
+      "sourceLabelEn": "Author’s original post: GPT image 2.5 Prompt “竖版3×3失败照片× ｛角色｝” (X post, 3 sample images)",
+      "sourceBy": "DeepBlue深藍 / @DeepBlueX0",
+      "previewImage": "/previews/deepblue-fail-3x3.webp",
+      "previewCredit": "预览：@DeepBlueX0 X 帖附图之一（空姐角色的竖版 3×3 样图），整图居中放在自身模糊底上补成 3:2",
+      "previewCreditEn": "Preview: one of the images attached to @DeepBlueX0’s X post (the flight-attendant vertical 3×3 sample), shown whole and centered over a blurred copy of itself to fill 3:2",
+      "tags": [
+        "grid",
+        "fail-photo",
+        "portrait",
+        "meme",
+        "gpt-image-2.5"
+      ],
+      "publishedAt": "2026-09-14",
+      "updatedAt": "2026-09-16T01:30:00Z",
+      "highlights": [
+        {
+          "text": "为什么值得记：一句话模板换角色即可复用，也是一个「把缺点当风格」的例子 — 失焦、糊、挡镜头这些通常要在提示词里避开的东西，在这里成了主题。样图是不是仅靠这一行就出来的、有没有配参考图，作者没说，本库不猜。",
+          "textEn": "Why it is worth a card: a one-line template you reuse by swapping the character, and an example of turning flaws into a style — missed focus, blur, and a blocked lens, normally things a prompt tries to avoid, are the subject here. Whether the samples came from that line alone or with reference images the author did not say, and this library does not guess."
+        }
+      ],
+      "qualityNote": "这是一条可替换角色的单行模板。作者未说明是否另配参考图或从多次生成中挑选，样图效果未经独立复现。",
+      "qualityNoteEn": "Reuse this one-line template by changing the character. The author did not specify reference images or how the samples were selected. The effect was not independently reproduced.",
+      "featured": false,
+      "prompt": "竖版3×3失败照片× ｛角色｝",
+      "verifyLog": "原收录记录显示，2026-09-16 核对主帖和三张附图。本次按原记录提取单行模板。2026-12-27 复查时 X 拒绝访问。",
+      "verifyLogEn": "The original reviewer checked the post and three images on 2026-09-16. The single line was extracted from that record. X blocked the 2026-12-27 recheck."
+    },
     {
       "id": "promptlabcn-selfie-pro-10",
       "slug": "promptlabcn-selfie-pro-10",
