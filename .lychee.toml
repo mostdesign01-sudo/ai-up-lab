@@ -1,0 +1,16 @@
+cache = true
+max_cache_age = "8d"
+cache_exclude_status = "400.."
+max_retries = 2
+retry_wait_time = 3
+timeout = 20
+max_concurrency = 8
+host_concurrency = 2
+host_request_interval = "300ms"
+exclude_all_private = true
+index_files = ["index.html"]
+
+# These hosts frequently return login walls to CI. Keep other 403/429s visible.
+exclude = [
+  '^https?://([a-z0-9-]+\.)*(x\.com|twitter\.com|linkedin\.com)(:[0-9]+)?([/?#]|$)',
+]
