@@ -2,6 +2,13 @@
   "notes": [
     {
       "date": "2026-11-02",
+      "title": "晚间收录 2026-11-02：Cases +2（Chartory / UI Craft）",
+      "titleEn": "Evening catalog 2026-11-02: Cases +2 (Chartory / UI Craft)",
+      "body": "AI×设计：chartory（MIT，chartory/charts，作者 Berkay Erdinc）— 100 种免费 React 图表进 shadcn 官方目录，纯 SVG 无图表库，四档尺寸按数据排版，附 agent 用 MCP；Figma 套件与 Signal 风格等为付费。ui-craft（MIT，educlopez/ui-craft）— 给 Claude Code / Cursor / Codex 的设计工程 skill + CLI，/craft 十项验收、/critique 评分卡，可接 CI 打 0–100 分。预览各一枚 3:2 WebP。本库未运行 npx shadcn add、未接 Chartory MCP、未在真实应用生成图表；未装 UI Craft CLI/skill、未跑命令。跳过 virtualdiwali.com（未找到源码仓与许可）。cases 215→217（1.4.77→1.4.78）。未改 HTML / Agent UI / Models / 首页精选。未合并仍打开的 catalog-hold PR（#140/#139/#138/#134/#131…）。",
+      "bodyEn": "AI×design: chartory (MIT, chartory/charts, by Berkay Erdinc) — 100 free React chart types in the official shadcn directory, pure SVG with no chart library, laid out from data at four sizes, with an MCP server for agents; Figma kit and Signal style are paid. ui-craft (MIT, educlopez/ui-craft) — design-engineering skill + CLI for Claude Code / Cursor / Codex with a /craft ten-item bar, /critique scorecard and a 0–100 CI score. One 3:2 WebP preview each. This library did not run npx shadcn add, wire the Chartory MCP, or render charts in a real app; did not install the UI Craft CLI/skill or run its commands. Skipped virtualdiwali.com (no source repo or licence found). cases 215→217 (1.4.77→1.4.78). HTML / Agent UI / Models / home picks unchanged. Did not merge still-open catalog-hold PRs (#140/#139/#138/#134/#131…)."
+    },
+    {
+      "date": "2026-11-02",
       "title": "早间收录 2026-11-02：Cases +2（unslop、UI UX Pro Max）、HTML +2（pixelfx、hairline）",
       "titleEn": "Morning catalog 2026-11-02: Cases +2 (unslop, UI UX Pro Max), HTML +2 (pixelfx, hairline)",
       "body": "AI×设计。Cases：unslop（CC BY 4.0，heydamir/unslop，gh api 4878★，创建 2026-10-29）— Claude Code / Codex skill，审计 AI 味界面后按产品方向逐遍改，故事短片要浏览器自动化和 ffmpeg；代做页写 3 天，未下单。ui-ux-pro-max-skill（MIT，nextlevelbuilder/ui-ux-pro-max-skill，143829★，创建 2025-11-30，pushed 2026-11-01）— 已用开的设计情报 skill，不是当天发布；官网另有 Premium，本条只写开源档；首页计数和 README 不一致。HTML：pixelfx（MIT，patch-gg/pixelfx，2591★，创建 2026-10-30）— 244 个代码像素特效加 Claude Code skill，方法署 Hugo Duprez / Sprite Fusion。hairline（MIT，lucasmarkes/hairline，3245★，npm @lucasmarkes/hairline 0.5.1）— 33 个等距指针线稿；shadcn 注册表文案仍写 six、包装导出 25 个；lucasmarkes/skills 已核对，skill 文件在 hairline 仓库。四条预览均为 1200×800 WebP。本库未安装 skill、未跑 /unslop、未生成故事短片、未导出精灵表、未 npm install、未做键盘测试。相对 main：cases 215→217（1.4.77→1.4.79），html-items 164→166（1.3.80→1.3.82）。不叠仍打开且未合并的 catalog-hold PR（#139/#138/#134/#133/#131/#130/#129/#128/#100…）。未改 Agent UI、Models、首页精选。未合并，等「合」。",
