@@ -1,17 +1,18 @@
 ---
 import HomeShell from "../../components/HomeShell.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getDigestArchive, getHomeDigest } from "../../lib/digest";
+import { getDigestArchive } from "../../lib/digest";
 import { fill, ui } from "../../lib/i18n";
 
 export function getStaticPaths() {
   return getDigestArchive().map((entry) => ({
     params: { date: entry.dateKey },
+    props: { day: entry },
   }));
 }
 
 const date = Astro.params.date!;
-const day = getHomeDigest(date);
+const { day } = Astro.props;
 const title = fill(ui.home.dateTitle, { date: day.dateLabel.zh });
 const titleEn = fill(ui.home.dateTitle, { date: day.dateLabel.en });
 const description = fill(ui.home.dateDesc, { date: day.dateLabel.zh });
