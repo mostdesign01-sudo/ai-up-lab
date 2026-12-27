@@ -27,6 +27,8 @@ function prefixBrandCollectionAssets() {
 /** Marks sit in a chip; specimen sheets and photography use a shot frame. */
 function brandCollectionFigureClass(href) {
   const file = href.split("/").pop() ?? "";
+  if (/-preview\.webp$/i.test(file)) return ["bc-figure", "is-cover"];
+  if (/-placeholder\.svg$/i.test(file)) return ["bc-figure", "is-mark"];
   const shot = /openai-blossom|openai-wordmark|cursor-logo\.svg|history|evolution|1000logos|logos-world|emblem-eagle|runway-dont|china-ecommerce\//i.test(href);
   if (shot) {
     return /openai-wordmark-dark\.svg/i.test(href) ? ["bc-figure", "is-shot", "is-on-dark"] : ["bc-figure", "is-shot"];
@@ -44,7 +46,18 @@ function brandCollectionLinkAttrs() {
   return (tree) => {
     const links = [];
     walk(tree, (node) => {
-      if (node.type === "element" && node.tagName === "a") links.push(node);
+      // Markdown links are prefixed by remark. Hero figures can also be raw HTML.
+      if (node.type === "raw" && typeof node.value === "string") {
+        node.value = node.value.replaceAll('="/brand-collection/', `="${base}/brand-collection/`);
+      }
+      if (node.type !== "element") return;
+      for (const key of ["src", "href"]) {
+        const value = node.properties?.[key];
+        if (typeof value === "string" && value.startsWith("/brand-collection/")) {
+          node.properties[key] = base + value;
+        }
+      }
+      if (node.tagName === "a") links.push(node);
     });
     for (const node of links) {
       const href = String(node.properties?.href ?? "");
@@ -52,11 +65,13 @@ function brandCollectionLinkAttrs() {
         node.properties.target = "_blank";
         node.properties.rel = "noopener noreferrer";
       }
+      if (node.properties?.className?.includes("bc-figure")) continue;
       if (href.includes("/brand-collection/assets/") && image.test(href)) {
         const label = textOf(node).trim();
         node.properties.className = brandCollectionFigureClass(href);
+        const dimensions = node.properties.className.includes("is-cover") ? { width: 1440, height: 900 } : {};
         node.children = [
-          { type: "element", tagName: "img", properties: { src: href, alt: label, loading: "lazy", decoding: "async" }, children: [] },
+          { type: "element", tagName: "img", properties: { src: href, alt: label, ...dimensions, loading: "lazy", decoding: "async" }, children: [] },
           { type: "element", tagName: "span", properties: { className: ["bc-figure-label"] }, children: [{ type: "text", value: label }] },
         ];
       }

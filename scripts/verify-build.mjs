@@ -773,3 +773,18 @@ for (const item of imagePromptsDataset.items) {
   }
 }
 console.log(`Prompt gallery verified: ${galleryKeys.length} directory resources, including ${imagePromptsDataset.items.length} image prompts.`);
+
+const previewCount = (brandCollectionIndex.match(/class="bc-preview\b/g) ?? []).length;
+if (!previewCount || previewCount !== (brandCollectionIndex.match(/class="bc-card"/g) ?? []).length) {
+  throw new Error("Every brand collection card needs a preview.");
+}
+for (const page of brandCollectionPages) {
+  const html = await readFile(new URL(`../dist/${page}`, import.meta.url), "utf8");
+  for (const [, src] of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)) {
+    if (!src.includes("/brand-collection/assets/")) continue;
+    if (!src.startsWith("/ai-up-lab/") || !existsSync(new URL(`../dist/${src.slice("/ai-up-lab/".length)}`, import.meta.url))) {
+      throw new Error(`Missing or incorrectly prefixed brand asset on ${page}: ${src}`);
+    }
+  }
+}
+console.log(`Brand previews verified: ${previewCount} cards and local note images.`);

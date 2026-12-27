@@ -35,12 +35,17 @@ import { benchmarkStudies, brandCollectionPdf, brandMonogram, referenceGaps, ref
         <div class="bc-grid">
           {group.cards.map((card) => (
             <article class="bc-card">
-              <p class:list={["bc-logo", { "is-ink": card.ink }]}>
-                {card.logo
-                  ? <img src={assetUrl(card.logo)} alt="" width="320" height="180" loading="lazy" decoding="async" />
-                  : <span class="bc-mono" aria-hidden="true">{brandMonogram(card.name)}</span>}
-              </p>
-              <h3>{card.name}</h3>
+              <a class:list={["bc-preview", { "is-mark": card.previewFit === "mark" }]} href={card.url ?? withBase(`brand-collection/references/#${card.anchor}`)} target={card.url ? "_blank" : undefined} rel={card.url ? "noopener noreferrer" : undefined}>
+                <img src={assetUrl(card.preview)} alt={card.previewAlt} width="1440" height="900" loading="lazy" decoding="async" />
+              </a>
+              <div class="bc-identity">
+                <span class:list={["bc-logo", { "is-ink": card.ink }]}>
+                  {card.logo
+                    ? <img src={assetUrl(card.logo)} alt="" width="320" height="180" loading="lazy" decoding="async" />
+                    : <span class="bc-mono" aria-hidden="true">{brandMonogram(card.name)}</span>}
+                </span>
+                <h3>{card.name}</h3>
+              </div>
               <p>{card.notable}</p>
               <p class="bc-card-links">
                 {card.url && (
@@ -70,11 +75,14 @@ import { benchmarkStudies, brandCollectionPdf, brandMonogram, referenceGaps, ref
         en="These conclusions are from the same checked list. Where no public guidelines page was found, there is no guessed link."
       />
     </p>
-    <ul class="bc-gaps">
+    <div class="bc-grid">
       {
         referenceGaps.map((item) => (
-          <li>
-            <strong>{item.name}</strong>
+          <article class="bc-card">
+            <a class:list={["bc-preview", { "is-mark": item.previewFit === "mark" }]} href={item.url ?? withBase(`brand-collection/references/#${item.anchor}`)} target={item.url ? "_blank" : undefined} rel={item.url ? "noopener noreferrer" : undefined}>
+              <img src={assetUrl(item.preview)} alt={item.previewAlt} width="1440" height="900" loading="lazy" decoding="async" />
+            </a>
+            <h3>{item.name}</h3>
             <p>{item.notable}</p>
             <p class="bc-card-links">
               {item.url && (
@@ -86,10 +94,10 @@ import { benchmarkStudies, brandCollectionPdf, brandMonogram, referenceGaps, ref
                 <Loc zh="查看条目" en="Read the note" />
               </a>
             </p>
-          </li>
+          </article>
         ))
       }
-    </ul>
+    </div>
     <p class="bc-section-note">
       <a href={withBase("brand-collection/references/#aggregators")}><Loc zh="规范聚合站" en="Guideline directories" /></a>
       {" · "}
@@ -109,12 +117,17 @@ import { benchmarkStudies, brandCollectionPdf, brandMonogram, referenceGaps, ref
       {
         benchmarkStudies.map((study) => (
           <article class="bc-card">
-            <p class:list={["bc-logo", { "is-ink": study.ink }]}>
-              {study.logo
-                ? <img src={assetUrl(study.logo)} alt="" width="320" height="180" loading="lazy" decoding="async" />
-                : <span class="bc-mono" aria-hidden="true">{brandMonogram(study.title.zh)}</span>}
-            </p>
-            <h3><Loc zh={study.title.zh} en={study.title.en} /></h3>
+            <a class:list={["bc-preview", { "is-mark": study.previewFit === "mark" }]} href={withBase(study.href)}>
+              <img src={assetUrl(study.preview)} alt={study.previewAlt} width="1440" height="900" loading="lazy" decoding="async" />
+            </a>
+            <div class="bc-identity">
+              <span class:list={["bc-logo", { "is-ink": study.ink }]}>
+                {study.logo
+                  ? <img src={assetUrl(study.logo)} alt="" width="320" height="180" loading="lazy" decoding="async" />
+                  : <span class="bc-mono" aria-hidden="true">{brandMonogram(study.title.zh)}</span>}
+              </span>
+              <h3><Loc zh={study.title.zh} en={study.title.en} /></h3>
+            </div>
             <p>{study.line}</p>
             <p class="bc-card-links">
               <a href={withBase(study.href)}><Loc zh="打开笔记" en="Open the note" /></a>
