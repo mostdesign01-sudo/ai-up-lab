@@ -33,7 +33,7 @@
 
 ## 本地运行与发布
 
-需要 Node.js 20+。
+建议使用 Node.js 22.19+，与工作流的 Node 22 和锁文件中 undici 的最低版本保持一致。
 
 ```bash
 npm ci
@@ -46,7 +46,11 @@ npm run preview
 
 `.github/workflows/deploy.yml` 在 PR 上构建检查，在 main 推送后部署。新目录通过静态 HTML 发布，不需要服务器、数据库或访问时调用模型。
 
-收录 PR 自动合并：`.github/workflows/auto-merge-catalog.yml` 在每次 PR 构建完成后（以及每 6 小时）扫一遍开着的 PR。仓库所有者从本仓库开的、3 天内新开的、非草稿、只改 `data/{cases,html-items,agent-ui,models,image-prompts,changelog}.json` 和 `public/previews/*` 的 PR，会按条目合并进 main（`scripts/merge-catalog-json.mjs` 按 `id` 合并并重算 `meta`），逐个构建通过后推送并触发部署。合不进或构建失败的 PR 会被加上 `catalog-hold` 标签并留言，去掉标签后下一轮重试。改到代码、样式或其他数据的 PR，以及开了超过 3 天的旧 PR，仍需人工审核。
+### 收录 PR 与链接巡检
+
+- `.github/workflows/auto-merge-catalog.yml` 在 PR 的 Pages 构建成功后及每 6 小时运行。只处理仓库所有者在同仓库发起、目标为 main、创建不超过 3 天、无 `catalog-hold` 的 ready PR。只允许六个 `data/{cases,html-items,agent-ui,models,image-prompts,changelog}.json` 文件和 `public/previews/` 直属的 WebP、PNG、JPEG 普通图片文件。按 PR 编号从小到大，固定提交并逐个合并构建。冲突或构建失败会回退该项、标记 hold 并留言。推送前复查资格，已合并批次有变则中止。
+- 清理积压时，先人工核对内容并把需要放行的草稿转为 ready。手动运行 **Auto-merge catalog PRs**，按需勾选 `include_held`（默认关闭），或调整 `max_age_days`（默认 3，按创建时间算 1–365 整天的时长）。二者独立，永远跳过草稿。运行会将符合条件的整批改动推送至 main 并启动 Pages 部署。离线验证用 `node --test scripts/catalog-policy.test.mjs`。
+- **Weekly link check** 每周日 UTC 03:17 或手动独立构建并扫描 `dist/`，在本地站点根下挂载 `/ai-up-lab/`。查看 Actions 摘要或下载 `link-report`。重试、缓存和防爬域名豁免见 `.lychee.toml`。该工作流只读仓库，不触发部署。
 
 分享与订阅：
 - 构建后 `scripts/build-og.mjs` 为每个有本地截图的详情页生成 1200×630 分享卡（`dist/og/<目录>/<slug>.jpg`），`og:image` 指向它；没有截图的页面沿用 `public/og.png`。
@@ -108,7 +112,9 @@ AIHOT 的代码是 MIT；复制代码或实质部分时保留对应版权和许�
 
 `/prompts/` 用图像瀑布流展示提示词与素材，支持按模型和标签筛选，在精选和最新排序之间切换。点击卡片打开页内灯箱，复制当前带 `?item=` 的地址可分享所选资源，按 Esc 关闭。禁用 JavaScript 时卡片直接链接到详情页。
 
-`/search/` 同时搜索五套内容，支持多关键词、目录、任务、难度、内容形式和排序，标题匹配优先，入口位于“更多”菜单。URL 中保留筛选，兼容已有 `?lib=grok`、`?lib=html` 等入口；旧分类页的筛选链接转到全站搜索并保留目录范围。首屏包含最新 24 条静态卡片。翻页或筛选时按需读取 `/search-index.json`，输入关键词后再读取 `/search-terms.json` 补充全文匹配。禁用 JavaScript 时可阅读前 24 条或进入各分类页浏览。
+`/search/` 同时搜索五套内容，支持多关键词、目录、任务、难度、内容形式和排序，标题匹配优先，入口位于“更多”菜单。URL 中保留筛选，兼容已有 `?lib=grok`、`?lib=html` 等入口；旧分类页的筛选链接转到全站搜索并保留目录范围。首屏包含最新 24 条静态卡片。翻页或筛选时按需读取 `/search-index.json`。输入关键词后才启动 `search-worker.js`，由 Pagefind 分片查询五库中英文字段，按结果 ID 关联已有卡片。中文按连续字匹配，多个词取交集。禁用 JavaScript 时可阅读前 24 条或进入各分类页浏览。
+
+全文检索验收请用 `npm run build` 与 `npm run preview`。构建时 Astro 将结构化源暂存于 `.astro/`，`scripts/build-pagefind.mjs` 消费后移除，只为公开详情生成索引。升级 Pagefind 时需复查分片签名与 ID 映射。构建验证同时检查分片完整性、资源总数和首屏卡片。
 
 `/catalog.json` 提供统一目录摘要、原文链接和归属，`/llms.txt` 说明 Agent 入口；原有五套 JSON 下载路径继续保留。`/sitemap.xml` 只列公开目录与详情，不包含内部运营路径、搜索或收藏。
 
