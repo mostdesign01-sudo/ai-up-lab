@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://aiuplab.cn/sitemap.xml

@@ -572,13 +572,13 @@ if (missing.length) {
       const html = await readFile(new URL(`../dist/${section}/${item.slug}/index.html`, import.meta.url), "utf8");
       const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
       if (!image) throw new Error(`Detail page has no og:image: ${section}/${item.slug}`);
-      const local = new URL(image).pathname.replace(/^\/ai-up-lab\//, "");
+      const local = new URL(image).pathname.replace(/^\//, "");
       if (!existsSync(new URL(`../dist/${local}`, import.meta.url))) throw new Error(`Share card is missing: ${section}/${item.slug} -> ${local}`);
       if (local.startsWith("og/")) cards++;
     }
   }
   const rss = await readFile(new URL("../dist/rss.xml", import.meta.url), "utf8");
-  const links = [...rss.matchAll(/<link>([^<]+)<\/link>/g)].slice(1).map(m => new URL(m[1]).pathname.replace(/^\/ai-up-lab\//, ""));
+  const links = [...rss.matchAll(/<link>([^<]+)<\/link>/g)].slice(1).map(m => new URL(m[1]).pathname.replace(/^\//, ""));
   if (links.length < 20) throw new Error(`RSS feed lists only ${links.length} items`);
   for (const link of links) if (!existsSync(new URL(`../dist/${link}index.html`, import.meta.url))) throw new Error(`RSS item points to a missing page: ${link}`);
   console.log(`Share cards verified: ${cards} detail pages use their own card; RSS lists ${links.length} live pages.`);
@@ -689,8 +689,8 @@ const firstPage = actualKeys.slice(0, 24);
 const searchKeys = [...searchPage.matchAll(/ data-key="([^"]+)"/g)].map(match => match[1]);
 const favoriteKeys = [...searchPage.matchAll(/ data-fav-key="([^"]+)"/g)].map(match => match[1]);
 const bytes = Buffer.byteLength(searchPage);
-if (bytes >= 200_000 || searchPage.includes(" data-text=") || !searchPage.includes('data-index="/ai-up-lab/search-index.json"') ||
-    !searchPage.includes('data-worker="/ai-up-lab/search-worker.js"') ||
+if (bytes >= 200_000 || searchPage.includes(" data-text=") || !searchPage.includes('data-index="/search-index.json"') ||
+    !searchPage.includes('data-worker="/search-worker.js"') ||
     JSON.stringify(searchKeys) !== JSON.stringify(firstPage) || JSON.stringify(favoriteKeys) !== JSON.stringify(firstPage)) {
   throw new Error(`Search HTML needs exactly the first 24 cards and favorite buttons, a separate index and less than 200 KB (got ${bytes} bytes).`);
 }
@@ -722,7 +722,7 @@ for (const [lib, path, list] of sources) {
         row.tasks.some(id => !taskIds.includes(id)) || new Set(row.tasks).size !== row.tasks.length ||
         (item.tasks?.length && (item.tasks.length !== row.tasks.length || item.tasks.some(id => !row.tasks.includes(id)))) ||
         (item.previewImage && !row.thumb?.endsWith(item.previewImage)) ||
-        (row.thumb && !existsSync(new URL(`../dist/${row.thumb.replace(/^\/ai-up-lab\//, "")}`, import.meta.url)))) {
+        (row.thumb && !existsSync(new URL(`../dist/${row.thumb.replace(/^\//, "")}`, import.meta.url)))) {
       throw new Error(`Incomplete or inconsistent search result: ${entry.key}`);
     }
     const detail = await readFile(new URL(`../dist/${path}/${item.slug}/index.html`, import.meta.url), "utf8");
@@ -849,7 +849,7 @@ for (const page of brandCollectionPages) {
   const html = await readFile(new URL(`../dist/${page}`, import.meta.url), "utf8");
   for (const [, src] of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)) {
     if (!src.includes("/brand-collection/assets/")) continue;
-    if (!src.startsWith("/ai-up-lab/") || !existsSync(new URL(`../dist/${src.slice("/ai-up-lab/".length)}`, import.meta.url))) {
+    if (!src.startsWith("/") || src.startsWith("//") || !existsSync(new URL(`../dist/${src.slice(1)}`, import.meta.url))) {
       throw new Error(`Missing or incorrectly prefixed brand asset on ${page}: ${src}`);
     }
   }

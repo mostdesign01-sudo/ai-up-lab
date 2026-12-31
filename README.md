@@ -2,7 +2,7 @@
 
 把 AI 用到你的下一件事里。按任务探索教程、工具、界面范例、模型能力和提示词；每条资源附原文链接。
 
-公开站点：https://mostdesign01-sudo.github.io/ai-up-lab/
+公开站点：https://aiuplab.cn/
 
 ## 目录方向
 
@@ -42,7 +42,7 @@ npm run build
 npm run preview
 ```
 
-本地入口为 `http://localhost:4321/ai-up-lab/`。GitHub Pages 的项目路径由 `astro.config.mjs` 的 `base` 决定；改仓库名时同步调整它和 `src/lib/site.ts` 的仓库链接。
+本地入口为 `http://localhost:4321/`。站点域名与路径由 `astro.config.mjs` 的 `site` / `base` 及 `public/CNAME` 决定；改仓库名时同步调整 `src/lib/site.ts` 的仓库链接。
 
 `.github/workflows/deploy.yml` 在 PR 上构建检查，在 main 推送后部署。新目录通过静态 HTML 发布，不需要服务器、数据库或访问时调用模型。
 
@@ -50,7 +50,7 @@ npm run preview
 
 - `.github/workflows/auto-merge-catalog.yml` 在 PR 的 Pages 构建成功后及每 6 小时运行。只处理仓库所有者在同仓库发起、目标为 main、创建不超过 3 天、无 `catalog-hold` 的 ready PR。只允许六个 `data/{cases,html-items,agent-ui,models,image-prompts,changelog}.json` 文件和 `public/previews/` 直属的 WebP、PNG、JPEG 普通图片文件。按 PR 编号从小到大，固定提交并逐个合并构建。冲突或构建失败会回退该项、标记 hold 并留言。推送前复查资格，已合并批次有变则中止。
 - 清理积压时，先人工核对内容并把需要放行的草稿转为 ready。手动运行 **Auto-merge catalog PRs**，按需勾选 `include_held`（默认关闭），或调整 `max_age_days`（默认 3，按创建时间算 1–365 整天的时长）。二者独立，永远跳过草稿。运行会将符合条件的整批改动推送至 main 并启动 Pages 部署。离线验证用 `node --test scripts/catalog-policy.test.mjs`。
-- **Weekly link check** 每周日 UTC 03:17 或手动独立构建并扫描 `dist/`，在本地站点根下挂载 `/ai-up-lab/`。查看 Actions 摘要或下载 `link-report`。重试、缓存和防爬域名豁免见 `.lychee.toml`。该工作流只读仓库，不触发部署。
+- **Weekly link check** 每周日 UTC 03:17 或手动独立构建并扫描 `dist/`。查看 Actions 摘要或下载 `link-report`。重试、缓存和防爬域名豁免见 `.lychee.toml`。该工作流只读仓库，不触发部署。
 
 分享与订阅：
 - 构建后 `scripts/build-og.mjs` 为每个有本地截图的详情页生成 1200×630 分享卡（`dist/og/<目录>/<slug>.jpg`），`og:image` 指向它；没有截图的页面沿用 `public/og.png`。

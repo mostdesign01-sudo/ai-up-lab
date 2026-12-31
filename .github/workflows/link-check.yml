@@ -24,10 +24,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Mount the Pages project below the local site root
-        run: |
-          mkdir -p "$RUNNER_TEMP/site"
-          ln -s "$GITHUB_WORKSPACE/dist" "$RUNNER_TEMP/site/ai-up-lab"
       - uses: actions/cache/restore@v4
         id: cache
         with:
@@ -41,8 +37,8 @@ jobs:
         with:
           args: >-
             --config .lychee.toml --no-progress
-            --root-dir '${{ runner.temp }}/site'
-            --remap '^https://mostdesign01-sudo[.]github[.]io/ai-up-lab/ file://${{ github.workspace }}/dist/'
+            --root-dir '${{ github.workspace }}/dist'
+            --remap '^https://aiuplab[.]cn/ file://${{ github.workspace }}/dist/'
             dist/
           format: markdown
           output: lychee/report.md

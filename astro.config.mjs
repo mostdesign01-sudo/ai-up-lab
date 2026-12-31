@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 
-const base = "/ai-up-lab";
+const base = "";
 
 function walk(node, visit) {
   visit(node);
@@ -80,8 +80,8 @@ function brandCollectionLinkAttrs() {
 }
 
 export default defineConfig({
-  site: "https://mostdesign01-sudo.github.io",
-  base,
+  site: "https://aiuplab.cn",
+  base: "/",
   trailingSlash: "always",
   markdown: {
     remarkPlugins: [prefixBrandCollectionAssets],
