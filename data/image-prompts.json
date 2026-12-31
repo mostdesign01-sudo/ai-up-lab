@@ -1,11 +1,193 @@
 {
   "meta": {
-    "updatedAt": "2026-09-16T01:30:00Z",
+    "updatedAt": "2026-12-29T10:54:42Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.0.3",
-    "count": 3
+    "version": "1.0.4",
+    "count": 7
   },
   "items": [
+    {
+      "id": "sdxl-harbor",
+      "slug": "sdxl-harbor",
+      "title": "用水彩画出海港里的视线",
+      "titleEn": "A watercolor gaze across a harbor",
+      "hook": "用人物的视线把观众引向远处的帆船。",
+      "hookEn": "Lead the viewer toward distant sailboats through a figure’s gaze.",
+      "summary": "Jerry M Pearson 的 Stable Diffusion XL 示例用一个安静的动作安排前景人物与远处帆船，再用晴天和水彩限定光线与质感。可以只替换远景，观察视线是否还连得上。",
+      "summaryEn": "Jerry M Pearson’s Stable Diffusion XL example connects a foreground figure to distant sails through a quiet gesture. Sunlight and watercolor define the texture. Swap the distant subject and check whether the gaze still leads there.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AI_created_image_of_a_boy_watching_sail_boats_in_an_ocean_harbor.png",
+      "previewImage": "/previews/sdxl-harbor.webp",
+      "featured": true,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "英文提示词原样摘自作者的文件说明，沿用 CC BY-SA 4.0。图片单独标注 CC0 1.0。作者未在这段说明中给出种子。",
+      "qualityNoteEn": "The English prompt is an unchanged excerpt from the author’s description under CC BY-SA 4.0. The image is separately marked CC0 1.0. The description gives no seed.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。说明明确标注 Stable Diffusion XL、提示者和完整英文句子。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。已核对原文、图片与许可链接（HTTP 200），未调用模型。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. The description identifies Stable Diffusion XL, the prompter and the full English sentence. Preview taken in Chrome with Playwright and converted to WebP using Sharp. Checked the original prompt, example and license links (HTTP 200). No generation was run.",
+      "tasks": [
+        "create"
+      ],
+      "modelTag": "stable-diffusion-xl",
+      "sourceLabel": "维基共享资源的水彩示例",
+      "sourceLabelEn": "Watercolor on Wikimedia Commons",
+      "sourceBy": "Jerry M Pearson",
+      "author": "Jerry M Pearson",
+      "promptEn": "A boy in swimming shorts pensively looking out over the ocean at some sail boats, sunny day, detailed watercolor painting.",
+      "tags": [
+        "single-prompt",
+        "watercolor",
+        "illustration",
+        "composition"
+      ],
+      "secondaryUrls": [
+        {
+          "label": "文件许可 CC0 1.0",
+          "labelEn": "File under CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "label": "说明文字许可 CC BY-SA 4.0",
+          "labelEn": "Description under CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "previewCredit": "Jerry M Pearson · Wikimedia Commons · CC0 1.0，截取原图区域",
+      "previewCreditEn": "Jerry M Pearson · Wikimedia Commons · CC0 1.0, image area only",
+      "updatedAt": "2026-12-29T10:54:39Z"
+    },
+    {
+      "id": "flux-lunar-horse",
+      "slug": "flux-lunar-horse",
+      "title": "把骑马的宇航员放到月面上",
+      "titleEn": "An astronaut on horseback on the Moon",
+      "hook": "用摄影语气、一个动作和一个地点组合超现实画面。",
+      "hookEn": "Combine a photographic cue, an action and a location for a surreal scene.",
+      "summary": "VulcanSphere 在 Le Chat 中用一句话指定摄影感、骑马动作和月面环境。页面还列出其他模型的版本，适合对照不同画面如何安排骑手、马匹与地平线。",
+      "summaryEn": "VulcanSphere used a short prompt in Le Chat to combine a photographic look, a rider and the lunar surface. Other model versions on the page let you compare the rider, horse and horizon.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Astronaut_Riding_a_Horse_(FLUX_1.1_Pro).webp",
+      "previewImage": "/previews/flux-lunar-horse.webp",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "文件名标明 FLUX 1.1 Pro，说明正文简写为 Flux Pro。英文原文沿用 CC BY-SA 4.0，图片为 CC0 1.0。未补写镜头参数。",
+      "qualityNoteEn": "The filename specifies FLUX 1.1 Pro and the description says Flux Pro. The unchanged prompt is under CC BY-SA 4.0 and the image under CC0 1.0. No lens settings were supplied.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。核对标题中的版本、作者和说明内独立代码段。句尾标点位于原文代码段外。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。已核对原文、图片与许可链接（HTTP 200），未调用模型。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. Checked the version in the title and the author. The final period is outside the prompt’s code span. Preview taken in Chrome with Playwright and converted to WebP using Sharp. Checked the original prompt, example and license links (HTTP 200). No generation was run.",
+      "tasks": [
+        "create"
+      ],
+      "modelTag": "flux-1.1-pro",
+      "sourceLabel": "维基共享资源的月面示例",
+      "sourceLabelEn": "Lunar scene on Wikimedia Commons",
+      "sourceBy": "VulcanSphere",
+      "author": "VulcanSphere",
+      "promptEn": "a photograph of an astronaut riding a horse on moon",
+      "tags": [
+        "single-prompt",
+        "photography",
+        "surreal",
+        "composition"
+      ],
+      "secondaryUrls": [
+        {
+          "label": "文件许可 CC0 1.0",
+          "labelEn": "File under CC0 1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "label": "说明文字许可 CC BY-SA 4.0",
+          "labelEn": "Description under CC BY-SA 4.0",
+          "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "previewCredit": "VulcanSphere · Wikimedia Commons · CC0 1.0，截取原图区域",
+      "previewCreditEn": "VulcanSphere · Wikimedia Commons · CC0 1.0, image area only",
+      "updatedAt": "2026-12-29T10:54:38Z"
+    },
+    {
+      "id": "infinity-sign",
+      "slug": "infinity-sign",
+      "title": "让猫举起一块写着字的牌子",
+      "titleEn": "A cat holding a handwritten sign",
+      "hook": "用同一块标牌检查短句拼写和换行。",
+      "hookEn": "Check spelling and line breaks on a short sign.",
+      "summary": "FoundationVision 在同一行放出 Infinity 2B 和 8B 的结果。读原文时先看猫和牌子的相对位置，再逐字检查引号里的句子如何分行。这里展示右侧的 8B 示例。",
+      "summaryEn": "FoundationVision shows Infinity 2B and 8B side by side. Check where the cat holds the sign, then compare spelling and line breaks against the quoted phrase. This card shows the 8B result on the right.",
+      "sourceUrl": "https://github.com/FoundationVision/Infinity#infinity-8b-vs-infinity-2b",
+      "previewImage": "/previews/infinity-sign.webp",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "取自仓库 README 的单条示例，沿用项目 MIT 声明。单张样图不足以判断不同模型的文字准确率。",
+      "qualityNoteEn": "This example comes from the repository README under its MIT notice. A single image cannot establish text-rendering accuracy.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。核对对照表英文行、8B 列示例 1r.webp 与仓库 LICENSE。WebP 的版权字段附 MIT 声明。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。已核对原文、图片与许可链接（HTTP 200），未调用模型。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. Checked the English row, the 8B example 1r.webp and LICENSE. The WebP copyright field includes the MIT notice. Preview taken in Chrome with Playwright and converted to WebP using Sharp. Checked the original prompt, example and license links (HTTP 200). No generation was run.",
+      "tasks": [
+        "create"
+      ],
+      "modelTag": "infinity-8b",
+      "sourceLabel": "Infinity 模型对照表",
+      "sourceLabelEn": "Infinity model comparison",
+      "sourceBy": "FoundationVision",
+      "author": "FoundationVision",
+      "promptEn": "a cat holds a sign with the text 'Diffusion is dead'",
+      "tags": [
+        "single-prompt",
+        "typography",
+        "animals",
+        "lettering"
+      ],
+      "secondaryUrls": [
+        {
+          "label": "仓库 MIT 许可全文",
+          "labelEn": "Full MIT license",
+          "url": "https://github.com/FoundationVision/Infinity/blob/main/LICENSE"
+        }
+      ],
+      "previewCredit": "© 2024 FoundationVision · MIT · 取自 8B 一栏",
+      "previewCreditEn": "© 2024 FoundationVision · MIT · 8B column",
+      "updatedAt": "2026-12-29T10:54:37Z"
+    },
+    {
+      "id": "imagen-logo",
+      "slug": "imagen-logo",
+      "title": "把行业和名称写进标志提示词",
+      "titleEn": "A reusable prompt for a company logo",
+      "hook": "保留纯色背景，替换行业和名称来比较标志方案。",
+      "hookEn": "Hold the background constant and vary the industry and name to compare logos.",
+      "summary": "Google Cloud 的 Imagen 3 指南把风格、行业和公司名拆成三个可替换项。这里保留软件公司 Silo 的英文例句，观察不同方案怎样处理字标和图形。",
+      "summaryEn": "Google Cloud’s Imagen 3 guide separates style, industry and company name. Use its original English Silo example to compare how the alternatives combine lettering and a symbol.",
+      "sourceUrl": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide#prompt-parameterization",
+      "previewImage": "/previews/imagen-logo.webp",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "英文例句与示例图按指南页脚的 CC BY 4.0 署名。用于构思时仍要检查拼写、缩小后的辨识度和商标风险。",
+      "qualityNoteEn": "The original example and image are credited under the guide’s CC BY 4.0 notice. Check spelling, legibility at small sizes and trademark issues before use.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。核对 Prompt parameterization 第 2 例和对应图片的 Imagen 3 标注。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。已核对原文、图片与许可链接（HTTP 200），未调用模型。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. Checked the second Prompt parameterization example and its Imagen 3 image label. Preview taken in Chrome with Playwright and converted to WebP using Sharp. Checked the original prompt, example and license links (HTTP 200). No generation was run.",
+      "tasks": [
+        "create"
+      ],
+      "modelTag": "imagen-3",
+      "sourceLabel": "Imagen 参数化提示词指南",
+      "sourceLabelEn": "Imagen parameterization guide",
+      "sourceBy": "Google Cloud",
+      "author": "Google Cloud",
+      "promptEn": "A modern logo for a software company on a solid color background. Include the text Silo.",
+      "tags": [
+        "single-prompt",
+        "design",
+        "typography",
+        "logo"
+      ],
+      "secondaryUrls": [
+        {
+          "label": "指南内容许可 CC BY 4.0",
+          "labelEn": "Guide content under CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "previewCredit": "Google Cloud · CC BY 4.0 · 截取软件公司示例前两幅",
+      "previewCreditEn": "Google Cloud · CC BY 4.0 · cropped to the first two software logo examples",
+      "updatedAt": "2026-12-29T10:54:36Z"
+    },
     {
       "id": "deepblue-fail-3x3",
       "slug": "deepblue-fail-3x3",

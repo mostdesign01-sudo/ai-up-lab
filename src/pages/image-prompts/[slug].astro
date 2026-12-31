@@ -52,7 +52,9 @@ const others = listImagePrompts().filter((other) => other.id !== item.id);
       <Crumb lib="image-prompts" id={item.id} />
       <div class="badges">
         <Badge kind="approval" label={modelTag} />
-        <Badge kind="community" label={ui.badge.community.zh} labelEn={ui.badge.community.en} />
+        {item.author
+          ? <Badge label={item.author} labelEn={item.authorEn ?? item.author} />
+          : <Badge kind="community" label={ui.badge.community.zh} labelEn={ui.badge.community.en} />}
         {item.featured && <Badge kind="featured" label={ui.badge.featured.zh} labelEn={ui.badge.featured.en} />}
         <Stars value={item.stars} />
       </div>

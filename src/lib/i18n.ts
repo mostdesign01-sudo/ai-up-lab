@@ -489,8 +489,8 @@ export const ui = {
     },
     indexTitle: { zh: "图像提示词 · AI UP LAB", en: "Image prompts · AI UP LAB" },
     indexDesc: {
-      zh: "AI UP LAB 的 图像提示词看板：GPT-Image-2.5 / ChatGPT Images 2.5 的提示词画廊、案例合集与可抄的提示词，首条 img.dsxzai.com。",
-      en: "AI UP LAB’s Image prompts board: prompt galleries, case roundups, and copyable prompts for GPT-Image-2.5 / ChatGPT Images 2.5, starting with img.dsxzai.com.",
+      zh: "按模型浏览图像提示词、画廊和示例，对照原文、作者署名与画面效果。",
+      en: "Browse image prompts and galleries by model. Compare original wording, creator credits and example images.",
     },
     list: { zh: "提示词条目列表", en: "Prompt entry list" },
     model: { zh: "模型", en: "Model" },

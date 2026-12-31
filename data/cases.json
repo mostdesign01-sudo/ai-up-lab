@@ -1,6 +1,259 @@
 {
   "cases": [
     {
+      "id": "toolcraft",
+      "slug": "toolcraft",
+      "title": "用 Toolcraft 定制图片处理工具",
+      "titleEn": "Build a personal design tool with Toolcraft",
+      "hook": "把反复调整图片样式的步骤做成带滑杆的小工具。",
+      "hookEn": "Turn repeated image adjustments into a small app with sliders.",
+      "summary": "Pixel Point 提供了带缩放画布、颜色控件和文件上传器的 React 起点。把经常重复的一步交给编程助手，例如给一批图片加字符画效果，再把最常调整的选项放到界面上。",
+      "summaryEn": "Pixel Point provides a React starter with a zoomable canvas, color controls and file uploaders. Ask a coding agent to apply an effect such as ASCII art to images, then expose the settings you change most.",
+      "sourceUrl": "https://toolcraft.sh/",
+      "previewImage": "/previews/toolcraft.webp",
+      "featured": true,
+      "publishedAt": "2026-06-30",
+      "qualityNote": "适合反复试版式、颜色和密度的设计师。需要本地开发环境和编程助手。这里依据作者示例整理，未创建或运行应用。",
+      "qualityNoteEn": "Useful for designers who repeatedly adjust layout, color and density. You need a local development setup and a coding agent. This walkthrough follows the authors’ examples. No app was created or run.",
+      "secondaryUrls": [
+        "https://github.com/pixel-point/toolcraft",
+        "https://pixelpoint.io/blog/how-to-craft-personal-design-tools-with-toolcraft/"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对官网案例、MIT 仓库和 Pixel Point 文章。公开日期取文章页首 June 30, 2026。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the examples, MIT repository and Pixel Point article dated June 30, 2026. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "kind": "tool",
+      "categories": [
+        "design",
+        "coding"
+      ],
+      "role": "Toolcraft",
+      "sourceType": "official-docs",
+      "difficulty": "intermediate",
+      "hasRoutine": false,
+      "hasSkill": false,
+      "hasMultiAgent": false,
+      "requiresApproval": false,
+      "connectors": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Base UI"
+      ],
+      "language": "zh",
+      "landing": {
+        "what": "先把一次设计操作拆成输入、可调参数和输出。例如输入一张照片，用滑杆调节字符密度，观察明暗层次能否保留。",
+        "whatEn": "Define an input, a control and an output. For example, use one photo and vary character density with a slider to see whether shadows and highlights survive.",
+        "steps": [
+          {
+            "title": "挑一件经常返工的事",
+            "titleEn": "Choose one recurring revision",
+            "body": "用一张有使用权的样图列出重复步骤。先保留上传、字符密度、预览三个环节。",
+            "bodyEn": "List the repeated steps with a sample image you can use. Start with upload, density and a preview.",
+            "links": [
+              {
+                "href": "https://toolcraft.sh/",
+                "label": "看设计案例",
+                "labelEn": "Browse case studies"
+              }
+            ]
+          },
+          {
+            "title": "从空项目开始",
+            "titleEn": "Start in an empty project",
+            "body": "参考仓库的 Getting started，在空目录按说明创建项目。请助手先把上传的图放到画布，再接入一个调节密度的滑杆。",
+            "bodyEn": "Follow Getting started in an empty directory. Ask your agent to place an uploaded image on the canvas and connect one density slider.",
+            "links": [
+              {
+                "href": "https://github.com/pixel-point/toolcraft",
+                "label": "读项目说明",
+                "labelEn": "Read the setup guide"
+              }
+            ]
+          },
+          {
+            "title": "用两种图片检查效果",
+            "titleEn": "Check two different images",
+            "body": "用一张明暗对比强的照片和一张浅色照片试同一档密度。检查缩放后能否辨认主体，再决定是否需要增加对比度选项。",
+            "bodyEn": "Try the same density on a high-contrast image and a pale one. Zoom out and see whether the subject remains clear before adding a contrast control.",
+            "links": [
+              {
+                "href": "https://pixelpoint.io/blog/how-to-craft-personal-design-tools-with-toolcraft/",
+                "label": "读团队制作过程",
+                "labelEn": "Read the team’s process"
+              }
+            ]
+          }
+        ],
+        "boundaries": [
+          {
+            "text": "先用非敏感样图。接入外部模型前确认素材许可和传输范围。",
+            "textEn": "Start with a non-sensitive image. Check rights and data handling before connecting an external model."
+          }
+        ],
+        "previewCredit": "Pixel Point 的 Toolcraft 首页",
+        "previewCreditEn": "Toolcraft homepage by Pixel Point"
+      },
+      "updatedAt": "2026-12-29T10:54:40Z"
+    },
+    {
+      "id": "crawl4ai",
+      "slug": "crawl4ai",
+      "title": "Crawl4AI 0.9.7 的 PDF 下载与缓存规则",
+      "titleEn": "PDF downloads and caching in Crawl4AI 0.9.7",
+      "hook": "保存直接打开的 PDF，避免把服务器故障页留进缓存。",
+      "hookEn": "Save directly linked PDFs and keep server errors out of the cache.",
+      "summary": "开启 accept_downloads 后，原来会交给浏览器查看器打开的 PDF 链接也能保存文件。此版还会跳过最终返回服务器错误的页面缓存，方便下次重新获取资料。",
+      "summaryEn": "With accept_downloads enabled, links that previously opened PDFs in the browser viewer now save files. Responses ending in server errors are excluded from the cache so a later request can fetch the page again.",
+      "sourceUrl": "https://github.com/unclecode/crawl4ai/releases/tag/v0.9.7",
+      "previewImage": "/previews/crawl4ai.webp",
+      "featured": false,
+      "publishedAt": "2026-12-24",
+      "qualityNote": "适合整理获准下载的公开资料。页面内嵌的 PDF 不在此次改动范围，部分找不到资源的响应仍会缓存。未执行抓取或下载。复用项目时请查看随版本发布的附加署名要求。",
+      "qualityNoteEn": "Useful for collecting documents you have permission to download. Embedded PDFs are outside this change and some missing-page responses remain cached. No crawl or download was run. Check the additional attribution terms in the tagged license.",
+      "secondaryUrls": [
+        "https://github.com/unclecode/crawl4ai/blob/v0.9.7/CHANGELOG.md",
+        "https://github.com/unclecode/crawl4ai/blob/v0.9.7/LICENSE"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。GitHub Releases 的发布时间为 2026-12-24T11:57:08Z。已对照同一标签的 CHANGELOG.md。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。版本许可页 HTTP 200，列有 Apache 2.0 正文及附加署名要求。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. GitHub Releases lists 2026-12-24T11:57:08Z as the release time. Cross-checked CHANGELOG.md at the same tag. Preview taken in Chrome with Playwright and converted to WebP using Sharp. The tagged license (HTTP 200) includes Apache 2.0 text and an additional attribution requirement.",
+      "kind": "news",
+      "categories": [
+        "research",
+        "coding",
+        "automation"
+      ],
+      "role": "Crawl4AI",
+      "sourceType": "official-launch",
+      "difficulty": "intermediate",
+      "hasRoutine": false,
+      "hasSkill": false,
+      "hasMultiAgent": false,
+      "requiresApproval": false,
+      "connectors": [
+        "Python",
+        "Chromium"
+      ],
+      "language": "zh",
+      "updatedAt": "2026-12-29T10:54:26Z"
+    },
+    {
+      "id": "ollama",
+      "slug": "ollama",
+      "title": "Ollama 0.40.26 的对话缓存与流式输出",
+      "titleEn": "Ollama 0.40.26 prompt caching and streaming",
+      "hook": "排查改写回复后变慢的多轮对话和长文本输出。",
+      "hookEn": "Investigate slow follow-ups after editing a reply and streaming long answers.",
+      "summary": "Ollama 的发布说明提到两条不同的处理路径。客户端改过上一轮回复再发回时，MLX 运行器会保留提示缓存。兼容 OpenAI 的 Responses API 也调整了长回复的流式输出。",
+      "summaryEn": "Ollama describes two changes. The MLX runner retains the prompt cache when a client edits and resubmits a reply. The OpenAI-compatible Responses API also changes how long replies are streamed.",
+      "sourceUrl": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "previewImage": "/previews/ollama.webp",
+      "featured": false,
+      "publishedAt": "2026-12-24",
+      "qualityNote": "排查延迟时可以分开检查运行器和接口。缓存变化针对 MLX，不能据此推算其他后端的提速幅度。未运行本地推理。",
+      "qualityNoteEn": "Check the runner and the API separately when diagnosing latency. The cache change concerns MLX. No speedup is inferred for other backends and no local inference was run.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。GitHub Releases 的发布时间为 2026-12-24T04:43:37Z。已对照版本号与更新正文。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。版本许可页 HTTP 200，列有 MIT。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. GitHub Releases lists 2026-12-24T04:43:37Z as the release time. Checked the tag and release notes. Preview taken in Chrome with Playwright and converted to WebP using Sharp. The tagged license (HTTP 200) includes MIT.",
+      "kind": "news",
+      "categories": [
+        "coding",
+        "engineering"
+      ],
+      "role": "Ollama",
+      "sourceType": "official-launch",
+      "difficulty": "intermediate",
+      "hasRoutine": false,
+      "hasSkill": false,
+      "hasMultiAgent": false,
+      "requiresApproval": false,
+      "connectors": [
+        "MLX",
+        "Claude Code",
+        "Responses API"
+      ],
+      "language": "zh",
+      "secondaryUrls": [
+        "https://github.com/ollama/ollama/blob/v0.40.26/LICENSE"
+      ],
+      "updatedAt": "2026-12-29T10:54:25Z"
+    },
+    {
+      "id": "github-mcp-server",
+      "slug": "github-mcp-server",
+      "title": "GitHub MCP Server 2.4.2 的逐行历史查询",
+      "titleEn": "Line history in GitHub MCP Server 2.4.2",
+      "hook": "让助手追溯一行代码的来历，检查提交还有哪些文件没看完。",
+      "hookEn": "Trace a line of code and check whether a commit has more changed files to review.",
+      "summary": "get_file_blame 已可在常规模式下查询代码行对应的提交。接着调用 get_commit 时，助手能获知是否还有更多变更文件，便于在解释一次改动前继续补读。",
+      "summaryEn": "The regular toolset now includes get_file_blame to trace lines to commits. A following get_commit call can flag additional changed files, helping an agent finish reading before explaining an edit.",
+      "sourceUrl": "https://github.com/github/github-mcp-server/releases/tag/v2.4.2",
+      "previewImage": "/previews/github-mcp-server.webp",
+      "featured": false,
+      "publishedAt": "2026-12-22",
+      "qualityNote": "适合代码评审前还原上下文。逐行记录只能定位提交，设计原因仍需对照讨论。访问范围取决于仓库权限，未连接账户。",
+      "qualityNoteEn": "Useful for review preparation. Line history identifies a commit. Read its discussion to understand intent. Repository permissions still apply and no account was connected.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。GitHub Releases 的发布时间为 2026-12-22T14:34:40Z。已对照版本号与更新正文。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。版本许可页 HTTP 200，列有 MIT。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. GitHub Releases lists 2026-12-22T14:34:40Z as the release time. Checked the tag and release notes. Preview taken in Chrome with Playwright and converted to WebP using Sharp. The tagged license (HTTP 200) includes MIT.",
+      "kind": "news",
+      "categories": [
+        "coding",
+        "automation"
+      ],
+      "role": "GitHub MCP Server",
+      "sourceType": "official-launch",
+      "difficulty": "intermediate",
+      "hasRoutine": false,
+      "hasSkill": false,
+      "hasMultiAgent": false,
+      "requiresApproval": false,
+      "connectors": [
+        "GitHub",
+        "MCP"
+      ],
+      "language": "zh",
+      "secondaryUrls": [
+        "https://github.com/github/github-mcp-server/blob/v2.4.2/LICENSE"
+      ],
+      "updatedAt": "2026-12-29T10:54:24Z"
+    },
+    {
+      "id": "google-stitch",
+      "slug": "google-stitch",
+      "title": "Google Stitch 多屏界面草图",
+      "titleEn": "Google Stitch for multi-screen design",
+      "hook": "描述用户要完成的事，把几种界面方案放在同一张画布上。",
+      "hookEn": "Describe a user goal and compare interface ideas on one canvas.",
+      "summary": "Google Labs 的 Stitch 支持用文字、图片或代码提供设计上下文。可以从“顾客要快速改约”这类目标出发，比较不同屏幕安排，再把选出的页面连成原型。",
+      "summaryEn": "Google Labs describes a design canvas that accepts text, images or code as context. Start with a goal such as rescheduling an appointment, compare screen layouts and connect selected screens into a prototype.",
+      "sourceUrl": "https://stitch.google.com/",
+      "previewImage": "/previews/google-stitch.webp",
+      "featured": false,
+      "publishedAt": "2026-03-18",
+      "qualityNote": "适合讨论用户动线和页面取舍。公开页可看输入入口，实际生成可能需要账户。未登录、上传文件或生成原型。",
+      "qualityNoteEn": "Useful for reviewing user flows and layout choices. The public page shows a prompt field. Generation may require an account. No sign-in, upload or prototype generation was attempted.",
+      "secondaryUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。旧入口跳至 stitch.google.com，等待嵌入页显示移动端与网页说明、输入框。日期取 Google Labs 的画布改版公告，非产品首发。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. The old URL redirected to stitch.google.com. The embedded page showed a design field and mobile and web copy. The date is for the Google Labs canvas announcement, not the initial product launch. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "kind": "tool",
+      "categories": [
+        "design",
+        "content"
+      ],
+      "role": "Google Stitch",
+      "sourceType": "official-docs",
+      "difficulty": "starter",
+      "hasRoutine": false,
+      "hasSkill": false,
+      "hasMultiAgent": false,
+      "requiresApproval": false,
+      "connectors": [
+        "Google Labs"
+      ],
+      "language": "zh",
+      "updatedAt": "2026-12-29T10:54:21Z"
+    },
+    {
       "id": "lobsterai",
       "slug": "lobsterai",
       "title": "LobsterAI（有道龙虾）：本机办公助手，读文件、改 Office，手机也能下任务",
@@ -23902,11 +24155,23 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-12T12:45:00Z",
+    "updatedAt": "2026-12-29T10:54:42Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.139",
-    "count": 345,
+    "version": "1.4.140",
+    "count": 350,
     "sourcesCrawled": [
+      "https://toolcraft.sh/",
+      "https://github.com/pixel-point/toolcraft",
+      "https://pixelpoint.io/blog/how-to-craft-personal-design-tools-with-toolcraft/",
+      "https://github.com/unclecode/crawl4ai/releases/tag/v0.9.7",
+      "https://github.com/unclecode/crawl4ai/blob/v0.9.7/CHANGELOG.md",
+      "https://github.com/unclecode/crawl4ai/blob/v0.9.7/LICENSE",
+      "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "https://github.com/ollama/ollama/blob/v0.40.26/LICENSE",
+      "https://github.com/github/github-mcp-server/releases/tag/v2.4.2",
+      "https://github.com/github/github-mcp-server/blob/v2.4.2/LICENSE",
+      "https://stitch.google.com/",
+      "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-ai-ui-design/",
       "https://openpencil.dev/",
       "https://github.com/open-pencil/open-pencil",
       "https://openpencil.dev/programmable/mcp-server",

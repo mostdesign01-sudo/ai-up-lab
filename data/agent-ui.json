@@ -1,6 +1,159 @@
 {
   "items": [
     {
+      "id": "dithercn",
+      "slug": "dithercn",
+      "title": "dithercn 抖色背景与图表",
+      "titleEn": "Dithercn backgrounds and charts",
+      "hook": "给助手一张示例图，让它按项目配色做出颗粒渐变。",
+      "hookEn": "Give your agent an example and build a dithered gradient in your own palette.",
+      "summary": "dithercn 把抖色效果做成可修改的 shadcn 组件。先从极光背景或仪表盘挑一个例子，再把配色和动效要求交给编程助手。仓库还提供讲解引擎用法的 Skill。",
+      "summaryEn": "Dithercn offers editable shadcn components. Start with an aurora or gauge and give a coding agent your palette and motion constraints. The repository includes a skill for the rendering engine.",
+      "sourceUrl": "https://dithercn.dev/",
+      "previewImage": "/previews/dithercn.webp",
+      "featured": false,
+      "publishedAt": "2026-10-15",
+      "qualityNote": "适合比较点阵密度对小字辨识度的影响。示例依赖前端环境，未在项目里安装或测量渲染开销。",
+      "qualityNoteEn": "Compare how dot density affects small labels. The examples need a frontend setup. Installation and rendering cost were not tested.",
+      "secondaryUrls": [
+        "https://github.com/polishedsh/dithercn"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。主页可见示例和引擎文档入口。旧仓库地址已转到 polishedsh/dithercn，README 标 MIT。公开时间以 GitHub 仓库创建日近似，未见正式发行日。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. The homepage links to examples and engine docs. The older repository redirects to polishedsh/dithercn, marked MIT. The repository creation date approximates public availability. No formal release date was found. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "background",
+        "ui",
+        "motion"
+      ],
+      "tags": [
+        "dither",
+        "shader",
+        "shadcn",
+        "react"
+      ],
+      "tasks": [
+        "create",
+        "code"
+      ],
+      "promptHint": "保留标题的纯色底，只给背景加抖色。给出静态版本，尊重减少动态效果的偏好。",
+      "promptHintEn": "Keep a solid surface behind the heading. Dither only the background and offer a still version for reduced motion.",
+      "updatedAt": "2026-12-29T10:54:42Z"
+    },
+    {
+      "id": "nexus-ui",
+      "slug": "nexus-ui",
+      "title": "Nexus UI 多模型输入框",
+      "titleEn": "Nexus UI model picker and composer",
+      "hook": "在同一个输入框里安排模型切换、附件和发送操作。",
+      "hookEn": "Fit model selection, attachments and sending into one composer.",
+      "summary": "Nexus UI 把模型选择、输入区和附件分成可组合的部件。首页把几种布局与代码并排展示，适合研究窄屏里哪些操作要留在发送按钮旁边。",
+      "summaryEn": "Nexus UI separates model selection, text entry and attachments. Its homepage pairs example layouts with code so you can decide which actions belong next to Send on a narrow screen.",
+      "sourceUrl": "https://nexus-ui.dev/",
+      "previewImage": "/previews/nexus-ui.webp",
+      "featured": false,
+      "publishedAt": "2026-02-20",
+      "qualityNote": "可借用交互布局。界面中的模型名称只是示例，接入服务仍需自行配置，未调用模型。",
+      "qualityNoteEn": "The layouts are useful references. Model names in the interface are examples. Service access requires separate configuration and was not tested.",
+      "secondaryUrls": [
+        "https://github.com/victorcodess/nexus-ui"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对预览、组件目录及 victorcodess/nexus-ui 的 MIT 标记。日期取仓库创建日，近似公开时间。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the examples, component list and MIT notice in victorcodess/nexus-ui. The repository creation date approximates public availability. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "ui"
+      ],
+      "tags": [
+        "react",
+        "model-selector",
+        "attachments",
+        "chat"
+      ],
+      "tasks": [
+        "code",
+        "create"
+      ],
+      "promptHint": "在窄屏保留发送键和模型名，附件允许逐项删除。给键盘焦点和上传失败各画一个状态。",
+      "promptHintEn": "Keep Send and the model name visible on narrow screens. Allow individual attachment removal and show focus and upload errors.",
+      "updatedAt": "2026-12-29T10:54:33Z"
+    },
+    {
+      "id": "onlook",
+      "slug": "onlook",
+      "title": "Onlook 在运行中的页面上改设计",
+      "titleEn": "Onlook visual editing for a running app",
+      "hook": "在画布上选中页面元素，把间距调整交给编程助手。",
+      "hookEn": "Select an element on the canvas and ask your coding agent to refine its spacing.",
+      "summary": "Onlook 是在本机项目上工作的可视化编辑器。设计师能一边看运行中的页面，一边指出要调整的部分，再把代码改动交给团队审阅。官网列出 Claude 和 Codex。",
+      "summaryEn": "Onlook is a local-first visual editor. Designers can point to changes in a running app and hand the resulting code to their team for review. The site lists Claude and Codex.",
+      "sourceUrl": "https://www.onlook.com/",
+      "previewImage": "/previews/onlook.webp",
+      "featured": false,
+      "publishedAt": "2025-05-29",
+      "qualityNote": "适合把视觉反馈落到具体元素。桌面应用和助手账户需分开准备，未安装应用或导入代码。",
+      "qualityNoteEn": "Useful for tying visual feedback to a particular element. Prepare the desktop app and agent access separately. No installation or project import was attempted.",
+      "secondaryUrls": [
+        "https://github.com/onlook-dev/onlook",
+        "https://news.ycombinator.com/item?id=44127653"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对官网编辑器示例及 Apache-2.0 仓库。日期取 Show HN 展示帖的 UTC 日期，非当前桌面版发行日。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the editor example and Apache-2.0 repository. The date is the UTC day of the Show HN post, not a desktop release date. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "ui"
+      ],
+      "tags": [
+        "visual-editor",
+        "canvas",
+        "code",
+        "design"
+      ],
+      "tasks": [
+        "create",
+        "code"
+      ],
+      "promptHint": "只改选中卡片的内边距，先说明影响哪些共享样式，再给出手机和桌面的对比。",
+      "promptHintEn": "Change only the selected card padding. Identify shared styles first and show desktop and mobile comparisons.",
+      "updatedAt": "2026-12-29T10:54:32Z"
+    },
+    {
+      "id": "agent-elements",
+      "slug": "agent-elements",
+      "title": "Agent Elements 对话与工具卡片",
+      "titleEn": "Agent Elements for chat and tool calls",
+      "hook": "把流式回答、工具进度和追问排进同一段对话。",
+      "hookEn": "Arrange streaming replies, tool progress and follow-up questions in one thread.",
+      "summary": "21st.dev 把消息列表、流式 Markdown、工具卡片和追问拆成 React 组件。可以沿着一轮搜索从发起到返回的过程，决定哪些信息常驻，哪些细节按需展开。",
+      "summaryEn": "21st.dev provides React components for message lists, streaming Markdown, tool cards and questions. Follow a search from request to result and decide what stays visible and what opens on demand.",
+      "sourceUrl": "https://agent-elements.21st.dev/",
+      "previewImage": "/previews/agent-elements.webp",
+      "featured": false,
+      "publishedAt": "2026-03-12",
+      "qualityNote": "工具状态和最终回答各有位置，方便审阅。项目采用 React 19、Tailwind 4 和 Vercel AI SDK，未接入真实工具。",
+      "qualityNoteEn": "Distinct spaces for tool status and the final answer help review. The project uses React 19, Tailwind 4 and the Vercel AI SDK. No live tools were connected.",
+      "secondaryUrls": [
+        "https://github.com/21st-dev/agent-elements"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对首页对话演示、21st-dev 仓库的组件清单和 MIT 标记。日期取仓库创建日，近似公开时间。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the chat demo, component list and MIT notice in the 21st-dev repository. The repository creation date approximates public availability. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "ui",
+        "section"
+      ],
+      "tags": [
+        "agent",
+        "chat",
+        "react",
+        "streaming",
+        "tools"
+      ],
+      "tasks": [
+        "code",
+        "create"
+      ],
+      "promptHint": "给一次搜索做进行中、无结果和完成三种卡片，保留原始提问，允许展开详情。",
+      "promptHintEn": "Show running, empty and completed search cards. Keep the question visible and let readers expand the details.",
+      "updatedAt": "2026-12-29T10:54:30Z"
+    },
+    {
       "id": "shadcn-ai-elements",
       "slug": "shadcn-ai-elements",
       "title": "shadcn AI Elements：给 AI 聊天界面的组件套件",
@@ -2660,9 +2813,9 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-10-26T01:14:00Z",
+    "updatedAt": "2026-12-29T10:54:42Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.4.34",
-    "count": 73
+    "version": "1.4.35",
+    "count": 77
   }
 }

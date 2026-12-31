@@ -1,10 +1,13 @@
 {
   "meta": {
-    "updatedAt": "2026-12-27T15:04:59Z",
+    "updatedAt": "2026-12-29T10:54:42Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.1.52",
-    "count": 63,
+    "version": "1.1.53",
+    "count": 66,
     "sourcesCrawled": [
+      "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "https://mistral.ai/news/mistral-5/",
       "https://prismml.com/news/bonsai-2-5-27b",
       "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
       "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/raw/main/LICENSE",
@@ -14,6 +17,152 @@
     ]
   },
   "models": [
+    {
+      "id": "claude-opus-sonnet-5-6",
+      "slug": "claude-opus-sonnet-5-6",
+      "title": "Claude Opus 5.6 与 Sonnet 5.6 的视觉任务",
+      "titleEn": "Visual tasks with Claude Opus 5.6 and Sonnet 5.6",
+      "hook": "对照图表解读、前端开发和立体建模的官方示例。",
+      "hookEn": "Compare official examples of chart reading, frontend work and 3D modeling.",
+      "summary": "Anthropic 在同一篇公告中介绍两款模型。官方强调 Opus 在密集图表阅读和空间推理方面的变化，并把 Sonnet 作为批量任务的选择。文中也展示了通过自然语言调整三维模型的 Claude 3D Builds。",
+      "summaryEn": "Anthropic introduces both models together. It highlights Opus for reading dense charts and spatial reasoning, and Sonnet for high-volume work. The post also presents Claude 3D Builds for refining 3D models in natural language.",
+      "previewImage": "/previews/claude-opus-sonnet-5-6.webp",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "可按图表密度和任务量挑选试题。能力描述来自厂商，未独立比较两款模型，具体功能以账户可用范围为准。",
+      "qualityNoteEn": "Choose test cases by chart density and workload. These are vendor claims. The models were not compared independently and access may vary by account.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。公告正文标注 Dec 21, 2026。按该公告记 announcedAt，当天整理时间另记。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. The announcement is dated Dec 21, 2026. The catalog date is recorded separately. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "name": "Claude Opus 5.6 & Sonnet 5.6",
+      "vendor": "Anthropic",
+      "tasks": [
+        "research",
+        "create",
+        "code"
+      ],
+      "announcedAt": "2026-12-21",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Anthropic 官方公告",
+          "labelEn": "Anthropic announcement",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "by": "Anthropic",
+          "date": "2026-12-21"
+        }
+      ],
+      "relatedCaseIds": [],
+      "highlights": [
+        {
+          "text": "读图时可先让模型列出轴、单位和数据来源，再逐项与原图核对。",
+          "textEn": "Ask for axes, units and data sources before checking each against the original chart."
+        },
+        {
+          "text": "官方将 Claude 3D Builds 描述为可用指令反复调整三维模型的作品形式。",
+          "textEn": "Anthropic describes Claude 3D Builds as artifacts for iterating on 3D objects with instructions."
+        }
+      ],
+      "previewCredit": "Anthropic 公告配图",
+      "previewCreditEn": "Anthropic announcement artwork",
+      "updatedAt": "2026-12-29T10:54:41Z"
+    },
+    {
+      "id": "gemini-helium",
+      "slug": "gemini-helium",
+      "title": "Gemini Helium 的批量任务与并行分工",
+      "titleEn": "Batch work and parallel agents with Gemini Helium",
+      "hook": "把文件查找和资料整理拆开，交给多个助手并行处理。",
+      "hookEn": "Split file lookups and research into parallel assignments.",
+      "summary": "Google 将 Gemini Helium 定位为面向高频工作负载的模型。官方举例让主模型负责规划，由 Helium 并行查资料、找文件或执行局部代码改动，再把结果交回。",
+      "summaryEn": "Google positions Gemini Helium for high-volume workloads. In its example a lead model plans the work while Helium agents research, look up files or implement small changes in parallel and return their results.",
+      "previewImage": "/previews/gemini-helium.webp",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "适合研究可以独立核对的子任务。速度和成本取决于思考设置、上下文和调用方式，未做对照测试。",
+      "qualityNoteEn": "Useful for studying subtasks that can be checked independently. Speed and cost depend on thinking settings, context and API use. No comparative test was run.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。公告正文标注 Dec 18, 2026。按该公告记 announcedAt，当天整理时间另记。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。页内 12 月 23 日的编者更新未作首次公告日。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. The announcement is dated Dec 18, 2026. The catalog date is recorded separately. Preview taken in Chrome with Playwright and converted to WebP using Sharp. The December 23 editorial update is separate from the original announcement.",
+      "name": "Gemini Helium",
+      "vendor": "Google DeepMind",
+      "tasks": [
+        "research",
+        "code",
+        "automate"
+      ],
+      "announcedAt": "2026-12-18",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Google DeepMind 官方公告",
+          "labelEn": "Google DeepMind announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "by": "Google DeepMind",
+          "date": "2026-12-18"
+        }
+      ],
+      "relatedCaseIds": [],
+      "highlights": [
+        {
+          "text": "公告列出 Gemini API 和 Google AI Studio 等入口。",
+          "textEn": "The announcement lists the Gemini API and Google AI Studio."
+        },
+        {
+          "text": "可让每个助手返回文件路径和对应依据，便于主任务合并时复查。",
+          "textEn": "Request a file path and evidence with each result so the lead agent can check the combined answer."
+        }
+      ],
+      "previewCredit": "Google DeepMind 公告配图",
+      "previewCreditEn": "Google DeepMind announcement artwork",
+      "updatedAt": "2026-12-29T10:54:23Z"
+    },
+    {
+      "id": "mistral-5",
+      "slug": "mistral-5",
+      "title": "Mistral 5 Nano 与 Flash 的部署选择",
+      "titleEn": "Deployment choices for Mistral 5 Nano and Flash",
+      "hook": "对照总参数和激活参数，初筛两种模型的部署方案。",
+      "hookEn": "Compare total and active parameter counts when planning a deployment.",
+      "summary": "Mistral 同时公布 Nano 和 Flash 预览版，并列出模型权重和托管接口的获取方式。评估自托管时，先分清要存储的全部权重和一次推理中激活的部分，再估算硬件需求。",
+      "summaryEn": "Mistral announced the Nano and Flash previews together and described weight access and hosted inference. For self-hosting, distinguish all stored weights from the portion activated during inference before sizing hardware.",
+      "previewImage": "/previews/mistral-5.webp",
+      "featured": false,
+      "publishedAt": "2026-12-29",
+      "qualityNote": "两款模型适用 Mistral Ecosystem Open-Weight 5 许可，商用和托管需核对具体条款。未下载权重，也未测量显存占用。",
+      "qualityNoteEn": "Both models use the Mistral Ecosystem Open-Weight 5 license. Check the terms for commercial use and hosting. No weights were downloaded or memory usage measured.",
+      "verifyLog": "2026-12-29 核对，主页面 HTTP 200。公告正文标注 December 17, 2026。按该公告记 announcedAt，当天整理时间另记。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page returned HTTP 200. The announcement is dated December 17, 2026. The catalog date is recorded separately. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "name": "Mistral 5 Nano & Flash",
+      "vendor": "Mistral AI",
+      "tasks": [
+        "research",
+        "code"
+      ],
+      "announcedAt": "2026-12-17",
+      "sources": [
+        {
+          "kind": "official",
+          "label": "Mistral AI 官方公告",
+          "labelEn": "Mistral AI announcement",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "by": "Mistral AI",
+          "date": "2026-12-17"
+        }
+      ],
+      "relatedCaseIds": [],
+      "highlights": [
+        {
+          "text": "官方列出的 Nano 总参数为 95B，激活参数为 7B。",
+          "textEn": "Mistral lists 95B total and 7B active parameters for Nano."
+        },
+        {
+          "text": "官方列出的 Flash 总参数为 422B，激活参数为 24B。",
+          "textEn": "Mistral lists 422B total and 24B active parameters for Flash."
+        }
+      ],
+      "previewCredit": "Mistral AI 公告配图",
+      "previewCreditEn": "Mistral AI announcement artwork",
+      "updatedAt": "2026-12-29T10:54:22Z"
+    },
     {
       "id": "qwen-svg",
       "slug": "qwen-svg",

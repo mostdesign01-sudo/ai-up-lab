@@ -1,6 +1,230 @@
 {
   "items": [
     {
+      "id": "tegaki",
+      "slug": "tegaki",
+      "title": "Tegaki 逐笔写出网页标题",
+      "titleEn": "Tegaki handwriting animation",
+      "hook": "让网页标题逐笔出现，同时保留可选中的文字。",
+      "hookEn": "Animate a heading stroke by stroke while keeping the text selectable.",
+      "summary": "Tegaki 从字体提取笔画顺序和宽度，在原有文本上方用画布描画。首页可对照多种文字的书写效果，还演示了怎样用时间或百分比控制进度。",
+      "summaryEn": "Tegaki derives stroke order and width from glyphs and draws on a canvas over real text. Compare scripts on the homepage and see how time or a percentage controls playback.",
+      "sourceUrl": "https://tegaki.ink/",
+      "previewImage": "/previews/tegaki.webp",
+      "featured": false,
+      "publishedAt": "2026-10-01",
+      "qualityNote": "适合给短标题设计入场节奏。代码采用 MIT，字体授权须分别检查。未测试自定义字体或视频导出。",
+      "qualityNoteEn": "Useful for timing short headings. The code uses MIT. Check each font separately. Custom fonts and video export were not tested.",
+      "secondaryUrls": [
+        "https://github.com/gkurt/tegaki",
+        "https://news.ycombinator.com/item?id=49921939"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。等待多语种笔迹绘制完成后取景。核对 MIT 仓库，日期取 Show HN 公开演示帖。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Waited for the multilingual handwriting to render. Checked the MIT repository. The date refers to the public Show HN demo. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "motion",
+        "interactive"
+      ],
+      "tags": [
+        "handwriting",
+        "animation",
+        "canvas",
+        "typography"
+      ],
+      "tasks": [
+        "create",
+        "code"
+      ],
+      "updatedAt": "2026-12-29T10:54:35Z"
+    },
+    {
+      "id": "plushies",
+      "slug": "plushies",
+      "title": "Plushies 会汇报进度的立体光标",
+      "titleEn": "Plushies animated helper cursors",
+      "hook": "用会移动的立体光标指明助手正在改哪里。",
+      "hookEn": "Use moving 3D cursors to show where an assistant is working.",
+      "summary": "演示把毛绒角色放在剪辑时间线和画布上。角色移动到目标旁，用气泡解释动作，用进度条告诉读者还要等多久。还可切换到表格或文档场景。",
+      "summaryEn": "The demo places plush characters on a video timeline and canvas. Each moves to a target, explains its action in a bubble and shows progress. Other scenes include spreadsheets and documents.",
+      "sourceUrl": "https://prathje.github.io/plushies/",
+      "previewImage": "/previews/plushies.webp",
+      "featured": false,
+      "publishedAt": "2026-10-28",
+      "qualityNote": "适合研究助手如何指向操作对象。页面演示的是视觉反馈，接入实际任务需要另写逻辑，未测试低性能设备。",
+      "qualityNoteEn": "Study how an assistant points to its target. The demo covers visual feedback. Real task wiring and performance on slower devices remain untested.",
+      "secondaryUrls": [
+        "https://github.com/prathje/plushies",
+        "https://news.ycombinator.com/item?id=50271968"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对时间线演示、MIT 仓库和 Show HN 展示帖，日期取帖子公开日。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the timeline demo, MIT repository and Show HN post. The date refers to that public post. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "interactive",
+        "motion"
+      ],
+      "tags": [
+        "threejs",
+        "cursor",
+        "agent",
+        "feedback"
+      ],
+      "tasks": [
+        "create",
+        "code"
+      ],
+      "updatedAt": "2026-12-29T10:54:34Z"
+    },
+    {
+      "id": "hangul-ink",
+      "slug": "hangul-ink",
+      "title": "hangul.ink 韩文手写轨迹",
+      "titleEn": "Hangul.ink handwriting in the browser",
+      "hook": "输入一句韩文，看神经网络怎样一笔一笔写出来。",
+      "hookEn": "Enter Korean text to watch a neural network draw each stroke.",
+      "summary": "作者用一位书写者的真实笔迹训练循环神经网络。页面提供带英文释义的韩文例句，生成后可回放，还提供动态 SVG 和笔迹点 JSON 两种导出入口。",
+      "summaryEn": "The author trained a recurrent network on one writer’s pen strokes. Try a Korean sample with an English gloss, replay the drawing or explore the animated SVG and stroke JSON export options.",
+      "sourceUrl": "https://hangul.ink/",
+      "previewImage": "/previews/hangul-ink.webp",
+      "featured": false,
+      "publishedAt": "2026-10-09",
+      "qualityNote": "能直接观察笔迹如何从点连成线。输出反映一个人的书写习惯，不宜当作规范笔顺教材。未验证导出文件。",
+      "qualityNoteEn": "See individual points form strokes. The model reflects one writer’s habits. Use a separate reference for standard stroke order. Exported files were not checked.",
+      "secondaryUrls": [
+        "https://hangul.ink/blog/hangul-day",
+        "https://github.com/Hilokal/korean-handwriting"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对作者韩文日文章的日期及 MIT 仓库。在页面点击 Write it，默认 안녕하세요 生成 192 个点，出现回放和导出按钮。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the dated Hangul Day article and MIT repository. Clicking Write it for 안녕하세요 produced 192 points and revealed replay and export controls. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "interactive",
+        "motion"
+      ],
+      "tags": [
+        "hangul",
+        "handwriting",
+        "svg",
+        "neural-network"
+      ],
+      "tasks": [
+        "create",
+        "research"
+      ],
+      "updatedAt": "2026-12-29T10:54:31Z"
+    },
+    {
+      "id": "mozaik",
+      "slug": "mozaik",
+      "title": "Mozaik 按触发方式挑选动效",
+      "titleEn": "Mozaik React components by trigger",
+      "hook": "按悬停、点击或滚动筛选动效，再看组件源码。",
+      "hookEn": "Filter animations by hover, click or scroll and inspect the component source.",
+      "summary": "Mozaik 把搜索框、按钮、导航和反馈组件放在同一套设计变量下。目录能按触发方式、实现技术和依赖筛选，便于先找交互范例，再估算接入成本。",
+      "summaryEn": "Mozaik uses shared tokens for search fields, buttons, navigation and feedback. Filter by trigger, implementation and dependencies to estimate the work of adapting a pattern.",
+      "sourceUrl": "https://goktas-batuhan.github.io/mozaik-site/components/",
+      "previewImage": "/previews/mozaik.webp",
+      "featured": false,
+      "publishedAt": "2026-10-26",
+      "qualityNote": "适合先选交互再选技术。部分组件改编自外部项目，复用前应逐项核对署名和许可。未测试键盘或减少动效模式。",
+      "qualityNoteEn": "Start with the interaction, then choose the technology. Check credits and licenses per adapted component. Keyboard and reduced-motion behavior were not tested.",
+      "secondaryUrls": [
+        "https://github.com/goktas-batuhan/mozaik",
+        "https://github.com/goktas-batuhan/mozaik/blob/main/CREDITS.md"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对目录筛选项、MIT 仓库及 CREDITS.md。站点与 README 的总数有差异，不引用总量。日期以仓库创建日近似。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked filters, the MIT repository and CREDITS.md. The gallery and README give different counts, so none is quoted. The date approximates availability from repository creation. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "component",
+        "motion"
+      ],
+      "tags": [
+        "react",
+        "animation",
+        "keyboard",
+        "tokens"
+      ],
+      "tasks": [
+        "code",
+        "create"
+      ],
+      "updatedAt": "2026-12-29T10:54:29Z"
+    },
+    {
+      "id": "lightbox",
+      "slug": "lightbox",
+      "title": "Lightbox 从缩略图放大到原图",
+      "titleEn": "Lightbox gestures for React galleries",
+      "hook": "让读者在相册里滑动换图、双指放大、下拉关闭。",
+      "hookEn": "Let readers swipe between photos, pinch to zoom and pull down to close.",
+      "summary": "Frontend Supply 的 React 灯箱负责切换、缩放和关闭手势。示例展示缩略图怎样展开为完整照片，开发者可以自己决定工具栏、背景和图片说明的样式。",
+      "summaryEn": "Frontend Supply’s React lightbox handles navigation, zoom and dismissal. Its gallery illustrates the transition from a thumbnail to a full photo while leaving controls, background and captions to the developer.",
+      "sourceUrl": "https://lightbox.frontend.supply/",
+      "previewImage": "/previews/lightbox.webp",
+      "featured": false,
+      "publishedAt": "2026-10-28",
+      "qualityNote": "适合已有视觉规范的图库。文档要求 React 和 React DOM 19 以上，另依赖 Base UI 和 Motion。未在触屏真机上试用。",
+      "qualityNoteEn": "Useful for galleries with an existing design system. The docs require React and React DOM 19 or later, Base UI and Motion. No physical touchscreen test was run.",
+      "secondaryUrls": [
+        "https://github.com/frontendsupply/lightbox",
+        "https://lightbox.frontend.supply/docs",
+        "https://news.ycombinator.com/item?id=50280331"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对首页缩略图、安装文档和 MIT 仓库。日期取 Show HN 公开展示日（UTC）。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the gallery, installation guide and MIT repository. The date is the UTC day of the Show HN demo. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "component",
+        "interactive"
+      ],
+      "tags": [
+        "react",
+        "lightbox",
+        "gallery",
+        "gestures"
+      ],
+      "tasks": [
+        "code",
+        "create"
+      ],
+      "updatedAt": "2026-12-29T10:54:28Z"
+    },
+    {
+      "id": "keyline-icons",
+      "slug": "keyline-icons",
+      "title": "Keyline Icons 同网格图标集",
+      "titleEn": "Keyline Icons on a shared grid",
+      "hook": "在同一套网格上对照线框、填充和圆角图标。",
+      "hookEn": "Compare outlined, filled and rounded icons on one grid.",
+      "summary": "在图标浏览器里按用途搜索，再比较同一图形的描边、双色和填充版本。整套采用 24 × 24 网格，圆角与尖角可分别搭配导航和操作按钮。",
+      "summaryEn": "Search the icon browser by purpose, then compare stroke, two-tone and filled versions of a shape. A shared 24 × 24 grid supports rounded or sharp corners across navigation and controls.",
+      "sourceUrl": "https://keylineicons.com/icons",
+      "previewImage": "/previews/keyline-icons.webp",
+      "featured": false,
+      "publishedAt": "2026-08-20",
+      "qualityNote": "方便统一不同页面的图标风格。采用 MIT，再分发时保留版权和许可声明。未把图标装进项目。",
+      "qualityNoteEn": "Useful for keeping icons consistent across screens. Retain the copyright and MIT notice when redistributing. No icons were installed.",
+      "secondaryUrls": [
+        "https://keylineicons.com/legal/license",
+        "https://github.com/keyline-icons/keyline-icons",
+        "https://github.com/keyline-icons/keyline-icons/releases/tag/v0.1.0"
+      ],
+      "verifyLog": "2026-12-29 核对，主页面和所列补充来源均 HTTP 200。核对图标浏览器、许可页、仓库和标为 First release 的 v0.1.0 发布页。日期取首版，样式以当前站点为准。预览由 Playwright 在 Chrome 拍摄，Sharp 转为 WebP。",
+      "verifyLogEn": "Checked 2026-12-29. Main page and additional sources returned HTTP 200. Checked the browser, license, repository and v0.1.0 page marked First release. The date is for that first release and the styles describe the current site. Preview taken in Chrome with Playwright and converted to WebP using Sharp.",
+      "types": [
+        "component",
+        "interactive"
+      ],
+      "tags": [
+        "svg",
+        "icons",
+        "shadcn",
+        "design-system"
+      ],
+      "tasks": [
+        "create",
+        "code"
+      ],
+      "updatedAt": "2026-12-29T10:54:27Z"
+    },
+    {
       "id": "pixel-cabinet",
       "slug": "pixel-cabinet",
       "title": "Cabinet of Distilled Pixels：一组可点开的小像素展品",
@@ -5782,9 +6006,9 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-27T15:04:59Z",
+    "updatedAt": "2026-12-29T10:54:42Z",
     "timezone": "Asia/Shanghai",
-    "version": "1.3.86",
-    "count": 171
+    "version": "1.3.87",
+    "count": 177
   }
 }

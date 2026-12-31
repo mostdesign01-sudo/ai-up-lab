@@ -1,6 +1,13 @@
 {
   "notes": [
     {
+      "date": "2026-12-29",
+      "title": "用 Toolcraft 做设计工具，另收录界面、提示词和模型更新",
+      "titleEn": "Build a design tool with Toolcraft, plus interfaces, prompts and model releases",
+      "body": "新增 22 条。本周主推 Toolcraft，从图片上传、画布和一个滑杆开始做设计工具。4 条 Agent UI 介绍抖色、对话组件和可视化编辑，6 条 HTML 示例涵盖手写动效、图标、组件和图库。4 条图像提示词附英文原文、作者与许可。5 条 Cases 包括 Toolcraft、Google Stitch，以及 Crawl4AI、Ollama 和 GitHub MCP Server 的版本变化。3 张模型卡整理 Claude Opus 与 Sonnet 5.6、Gemini Helium、Mistral 5 Nano 与 Flash 的官方公告。",
+      "bodyEn": "22 additions. This week’s pick, Toolcraft, starts with an image upload, a canvas and a slider. Four Agent UI entries cover dithering, chat components and visual editing. Six HTML examples explore handwriting, icons, components and galleries. Four image prompts include the original English text, credits and licenses. Five Cases cover Toolcraft, Google Stitch and releases of Crawl4AI, Ollama and GitHub MCP Server. Three model cards summarize the announcements for Claude Opus and Sonnet 5.6, Gemini Helium, and Mistral 5 Nano and Flash."
+    },
+    {
       "date": "2026-12-12",
       "title": "晚间收录 2026-12-12：Cases +3（LobsterAI / Gemini agent / Fudge）",
       "titleEn": "Evening catalog 2026-12-12: Cases +3 (LobsterAI / Gemini agent / Fudge)",

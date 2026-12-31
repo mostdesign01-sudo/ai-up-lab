@@ -28,7 +28,7 @@ const lineEn = cardLine(item, "en");
         {showLibBadge && <Badge kind="cursor" label="Agent UI" />}
         {item.featured && <Badge kind="featured" label={ui.badge.featured.zh} labelEn={ui.badge.featured.en} />}
         <Stars value={item.stars} />
-        <Badge kind="community" label="ThreeUI" />
+        {/(^|\.)threeui\.com$/.test(new URL(item.sourceUrl).hostname) && <Badge kind="community" label="ThreeUI" />}
         {item.types.slice(0, 1).map((type) => (
           <Badge label={agentUiTypeLabel(type)} labelEn={agentUiTypeLabel(type, "en")} />
         ))}
